@@ -1599,7 +1599,7 @@
     let timerInterval = null;
     const TIME_LIMIT = 10;
 
-    // Danh sách các ảnh meme mặc định & hỗ trợ tên file đánh số (1-20 với các đuôi .jpg, .png, .gif, .webp)
+    // Danh sách các ảnh Meme CHẮC CHẮN HIỆN DIỆN (bắt đầu bằng 2 ảnh mẫu hoạt động 100%)
     let happyMemes = [
         'memes/happy/happy1.svg',
         'memes/happy/happy2.svg'
@@ -1609,16 +1609,31 @@
         'memes/sad/sad2.svg'
     ];
 
-    // Tự động thêm các số từ 1-20 để anh chỉ cần đặt tên ảnh là 1.jpg, 2.png, 3.gif... trong thư mục memes/happy và memes/sad
-    const extensions = ['jpg', 'png', 'gif', 'webp', 'jpeg', 'svg'];
-    for (let i = 1; i <= 20; i++) {
-        extensions.forEach(ext => {
-            happyMemes.push(`memes/happy/${i}.${ext}`);
-            sadMemes.push(`memes/sad/${i}.${ext}`);
-        });
+    // Tự động kiểm tra và nạp ảnh thực sự tồn tại (ảnh 1.jpg, 2.png, 3.gif...) khi khởi chạy
+    function registerExistingUserMemes() {
+        const exts = ['jpg', 'png', 'jpeg', 'gif', 'webp', 'svg'];
+        for (let i = 1; i <= 20; i++) {
+            exts.forEach(ext => {
+                const hUrl = `memes/happy/${i}.${ext}`;
+                const imgH = new Image();
+                imgH.onload = function() {
+                    if (!happyMemes.includes(hUrl)) happyMemes.push(hUrl);
+                };
+                imgH.src = hUrl;
+
+                const sUrl = `memes/sad/${i}.${ext}`;
+                const imgS = new Image();
+                imgS.onload = function() {
+                    if (!sadMemes.includes(sUrl)) sadMemes.push(sUrl);
+                };
+                imgS.src = sUrl;
+            });
+        }
     }
 
     function loadVocab() {
+        registerExistingUserMemes();
+
         const rawElem = document.getElementById('raw-data');
         if (!rawElem) return;
         const rawText = rawElem.textContent.trim();
@@ -1883,7 +1898,7 @@
             descElem.textContent = customMsg || "Đừng nản, xem lại đáp án và cố lên ở câu sau!";
         }
 
-        // Tự động fallback về ảnh mặc định nếu ảnh được chọn không tồn tại
+        // Tự động fallback nếu chọn phải file chưa nạp xong
         imgElem.onerror = function() {
             this.onerror = null;
             this.src = isCorrect ? 'memes/happy/happy1.svg' : 'memes/sad/sad1.svg';
