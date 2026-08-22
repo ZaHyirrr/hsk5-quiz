@@ -1599,29 +1599,23 @@
     let timerInterval = null;
     const TIME_LIMIT = 10;
 
-    // Tự động quét và lấy TẤT CẢ các file ảnh trong thư mục public/memes/happy/ và public/memes/sad/ khi Vite build/dev
-    let happyMemes = [];
-    let sadMemes = [];
+    // Danh sách các ảnh meme mặc định & hỗ trợ tên file đánh số (1-20 với các đuôi .jpg, .png, .gif, .webp)
+    let happyMemes = [
+        'memes/happy/happy1.svg',
+        'memes/happy/happy2.svg'
+    ];
+    let sadMemes = [
+        'memes/sad/sad1.svg',
+        'memes/sad/sad2.svg'
+    ];
 
-    try {
-        const happyGlob = import.meta.glob('/public/memes/happy/*.*', { eager: true, query: '?url', import: 'default' });
-        happyMemes = Object.values(happyGlob).map(url => url.replace('/public', ''));
-    } catch (e) {
-        happyMemes = ['/memes/happy/happy1.svg', '/memes/happy/happy2.svg'];
-    }
-
-    try {
-        const sadGlob = import.meta.glob('/public/memes/sad/*.*', { eager: true, query: '?url', import: 'default' });
-        sadMemes = Object.values(sadGlob).map(url => url.replace('/public', ''));
-    } catch (e) {
-        sadMemes = ['/memes/sad/sad1.svg', '/memes/sad/sad2.svg'];
-    }
-
-    if (happyMemes.length === 0) {
-        happyMemes = ['/memes/happy/happy1.svg', '/memes/happy/happy2.svg'];
-    }
-    if (sadMemes.length === 0) {
-        sadMemes = ['/memes/sad/sad1.svg', '/memes/sad/sad2.svg'];
+    // Tự động thêm các số từ 1-20 để anh chỉ cần đặt tên ảnh là 1.jpg, 2.png, 3.gif... trong thư mục memes/happy và memes/sad
+    const extensions = ['jpg', 'png', 'gif', 'webp', 'jpeg', 'svg'];
+    for (let i = 1; i <= 20; i++) {
+        extensions.forEach(ext => {
+            happyMemes.push(`memes/happy/${i}.${ext}`);
+            sadMemes.push(`memes/sad/${i}.${ext}`);
+        });
     }
 
     function loadVocab() {
@@ -1883,15 +1877,21 @@
             titleElem.textContent = "🎉 Đúng rồi!";
             titleElem.style.color = "var(--primary)";
             descElem.textContent = customMsg || "Xuất sắc! Tiếp tục phong độ này nhé!";
-            const randMeme = happyMemes[Math.floor(Math.random() * happyMemes.length)];
-            imgElem.src = randMeme;
         } else {
             titleElem.textContent = "😭 Tiếc quá sai rồi!";
             titleElem.style.color = "var(--wrong)";
             descElem.textContent = customMsg || "Đừng nản, xem lại đáp án và cố lên ở câu sau!";
-            const randMeme = sadMemes[Math.floor(Math.random() * sadMemes.length)];
-            imgElem.src = randMeme;
         }
+
+        // Tự động fallback về ảnh mặc định nếu ảnh được chọn không tồn tại
+        imgElem.onerror = function() {
+            this.onerror = null;
+            this.src = isCorrect ? 'memes/happy/happy1.svg' : 'memes/sad/sad1.svg';
+        };
+
+        const memeList = isCorrect ? happyMemes : sadMemes;
+        const randMeme = memeList[Math.floor(Math.random() * memeList.length)];
+        imgElem.src = randMeme;
 
         setTimeout(() => {
             modal.classList.remove('hidden');
