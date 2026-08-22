@@ -1599,54 +1599,45 @@
     let timerInterval = null;
     const TIME_LIMIT = 10;
 
-    // Danh sách đường dẫn TẤT CẢ các ảnh meme thực tế đã được nạp
-    let happyMemes = [
-        "memes/happy/0a232c5d3c459b0fa716bdfebfa90de2.jpg",
-        "memes/happy/13bb14f6a1852c5257220d402786eb61.jpg",
-        "memes/happy/3f8e8f7d3ab0bce40e06ea808a22b1df.jpg",
-        "memes/happy/6101fede41c955dba405d568ed301e05.jpg",
-        "memes/happy/6101fede41c955dba405d568ed301e050.jpg",
-        "memes/happy/65bd465d2d14121bfeb35eb369442a8c.jpg",
-        "memes/happy/94ccc12f67a9335016451934bca10331.jpg",
-        "memes/happy/be5c9f1b4b760dc89f17650da3c4a2d4.jpg",
-        "memes/happy/f11ff23632e2cc68120c88d5f29103e7.jpg",
-        "memes/happy/f7218e2f3c154d5b0b7fb2a9997748fa.jpg",
-        "memes/happy/happy_1.jpg",
-        "memes/happy/happy_10.jpg",
-        "memes/happy/happy_2.jpg",
-        "memes/happy/happy_3.jpg",
-        "memes/happy/happy_4.jpg",
-        "memes/happy/happy_5.jpg",
-        "memes/happy/happy_6.jpg",
-        "memes/happy/happy_7.jpg",
-        "memes/happy/happy_8.jpg",
-        "memes/happy/happy_9.jpg"
+    // Đường dẫn tuyệt đối chuẩn xác từ gốc domain (có dấu / ở đầu) giúp chạy mượt cả trên Messenger / Safari / Mobile 3G/4G
+    const happyMemes = [
+        "/memes/happy/happy_1.jpg",
+        "/memes/happy/happy_10.jpg",
+        "/memes/happy/happy_2.jpg",
+        "/memes/happy/happy_3.jpg",
+        "/memes/happy/happy_4.jpg",
+        "/memes/happy/happy_5.jpg",
+        "/memes/happy/happy_6.jpg",
+        "/memes/happy/happy_7.jpg",
+        "/memes/happy/happy_8.jpg",
+        "/memes/happy/happy_9.jpg"
 ];
 
-    let sadMemes = [
-        "memes/sad/207f6c528eaa8517ba7324d32dedce8c.jpg",
-        "memes/sad/5104dee264dd2a4f699f582b79dfff9c.jpg",
-        "memes/sad/5104dee264dd2a4f699f582b79dfff9c0.jpg",
-        "memes/sad/7c671e59434500a7bbce783166ea31e5.jpg",
-        "memes/sad/7c671e59434500a7bbce783166ea31e50.jpg",
-        "memes/sad/8986f72b515c3f892b1c7dccc6e977e4.jpg",
-        "memes/sad/8d48cf9647191379804e669ba7a319e4.jpg",
-        "memes/sad/e0fc45299989eae7b7a65367328f926d.jpg",
-        "memes/sad/f7218e2f3c154d5b0b7fb2a9997748fa.jpg",
-        "memes/sad/fb2f21b1c8af4fa454a7379d5485821b.jpg",
-        "memes/sad/sad_1.jpg",
-        "memes/sad/sad_10.jpg",
-        "memes/sad/sad_2.jpg",
-        "memes/sad/sad_3.jpg",
-        "memes/sad/sad_4.jpg",
-        "memes/sad/sad_5.jpg",
-        "memes/sad/sad_6.jpg",
-        "memes/sad/sad_7.jpg",
-        "memes/sad/sad_8.jpg",
-        "memes/sad/sad_9.jpg"
+    const sadMemes = [
+        "/memes/sad/sad_1.jpg",
+        "/memes/sad/sad_10.jpg",
+        "/memes/sad/sad_2.jpg",
+        "/memes/sad/sad_3.jpg",
+        "/memes/sad/sad_4.jpg",
+        "/memes/sad/sad_5.jpg",
+        "/memes/sad/sad_6.jpg",
+        "/memes/sad/sad_7.jpg",
+        "/memes/sad/sad_8.jpg",
+        "/memes/sad/sad_9.jpg"
 ];
+
+    // Preload toàn bộ ảnh meme ngay khi tải trang để hiển thị tức thì trên điện thoại không bị trễ/vỡ ảnh
+    function preloadMemes() {
+        const allMemes = [...happyMemes, ...sadMemes];
+        allMemes.forEach(url => {
+            const img = new Image();
+            img.src = url;
+        });
+    }
 
     function loadVocab() {
+        preloadMemes();
+
         const rawElem = document.getElementById('raw-data');
         if (!rawElem) return;
         const rawText = rawElem.textContent.trim();
@@ -1916,6 +1907,12 @@
             const randMeme = memeList[Math.floor(Math.random() * memeList.length)];
             imgElem.src = randMeme;
         }
+
+        // Tự động fallback nếu đường truyền mạng di động chậm
+        imgElem.onerror = function() {
+            this.onerror = null;
+            this.src = isCorrect ? happyMemes[0] : sadMemes[0];
+        };
 
         setTimeout(() => {
             modal.classList.remove('hidden');
