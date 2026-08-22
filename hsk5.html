@@ -4927,6 +4927,7 @@
         const list = [];
         const regexFull = /^([^\s\(\[\:\-]+)\s*[\(\[](.*?)[\)\]]\s*(.*?):\s*(.*)$/;
         const regexNoPos = /^([^\s\(\[\:\-]+)\s*[\(\[](.*?)[\)\]]\s*[:\-\—\–]?\s*(.*)$/;
+        const hasChineseChar = (str) => /[\u3400-\u9FBF\u4E00-\u9FFF]/u.test(str);
 
         lines.forEach(line => {
             let trimmed = line.trim();
@@ -4937,7 +4938,7 @@
             if (!trimmed) return;
 
             let match = trimmed.match(regexFull);
-            if (match && match[1] && match[4]) {
+            if (match && match[1] && match[4] && hasChineseChar(match[1])) {
                 list.push({
                     cn: match[1].trim(),
                     py: match[2].trim(),
@@ -4948,7 +4949,7 @@
             }
 
             match = trimmed.match(regexNoPos);
-            if (match && match[1] && match[3]) {
+            if (match && match[1] && match[3] && hasChineseChar(match[1])) {
                 list.push({
                     cn: match[1].trim(),
                     py: match[2].trim(),
@@ -4984,7 +4985,8 @@
                 }
             }
 
-            if (cn && vn) {
+            // Bắt buộc từ vựng phải chứa chữ Hán (để loại bỏ tiêu đề như "TỪ VỰNG HSK6 - 500 TỪ")
+            if (cn && vn && hasChineseChar(cn)) {
                 list.push({ cn, py, pos, vn });
             }
         });
