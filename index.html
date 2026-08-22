@@ -1,0 +1,1856 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trắc Nghiệm HSK5 - Chế Độ Khó</title>
+    <style>
+        :root { 
+            --primary: #059669; 
+            --hover: #047857; 
+            --bg: #F3F4F6; 
+            --text: #1F2937; 
+            --correct: #10B981;
+            --wrong: #EF4444;
+        }
+        * { box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; 
+            background-color: var(--bg); 
+            color: var(--text); 
+            padding: 20px; 
+            margin: 0;
+            display: flex; 
+            justify-content: center; 
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container { 
+            background: white; 
+            padding: 30px; 
+            border-radius: 12px; 
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05); 
+            max-width: 600px; 
+            width: 100%; 
+        }
+        h1, h2 { text-align: center; color: var(--primary); margin-top: 0; }
+        h1 { font-size: 24px; }
+        .form-group { margin-bottom: 18px; }
+        label { display: block; font-weight: 600; margin-bottom: 6px; color: #374151; }
+        input[type="number"], select { 
+            width: 100%; 
+            padding: 10px 12px; 
+            border: 1px solid #D1D5DB; 
+            border-radius: 6px; 
+            font-size: 15px;
+            transition: border-color 0.2s;
+        }
+        input[type="number"]:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.2);
+        }
+        .btn { 
+            background: var(--primary); 
+            color: white; 
+            border: none; 
+            padding: 12px 20px; 
+            border-radius: 6px; 
+            cursor: pointer; 
+            width: 100%; 
+            font-size: 16px; 
+            font-weight: 600; 
+            transition: background 0.2s, transform 0.1s; 
+            margin-top: 10px; 
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn:hover { background: var(--hover); }
+        .btn:active { transform: scale(0.99); }
+        .btn-secondary { background: #6B7280; }
+        .btn-secondary:hover { background: #4B5563; }
+        .btn-hint { background: #F59E0B; margin-bottom: 15px; }
+        .btn-hint:hover { background: #D97706; }
+        .hidden { display: none !important; }
+        .question-box { 
+            text-align: center; 
+            margin: 25px 0; 
+            font-size: 32px; 
+            font-weight: 700; 
+            color: #111827;
+            min-height: 48px;
+        }
+        .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 15px; }
+        @media (max-width: 480px) {
+            .options-grid { grid-template-columns: 1fr; }
+        }
+        .option { 
+            background: white; 
+            border: 2px solid var(--primary); 
+            color: var(--primary); 
+            padding: 14px; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            font-size: 16px; 
+            font-weight: 600;
+            transition: all 0.2s; 
+            position: relative;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .option-key {
+            background: #ECFDF5;
+            color: var(--primary);
+            border-radius: 4px;
+            padding: 2px 6px;
+            font-size: 12px;
+            font-weight: 700;
+            border: 1px solid var(--primary);
+            flex-shrink: 0;
+        }
+        .option-text {
+            flex-grow: 1;
+        }
+        .option:hover { background: #ECFDF5; }
+        .correct { background: var(--correct) !important; color: white !important; border-color: var(--correct) !important; }
+        .correct .option-key { background: rgba(255,255,255,0.2); color: white; border-color: white; }
+        .wrong { background: var(--wrong) !important; color: white !important; border-color: var(--wrong) !important; }
+        .wrong .option-key { background: rgba(255,255,255,0.2); color: white; border-color: white; }
+        .hint-text { background: #FEF3C7; color: #92400E; padding: 12px; border-radius: 6px; margin-bottom: 15px; font-style: italic; text-align: center; border-left: 4px solid #F59E0B; }
+        #stats { text-align: center; font-weight: 600; margin-bottom: 15px; color: #4B5563; border-bottom: 1px solid #E5E7EB; padding-bottom: 12px; }
+        .timer-text { font-size: 20px; font-weight: 700; color: #DC2626; text-align: center; margin-bottom: 15px; }
+        .kbd-badge {
+            background: #E5E7EB;
+            color: #374151;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="setup-screen">
+    <h1>Cài Đặt Trắc Nghiệm HSK5</h1>
+    <p style="text-align: center; color: #6B7280; margin-bottom: 20px;">Tổng số từ vựng: <span id="total-vocab" style="font-weight: bold; color: var(--primary);">0</span></p>
+    
+    <div class="form-group">
+        <label>Phạm vi từ vựng (Số thứ tự):</label>
+        <div style="display: flex; gap: 10px;">
+            <input type="number" id="start-idx" placeholder="Từ số" value="1" min="1">
+            <input type="number" id="end-idx" placeholder="Đến số" value="100" min="1">
+        </div>
+    </div>
+    
+    <div class="form-group">
+        <label>Số lượng câu hỏi muốn làm:</label>
+        <input type="number" id="num-questions" value="10" min="1">
+    </div>
+
+    <div class="form-group">
+        <label>Chế độ kiểm tra:</label>
+        <select id="quiz-mode">
+            <option value="1">Chế độ 1: Trung ➔ Việt</option>
+            <option value="2">Chế độ 2: Việt ➔ Trung</option>
+        </select>
+    </div>
+
+    <div class="form-group" style="display: flex; align-items: center; gap: 10px;">
+        <input type="checkbox" id="shuffle" checked style="width: auto; transform: scale(1.3); cursor: pointer;">
+        <label style="margin: 0; cursor: pointer;" for="shuffle">Trộn ngẫu nhiên câu hỏi</label>
+    </div>
+
+    <button class="btn" onclick="startQuiz()">Bắt Đầu</button>
+</div>
+
+<div class="container hidden" id="quiz-screen">
+    <div id="stats">Câu: <span id="current-q-num">1</span>/<span id="total-q">10</span> | Điểm: <span id="score">0</span></div>
+    
+    <div class="question-box" id="question-text">Câu hỏi</div>
+    
+    <button class="btn btn-secondary" id="btn-reveal" onclick="revealOptions()">
+        <span>Mở Đáp Án (Bắt đầu đếm ngược 10s)</span>
+        <span class="kbd-badge">Space</span>
+    </button>
+    
+    <div id="play-area" class="hidden">
+        <div id="timer-display" class="timer-text">⏳ Thời gian: 10s</div>
+        <button class="btn btn-hint" id="btn-show-hint" onclick="showHint()">💡 Gợi ý (Pinyin & Từ loại)</button>
+        <div class="hint-text hidden" id="hint-text"></div>
+        <div class="options-grid" id="options-container"></div>
+    </div>
+
+    <button class="btn hidden" id="btn-next" onclick="nextQuestion()" style="margin-top: 20px;">
+        <span>Câu tiếp theo ➔</span>
+        <span class="kbd-badge">Space</span>
+    </button>
+</div>
+
+<div class="container hidden" id="result-screen">
+    <h1>Kết Quả</h1>
+    <h2 id="final-score" style="font-size: 48px; margin: 20px 0;">0/10</h2>
+    <p id="feedback" style="text-align: center; font-size: 18px; color: #4B5563; margin-bottom: 25px;"></p>
+    <button class="btn" onclick="resetQuiz()">Chơi Lại Vòng Mới</button>
+</div>
+
+<script type="text" id="raw-data" style="display: none;">
+嗯 (èn) thán từ: ừ, vâng
+杀 (shā) động từ: giết
+所 (suǒ) lượng từ/danh từ: nơi; lượng từ cho trường học, cơ quan...
+正 (zhèng) phó từ: đang, đúng lúc
+搞 (gǎo) động từ: làm, tiến hành
+亲爱 (qīn'ài) tính từ: thân yêu
+宝贝 (bǎobèi) danh từ: báu vật, cưng
+枪 (qiāng) danh từ: súng
+如何 (rúhé) đại từ: như thế nào
+女士 (nǚshì) danh từ: quý bà, nữ sĩ
+根本 (gēnběn) phó từ: hoàn toàn, vốn dĩ
+确定 (quèdìng) động/tính từ: xác định; chắc chắn
+兄弟 (xiōngdì) danh từ: anh em
+抓 (zhuā) động từ: bắt, nắm
+或许 (huòxǔ) phó từ: có lẽ
+救 (jiù) động từ: cứu
+唯一 (wéiyī) tính từ: duy nhất
+表现 (biǎoxiàn) động/danh từ: thể hiện; biểu hiện
+拍 (pāi) động từ: chụp; vỗ
+呆 (dāi) động/tính từ: ngây người; ngốc
+绝对 (juéduì) phó/tính từ: tuyệt đối
+整个 (zhěnggè) tính từ: toàn bộ
+处理 (chǔlǐ) động từ: xử lý
+行动 (xíngdòng) động/danh từ: hành động
+失去 (shīqù) động từ: mất đi
+派 (pài) động từ: cử, phái
+靠 (kào) động từ: dựa vào
+作为 (zuòwéi) động/giới từ: với tư cách; coi là
+曾经 (céngjīng) phó từ: đã từng
+总统 (zǒngtǒng) danh từ: tổng thống
+伤害 (shānghài) động/danh từ: làm tổn thương; tổn thương
+控制 (kòngzhì) động từ: kiểm soát
+偷 (tōu) động từ: ăn trộm
+首 (shǒu) lượng từ: lượng từ cho bài hát, bài thơ
+哈 (hā) thán từ: ha
+糟糕 (zāogāo) tính từ: tồi tệ
+保持 (bǎochí) động từ: duy trì, giữ
+证据 (zhèngjù) danh từ: chứng cứ
+事实 (shìshí) danh từ: sự thật
+家庭 (jiātíng) danh từ: gia đình
+装 (zhuāng) động từ: giả vờ; lắp đặt
+秘密 (mìmì) danh/tính từ: bí mật
+简直 (jiǎnzhí) phó từ: quả thực
+的确 (díquè) phó từ: quả thật
+血 (xuè) danh từ: máu
+方式 (fāngshì) danh từ: phương thức
+瞧 (qiáo) động từ: nhìn
+疯狂 (fēngkuáng) tính từ: điên cuồng
+片 (piàn) lượng từ/danh từ: mảnh; phiến
+记录 (jìlù) động/danh từ: ghi chép; bản ghi
+太太 (tàitai) danh từ: bà; vợ
+除非 (chúfēi) liên từ: trừ khi
+傻 (shǎ) tính từ: ngốc
+阻止 (zǔzhǐ) động từ: ngăn cản
+想象 (xiǎngxiàng) động từ: tưởng tượng
+完美 (wánměi) tính từ: hoàn hảo
+克 (kè) lượng từ: gam
+目标 (mùbiāo) danh từ: mục tiêu
+精神 (jīngshén) danh/tính từ: tinh thần; có tinh thần
+碰 (pèng) động từ: va chạm; gặp
+系统 (xìtǒng) danh từ: hệ thống
+滚 (gǔn) động từ: lăn; cút đi
+报告 (bàogào) động/danh từ: báo cáo
+人类 (rénlèi) danh từ: nhân loại
+冲 (chōng) động từ: lao tới, xông lên
+自由 (zìyóu) danh/tính từ: tự do
+套 (tào) lượng từ/danh từ: bộ; bộ đồ
+姑娘 (gūniang) danh từ: cô gái
+手术 (shǒushù) danh từ: phẫu thuật
+必要 (bìyào) tính từ: cần thiết
+痛苦 (tòngkǔ) tính từ: đau khổ
+存在 (cúnzài) động từ: tồn tại
+组 (zǔ) lượng từ/danh từ: nhóm; tổ
+以及 (yǐjí) liên từ: và, cùng với
+个人 (gèrén) danh từ: cá nhân
+代表 (dàibiǎo) động/danh từ: đại diện
+意义 (yìyì) danh từ: ý nghĩa
+承认 (chéngrèn) động từ: thừa nhận
+理由 (lǐyóu) danh từ: lý do
+显然 (xiǎnrán) tính/phó từ: rõ ràng
+政府 (zhèngfǔ) danh từ: chính phủ
+幸运 (xìngyùn) tính từ: may mắn
+信任 (xìnrèn) động từ: tin tưởng
+未来 (wèilái) danh từ: tương lai
+根 (gēn) lượng từ/danh từ: cái; gốc, rễ
+吓 (xià) động từ: dọa
+治疗 (zhìliáo) động từ: điều trị
+行为 (xíngwéi) danh từ: hành vi
+婚礼 (hūnlǐ) danh từ: hôn lễ
+组织 (zǔzhī) động/danh từ: tổ chức
+老板 (lǎobǎn) danh từ: ông chủ
+合作 (hézuò) động từ: hợp tác
+支 (zhī) lượng từ: chiếc, cây (bút, súng...)
+老婆 (lǎopo) danh từ: vợ
+中心 (zhōngxīn) danh từ: trung tâm
+可怕 (kěpà) tính từ: đáng sợ
+明显 (míngxiǎn) tính từ: rõ ràng
+消失 (xiāoshī) động từ: biến mất
+位置 (wèizhi) danh từ: vị trí
+答应 (dāying) động từ: đồng ý, đáp ứng, phản hồi
+撞 (zhuàng) động từ: đâm, va chạm
+似乎 (sìhū) phó từ: dường như
+力量 (lìliàng) danh từ: sức mạnh
+命令 (mìnglìng) động/danh từ: ra lệnh; mệnh lệnh
+威胁 (wēixié) động/danh từ: đe dọa
+日子 (rìzi) danh từ: ngày tháng; cuộc sống
+享受 (xiǎngshòu) động từ: tận hưởng
+战争 (zhànzhēng) danh từ: chiến tranh
+恭喜 (gōngxǐ) động từ: chúc mừng
+利用 (lìyòng) động từ: lợi dụng, tận dụng
+恨 (hèn) động từ: hận, căm ghét
+训练 (xùnliàn) động/danh từ: huấn luyện; sự huấn luyện
+酒吧 (jiǔbā) danh từ: quán bar
+身份 (shēnfèn) danh từ: thân phận, thân phận, danh tính
+模特 (mótè) danh từ: người mẫu
+一旦 (yídàn) liên từ: một khi
+追 (zhuī) động từ: đuổi theo
+群 (qún) lượng từ/danh từ: bầy, nhóm
+面对 (miànduì) động từ: đối mặt
+居然 (jūrán) phó từ: vậy mà, lại còn
+雷 (léi) danh từ: sấm; mìn
+真实 (zhēnshí) tính từ: chân thực
+人生 (rénshēng) danh từ: cuộc đời
+受伤 (shòushāng) động từ: bị thương
+夜 (yè) danh từ: đêm
+属于 (shǔyú) động từ: thuộc về
+出色 (chūsè) tính từ: xuất sắc
+目前 (mùqián) danh từ/phó từ: hiện nay, hiện tại
+锁 (suǒ) danh từ/động từ: khóa; khóa lại
+梦想 (mèngxiǎng) danh/động từ: ước mơ; mơ ước
+人员 (rényuán) danh từ: nhân viên, nhân sự
+英雄 (yīngxióng) danh từ: anh hùng
+感受 (gǎnshòu) động/danh từ: cảm nhận; cảm giác
+吻 (wěn) động/danh từ: hôn; nụ hôn
+逃 (táo) động từ: chạy trốn
+数 (shù) danh từ: số; con số
+公寓 (gōngyù) danh từ: căn hộ, chung cư
+文件 (wénjiàn) danh từ: tài liệu, văn kiện
+寻找 (xúnzhǎo) động từ: tìm kiếm
+烂 (làn) tính từ: tồi, nát
+不然 (bùrán) liên từ: nếu không thì
+欠 (qiàn) động từ: nợ, thiếu
+反应 (fǎnyìng) động/danh từ: phản ứng
+意外 (yìwài) danh/tính từ: ngoài ý muốn; bất ngờ
+食物 (shíwù) danh từ: thức ăn
+遗憾 (yíhàn) danh/tính từ: tiếc nuối; đáng tiếc
+反正 (fǎnzhèng) phó từ: dù sao thì
+设计 (shèjì) động/danh từ: thiết kế
+醉 (zuì) tính từ/động từ: say; say rượu
+私人 (sīrén) tính từ: cá nhân, riêng tư
+某 (mǒu) đại từ: nào đó
+伟大 (wěidà) tính từ: vĩ đại
+臭 (chòu) tính từ: hôi, thối
+自从 (zìcóng) giới từ/liên từ: từ khi
+签 (qiān) động từ: ký (tên)
+颗 (kē) lượng từ: dùng cho hạt, trái tim...
+朝 (cháo) giới từ/động từ: hướng về; triều đại (đọc zhāo trong 朝阳)
+呼吸 (hūxī) động từ: hô hấp, thở
+明星 (míngxīng) danh từ: ngôi sao, minh tinh
+超级 (chāojí) phó/tính từ: siêu, cực kỳ
+破坏 (pòhuài) động từ: phá hoại
+角色 (juésè) danh từ: vai diễn, vai trò
+顿 (dùn) lượng từ: bữa; trận (đòn)
+便 (biàn) phó từ: liền, ngay
+包括 (bāokuò) động từ: bao gồm
+时刻 (shíkè) danh từ: thời khắc
+相当 (xiāngdāng) phó/tính từ: khá, tương đối; tương đương
+闻 (wén) động từ: ngửi
+公平 (gōngpíng) tính từ: công bằng
+堆 (duī) lượng từ/danh từ: đống, chồng chất; tích tụ; xếp chồng; chất
+俱乐部 (jùlèbù) danh từ: câu lạc bộ
+通常 (tōngcháng) phó từ: thông thường
+咬 (yǎo) động từ: cắn
+造成 (zàochéng) động từ: gây ra
+信号 (xìnhào) danh từ: tín hiệu
+充满 (chōngmǎn) động từ: tràn đầy
+断 (duàn) động từ: đứt; ngắt; cắt đứt
+抢 (qiǎng) động từ: cướp, giành lấy
+现实 (xiànshí) danh/tính từ: hiện thực; thực tế
+恢复 (huīfù) động từ: khôi phục, hồi phục
+确认 (quèrèn) động từ: xác nhận
+怀孕 (huáiyùn) động từ: mang thai
+资料 (zīliào) danh từ: tài liệu, tư liệu
+婚姻 (hūnyīn) danh từ: hôn nhân
+圈 (quān) danh từ/lượng từ: vòng, vòng tròn
+脑袋 (nǎodai) danh từ: đầu
+分手 (fēnshǒu) động từ: chia tay
+心理 (xīnlǐ) danh từ: tâm lý
+项 (xiàng) lượng từ: hạng, mục
+记忆 (jìyì) danh/động từ: ký ức; ghi nhớ
+紧急 (jǐnjí) tính từ: khẩn cấp
+接近 (jiējìn) động/tính từ: tiếp cận; gần
+吵 (chǎo) tính/động từ: ồn ào; cãi nhau
+权利 (quánlì) danh từ: quyền lợi, quyền hạn
+冠军 (guànjūn) danh từ: quán quân, vô địch
+教练 (jiàoliàn) danh từ: huấn luyện viên
+对方 (duìfāng) danh từ: đối phương
+随时 (suíshí) phó từ: bất cứ lúc nào
+敌人 (dírén) danh từ: kẻ thù
+背 (bēi) động từ: mang, vác; học thuộc (đọc bèi khi nghĩa là lưng hoặc phản bội)
+人物 (rénwù) danh từ: nhân vật; nhân vật nổi tiếng
+猪 (zhū) danh từ: con lợn, con heo
+感激 (gǎnjī) động/tính từ: cảm kích, biết ơn
+嫁 (jià) động từ: gả, lấy chồng
+挑战 (tiǎozhàn) động/danh từ: thách thức; thử thách
+非 (fēi) phó/tính từ: không; phi, trái với (thường dùng trong 非常, 非法...)
+状态 (zhuàngtài) danh từ: trạng thái, tình trạng
+报道 (bàodào) động/danh từ: đưa tin, báo cáo; bản tin
+参与 (cānyù) động từ: tham gia
+彼此 (bǐcǐ) đại từ: lẫn nhau, nhau
+到达 (dàodá) động từ: đến, tới nơi
+显示 (xiǎnshì) động từ: hiển thị; cho thấy
+刻 (lìkè) phó từ: lập tức, ngay lập tức
+吐 (tù) động từ: nôn; nhổ; phun ra
+取消 (qǔxiāo) động từ: hủy bỏ, hủy, bãi bỏ
+离婚 (líhūn) động từ: ly hôn
+等待 (děngdài) động từ: chờ đợi
+尽力 (jìnlì) động từ: cố gắng hết sức
+庆祝 (qìngzhù) động từ: chúc mừng, kỷ niệm
+假装 (jiǎzhuāng) động từ: giả vờ
+吹 (chuī) động từ: thổi
+在乎 (zàihu) động từ: để ý, quan tâm
+状况 (zhuàngkuàng) danh từ: tình hình, tình trạng
+心脏 (xīnzàng) danh từ: tim
+似的 (shìde) trợ từ: giống như
+国王 (guówáng) danh từ: quốc vương
+项目 (xiàngmù) danh từ: hạng mục, dự án
+集中 (jízhōng) động/tính từ: tập trung
+实话 (shíhuà) danh từ: lời nói thật
+表情 (biǎoqíng) danh từ: biểu cảm
+冒险 (màoxiǎn) động từ: mạo hiểm
+胜利 (shènglì) động/danh từ: thắng lợi; chiến thắng
+官 (guān) danh từ: quan chức
+直 (zhí) phó/tính từ: thẳng; trực tiếp
+期待 (qīdài) động từ: mong đợi
+保险 (bǎoxiǎn) danh từ: bảo hiểm
+单独 (dāndú) tính/phó từ: một mình, riêng lẻ
+专家 (zhuānjiā) danh từ: chuyên gia
+赶快 (gǎnkuài) phó từ: nhanh lên
+风格 (fēnggé) danh từ: phong cách
+机器 (jīqì) danh từ: máy móc
+方 (fāng) danh từ: phía, phương
+尽快 (jǐnkuài) phó từ: sớm nhất có thể
+价值 (jiàzhí) danh từ: giá trị
+切 (qiē) động từ: cắt
+墙 (qiáng) danh từ: tường
+彻底 (chèdǐ) tính/phó từ: triệt để, hoàn toàn
+翻 (fān) động từ: lật, lộn; dịch
+摆 (bǎi) động từ: đặt, bày
+请求 (qǐngqiú) động/danh từ: yêu cầu; lời yêu cầu
+命运 (mìngyùn) danh từ: số phận
+特殊 (tèshū) tính từ: đặc biệt
+老实 (lǎoshi) tính từ: thật thà
+年代 (niándài) danh từ: thời đại, thập niên
+士兵 (shìbīng) danh từ: binh lính
+以来 (yǐlái) phương vị từ: từ... đến nay
+屋子 (wūzi) danh từ: căn phòng, ngôi nhà
+制造 (zhìzào) động từ: chế tạo, sản xuất
+退 (tuì) động từ: lùi; trả lại
+戒指 (jièzhi) danh từ: nhẫn
+洞 (dòng) danh từ: hang, lỗ
+作品 (zuòpǐn) danh từ: tác phẩm
+则 (zé) liên từ: thì, còn
+去世 (qùshì) động từ: qua đời
+规则 (guīzé) danh từ: quy tắc
+说服 (shuōfú) động từ: thuyết phục
+产生 (chǎnshēng) động từ: sinh ra, tạo ra
+布 (bù) danh từ: vải
+时代 (shídài) danh từ: thời đại
+接触 (jiēchù) động/danh từ: tiếp xúc
+卡车 (kǎchē) danh từ: xe tải
+规矩 (guījǔ) danh từ: quy củ, quy định
+部门 (bùmén) danh từ: bộ phận, phòng ban
+基本 (jīběn) tính từ: cơ bản
+分析 (fēnxī) động từ: phân tích
+地区 (dìqū) danh từ: khu vực
+导致 (dǎozhì) động từ: dẫn đến
+对待 (duìdài) động từ: đối xử
+主人 (zhǔrén) danh từ: chủ nhân
+宣布 (xuānbù) động từ: tuyên bố
+空间 (kōngjiān) danh từ: không gian
+想念 (xiǎngniàn) động từ: nhớ nhung
+程序 (chéngxù) danh từ: trình tự; chương trình
+炒 (chǎo) động từ: xào
+情绪 (qíngxù) danh từ: cảm xúc, tâm trạng
+创造 (chuàngzào) động từ: sáng tạo, tạo ra
+范围 (fànwéi) danh từ: phạm vi
+称 (chēng) động từ: gọi là, xưng là
+尽量 (jǐnliàng) phó từ: cố gắng, hết sức có thể
+亲自 (qīnzì) phó từ: đích thân
+石头 (shítou) danh từ: đá
+细节 (xìjié) danh từ: chi tiết
+顶 (dǐng) động/lượng từ: đội; cái (mũ...)
+道理 (dàolǐ) danh từ: đạo lý, lẽ phải
+运气 (yùnqi) danh từ: vận may
+喊 (hǎn) động từ: hét, gọi to
+制作 (zhìzuò) động từ: chế tác, sản xuất
+相处 (xiāngchǔ) động từ: sống hòa hợp, chung sống
+度过 (dùguò) động từ: trải qua
+奇迹 (qíjì) danh từ: kỳ tích, phép màu
+媒体 (méitǐ) danh từ: truyền thông
+赶紧 (gǎnjǐn) phó từ: mau lên, nhanh chóng
+匹 (pǐ) lượng từ: dùng cho ngựa, vải...
+建立 (jiànlì) động từ: xây dựng, thành lập
+无所谓 (wúsuǒwèi) động/tính từ: không sao, không quan trọng
+表达 (biǎodá) động từ: biểu đạt, bày tỏ
+一辈子 (yíbèizi) danh từ: cả đời
+神秘 (shénmì) tính từ: thần bí, bí ẩn
+实现 (shíxiàn) động từ: thực hiện
+政治 (zhèngzhì) danh từ: chính trị
+巨大 (jùdà) tính từ: to lớn, khổng lồ
+对手 (duìshǒu) danh từ: đối thủ
+刺激 (cìjī) động/tính từ: kích thích; gay cấn
+凭 (píng) giới từ/động từ: dựa vào; bằng
+废话 (fèihuà) danh từ: lời vô ích, lời nhảm
+掌握 (zhǎngwò) động từ: nắm vững, kiểm soát
+脖子 (bózi) danh từ: cổ
+玩具 (wánjù) danh từ: đồ chơi
+满足 (mǎnzú) động/tính từ: thỏa mãn, đáp ứng
+传统 (chuántǒng) danh từ/tính từ: truyền thống
+念 (niàn) động từ: đọc; nhớ; nghĩ đến
+重复 (chóngfù) động/tính từ: lặp lại
+和平 (hépíng) danh/tính từ: hòa bình
+欣赏 (xīnshǎng) động từ: thưởng thức, đánh giá cao
+支票 (zhīpiào) danh từ: séc
+理论 (lǐlùn) danh từ: lý luận, lý thuyết
+角度 (jiǎodù) danh từ: góc độ
+年纪 (niánjì) danh từ: tuổi tác
+观察 (guānchá) động từ: quan sát
+老鼠 (lǎoshǔ) danh từ: con chuột
+龙 (lóng) danh từ: rồng
+盖 (gài) động từ: đậy; xây; che
+移动 (yídòng) động từ: di chuyển
+不断 (búduàn) phó/tính từ: không ngừng
+公主 (gōngzhǔ) danh từ: công chúa
+滑 (huá) động/tính từ: trượt; trơn
+摸 (mō) động từ: sờ, chạm
+思考 (sīkǎo) động từ: suy nghĩ
+关闭 (guānbì) động từ: đóng, tắt
+幻想 (huànxiǎng) động/danh từ: tưởng tượng; ảo tưởng
+甩 (shuǎi) động từ: vung; vứt; bỏ
+伙伴 (huǒbàn) danh từ: bạn đồng hành
+插 (chā) động từ: cắm, xen vào
+达到 (dádào) động từ: đạt đến
+总之 (zǒngzhī) phó từ: nói chung, tóm lại
+亮 (liàng) tính/động từ: sáng; làm sáng
+程度 (chéngdù) danh từ: mức độ
+碎 (suì) tính/động từ: vỡ, vụn
+在于 (zàiyú) động từ: nằm ở, ở chỗ
+教训 (jiàoxùn) danh/động từ: bài học; dạy dỗ
+权力 (quánlì) danh từ: quyền lực
+稳定 (wěndìng) tính/động từ: ổn định
+尊敬 (zūnjìng) động từ: tôn trọng
+坚强 (jiānqiáng) tính từ: kiên cường
+数据 (shùjù) danh từ: dữ liệu
+玻璃 (bōli) danh từ: thủy tinh, kính
+勇气 (yǒngqì) danh từ: dũng khí
+员工 (yuángōng) danh từ: nhân viên
+好奇 (hàoqí) tính từ: tò mò
+了不起 (liǎobuqǐ) tính từ: giỏi, phi thường
+砍 (kǎn) động từ: chặt, chém
+假设 (jiǎshè) động/danh từ: giả sử; giả thiết
+借口 (jièkǒu) danh từ: cái cớ
+土地 (tǔdì) danh từ: đất đai
+平 (píng) tính từ: bằng phẳng; bình thường
+抱怨 (bàoyuàn) động từ: phàn nàn
+承受 (chéngshòu) động từ: chịu đựng
+时尚 (shíshàng) danh/tính từ: thời trang
+病毒 (bìngdú) danh từ: virus
+设备 (shèbèi) danh từ: thiết bị
+硬 (yìng) tính từ: cứng
+娶 (qǔ) động từ: cưới (vợ)
+投资 (tóuzī) động/danh từ: đầu tư
+过分 (guòfèn) tính từ: quá đáng
+对象 (duìxiàng) danh từ: đối tượng
+一致 (yízhì) tính từ: nhất trí, đồng nhất
+魅力 (mèilì) danh từ: sức hấp dẫn
+实验 (shíyàn) danh từ/động từ: thí nghiệm
+恋爱 (liàn’ài) động/danh từ: yêu đương, tình yêu
+话题 (huàtí) danh từ: chủ đề
+市场 (shìchǎng) danh từ: thị trường
+团 (tuán) danh/lượng từ: đoàn, nhóm
+建筑 (jiànzhù) danh/động từ: kiến trúc; xây dựng
+损失 (sǔnshī) động/danh từ: tổn thất, mất mát
+王子 (wángzǐ) danh từ: hoàng tử
+自豪 (zìháo) tính từ: tự hào
+投入 (tóurù) động từ: đầu tư;投入 vào
+成熟 (chéngshú) tính/động từ: trưởng thành; chín chắn
+表明 (biǎomíng) động từ: biểu thị, cho thấy
+幅 (fú) lượng từ: bức (tranh, ảnh)
+工具 (gōngjù) danh từ: công cụ
+骨头 (gǔtou) danh từ: xương
+踩 (cǎi) động từ: giẫm, đạp
+假如 (jiǎrú) liên từ: nếu như
+合同 (hétóng) danh từ: hợp đồng
+争取 (zhēngqǔ) động từ: tranh thủ, giành lấy
+胸 (xiōng) danh từ: ngực
+当地 (dāngdì) danh từ/tính từ: địa phương
+微笑 (wēixiào) động/danh từ: mỉm cười; nụ cười
+出口 (chūkǒu) danh/động từ: cửa ra; xuất khẩu
+蛇 (shé) danh từ: con rắn
+乖 (guāi) tính từ: ngoan
+内部 (nèibù) danh từ: bên trong, nội bộ
+系 (xì) động từ: buộc, thắt
+姿势 (zīshì) danh từ: tư thế
+瞎 (xiā) tính từ: mù; linh tinh
+卧室 (wòshì) danh từ: phòng ngủ
+手指 (shǒuzhǐ) danh từ: ngón tay
+哎 (āi) thán từ: ôi, này
+资格 (zīgé) danh từ: tư cách, điều kiện
+辞职 (cízhí) động từ: từ chức, nghỉ việc
+合法 (héfǎ) tính từ: hợp pháp
+搜索 (sōusuǒ) động từ: tìm kiếm
+工厂 (gōngchǎng) danh từ: nhà máy
+独立 (dúlì) tính/động từ: độc lập; tự lập
+决赛 (juésài) danh từ: trận chung kết
+网络 (wǎngluò) danh từ: mạng lưới, internet
+毛病 (máobìng) danh từ: khuyết điểm, lỗi, bệnh
+晕 (yūn) động/tính từ: choáng, chóng mặt
+公开 (gōngkāi) tính/động từ: công khai
+观点 (guāndiǎn) danh từ: quan điểm
+说不定 (shuōbudìng) phó từ: không chừng, có thể
+交换 (jiāohuàn) động từ: trao đổi
+拥抱 (yōngbào) động/danh từ: ôm; cái ôm
+万一 (wànyī) liên từ: nhỡ như, vạn nhất
+发明 (fāmíng) động/danh từ: phát minh
+重大 (zhòngdà) tính từ: quan trọng, lớn lao
+组合 (zǔhé) động/danh từ: tổ hợp, kết hợp
+思想 (sīxiǎng) danh từ: tư tưởng, suy nghĩ
+针对 (zhēnduì) giới từ/động từ: nhằm vào, đối với
+具体 (jùtǐ) tính từ: cụ thể
+领导 (lǐngdǎo) danh/động từ: lãnh đạo
+主题 (zhǔtí) danh từ: chủ đề
+牙齿 (yáchǐ) danh từ: răng
+绕 (rào) động từ: vòng quanh, quấn
+主任 (zhǔrèn) danh từ: chủ nhiệm, trưởng phòng
+驾驶 (jiàshǐ) động từ: lái xe
+应付 (yìngfu) động từ: ứng phó, đối phó
+财产 (cáichǎn) danh từ: tài sản
+吵架 (chǎojià) động từ: cãi nhau
+服装 (fúzhuāng) danh từ: quần áo, trang phục
+高级 (gāojí) tính từ: cao cấp
+欧洲 (Ōuzhōu) danh từ: châu Âu
+风险 (fēngxiǎn) danh từ: rủi ro
+挡 (dǎng) động từ: chắn, cản
+后果 (hòuguǒ) danh từ: hậu quả
+个性 (gèxìng) danh từ: cá tính
+交往 (jiāowǎng) động từ: giao tiếp, qua lại
+立即 (lìjí) phó từ: ngay lập tức
+避免 (bìmiǎn) động từ: tránh, tránh khỏi
+保留 (bǎoliú) động từ: giữ lại, bảo lưu
+批 (pī) lượng từ: lô, đợt
+捡 (jiǎn) động từ: nhặt
+持续 (chíxù) động/tính từ: tiếp tục, kéo dài
+猴子 (hóuzi) danh từ: con khỉ
+采取 (cǎiqǔ) động từ: áp dụng, tiến hành
+升 (shēng) động từ: lên, tăng; thăng chức
+类型 (lèixíng) danh từ: loại, kiểu
+金属 (jīnshǔ) danh từ: kim loại
+合理 (hélǐ) tính từ: hợp lý
+期间 (qījiān) danh từ: khoảng thời gian
+暗 (àn) tính từ: tối, tối tăm
+产品 (chǎnpǐn) danh từ: sản phẩm
+精力 (jīnglì) danh từ: tinh lực, sức lực
+退休 (tuìxiū) động từ: nghỉ hưu
+胡说 (húshuō) động từ/danh từ: nói linh tinh, nói bậy
+指挥 (zhǐhuī) động từ/danh từ: chỉ huy
+丑 (chǒu) tính từ: xấu, xấu xí
+自动 (zìdòng) tính từ/phó từ: tự động
+法院 (fǎyuàn) danh từ: tòa án
+依然 (yīrán) phó từ: vẫn, vẫn còn
+平静 (píngjìng) tính từ: bình tĩnh, yên bình
+蹲 (dūn) động từ: ngồi xổm
+发表 (fābiǎo) động từ: phát biểu, công bố
+演讲 (yǎnjiǎng) động/danh từ: diễn thuyết; bài diễn thuyết
+滴 (dī) lượng từ/danh từ: giọt
+戒 (jiè) động từ: cai, bỏ; giới luật
+成长 (chéngzhǎng) động từ: trưởng thành, phát triển
+深刻 (shēnkè) tính từ: sâu sắc
+划 (huá) động từ: chèo; vạch,划
+光临 (guānglín) động từ: ghé thăm (cách nói kính trọng)
+诗 (shī) danh từ: thơ
+占 (zhàn) động từ: chiếm
+唉 (āi) thán từ: ôi, than ôi
+背景 (bèijǐng) danh từ: bối cảnh, nền tảng
+救护车 (jiùhùchē) danh từ: xe cứu thương
+模仿 (mófǎng) động từ: bắt chước
+采访 (cǎifǎng) động/danh từ: phỏng vấn
+评价 (píngjià) động/danh từ: đánh giá
+强烈 (qiángliè) tính từ: mạnh mẽ, mãnh liệt
+挣 (zhèng) động từ: kiếm (tiền)
+违反 (wéifǎn) động từ: vi phạm
+阶段 (jiēduàn) danh từ: giai đoạn
+否认 (fǒurèn) động từ: phủ nhận
+逃避 (táobì) động từ: trốn tránh
+频道 (píndào) danh từ: kênh
+时期 (shíqī) danh từ: thời kỳ
+物质 (wùzhì) danh từ: vật chất
+传说 (chuánshuō) danh từ/động từ: truyền thuyết; truyền rằng
+射击 (shèjī) động từ: bắn
+伸 (shēn) động từ: duỗi, đưa ra
+愿望 (yuànwàng) danh từ: nguyện vọng
+兔子 (tùzi) danh từ: con thỏ
+形象 (xíngxiàng) danh từ: hình tượng, hình ảnh
+事物 (shìwù) danh từ: sự vật
+绳子 (shéngzi) danh từ: dây thừng
+发挥 (fāhuī) động từ: phát huy
+纪念 (jìniàn) động/danh từ: kỷ niệm
+倒霉 (dǎoméi) tính từ: xui xẻo
+毕竟 (bìjìng) phó từ: dù sao, rốt cuộc
+道德 (dàodé) danh từ: đạo đức
+安慰 (ānwèi) động/danh từ: an ủi; sự an ủi
+肌肉 (jīròu) danh từ: cơ bắp
+娱乐 (yúlè) động/danh từ: giải trí
+睁 (zhēng) động từ: mở (mắt)
+经典 (jīngdiǎn) tính/danh từ: kinh điển; tác phẩm kinh điển
+显得 (xiǎnde) động từ: tỏ ra, có vẻ
+进步 (jìnbù) động/danh từ: tiến bộ
+追求 (zhuīqiú) động từ: theo đuổi
+趁 (chèn) giới từ: nhân lúc, tranh thủ lúc
+敏感 (mǐngǎn) tính từ: nhạy cảm
+博物馆 (bówùguǎn) danh từ: bảo tàng
+遵守 (zūnshǒu) động từ: tuân thủ
+煮 (zhǔ) động từ: nấu, luộc
+采访 (cǎifǎng) động/danh từ: phỏng vấn (đã có ở trên, lặp lại theo danh sách)
+评价 (píngjià) động/danh từ: đánh giá
+强烈 (qiángliè) tính từ: mãnh liệt, mạnh mẽ
+挣 (zhèng) động từ: kiếm (tiền)
+违反 (wéifǎn) động từ: vi phạm
+阶段 (jiēduàn) danh từ: giai đoạn
+否认 (fǒurèn) động từ: phủ nhận
+逃避 (táobì) động từ: trốn tránh
+频道 (píndào) danh từ: kênh
+时期 (shíqī) danh từ: thời kỳ
+物质 (wùzhì) danh từ: vật chất
+传说 (chuánshuō) danh từ/động từ: truyền thuyết; truyền rằng
+射击 (shèjī) động từ: bắn
+伸 (shēn) động từ: duỗi, đưa ra
+愿望 (yuànwàng) danh từ: nguyện vọng
+兔子 (tùzi) danh từ: con thỏ
+形象 (xíngxiàng) danh từ: hình tượng, hình ảnh
+事物 (shìwù) danh từ: sự vật
+绳子 (shéngzi) danh từ: dây thừng
+发挥 (fāhuī) động từ: phát huy
+纪念 (jìniàn) động/danh từ: kỷ niệm
+倒霉 (dǎoméi) tính từ: xui xẻo
+毕竟 (bìjìng) phó từ: dù sao, rốt cuộc
+道德 (dàodé) danh từ: đạo đức
+安慰 (ānwèi) động/danh từ: an ủi; sự an ủi
+肌肉 (jīròu) danh từ: cơ bắp
+娱乐 (yúlè) động/danh từ: giải trí
+睁 (zhēng) động từ: mở (mắt)
+经典 (jīngdiǎn) tính/danh từ: kinh điển
+显得 (xiǎnde) động từ: có vẻ, tỏ ra
+进步 (jìnbù) động/danh từ: tiến bộ
+追求 (zhuīqiú) động từ: theo đuổi
+趁 (chèn) giới từ: nhân lúc
+敏感 (mǐngǎn) tính từ: nhạy cảm
+博物馆 (bówùguǎn) danh từ: bảo tàng
+遵守 (zūnshǒu) động từ: tuân thủ
+煮 (zhǔ) động từ: nấu, luộc
+承担 (chéngdān) động từ: đảm nhận, gánh chịu
+拆 (chāi) động từ: tháo, dỡ
+天空 (tiānkōng) danh từ: bầu trời
+至于 (zhìyú) giới từ/liên từ: còn về, đối với
+登记 (dēngjì) động từ: đăng ký, ghi danh
+骂 (mà) động từ: mắng, chửi
+指导 (zhǐdǎo) động từ/danh từ: chỉ đạo, hướng dẫn
+不安 (bù’ān) tính từ: bất an, lo lắng
+相关 (xiāngguān) tính từ: liên quan
+身材 (shēncái) danh từ: vóc dáng
+讽刺 (fěngcì) động/danh từ: châm biếm
+抓紧 (zhuājǐn) động từ: nắm chặt; tranh thủ
+圆 (yuán) tính từ/danh từ: tròn; hình tròn
+沉默 (chénmò) động/tính từ: im lặng
+严肃 (yánsù) tính từ: nghiêm túc
+配合 (pèihé) động từ: phối hợp
+称呼 (chēnghu) động/danh từ: gọi, xưng hô
+逗 (dòu) động từ: chọc, trêu
+标志 (biāozhì) danh/động từ: dấu hiệu; đánh dấu
+平常 (píngcháng) tính từ/phó từ: bình thường, thường ngày
+摇 (yáo) động từ: lắc
+完整 (wánzhěng) tính từ: hoàn chỉnh
+肩膀 (jiānbǎng) danh từ: vai
+宣传 (xuānchuán) động/danh từ: tuyên truyền
+谈判 (tánpàn) động/danh từ: đàm phán
+隔壁 (gébì) danh từ/tính từ: bên cạnh, hàng xóm
+商业 (shāngyè) danh từ: thương mại
+自私 (zìsī) tính từ: ích kỷ
+沙漠 (shāmò) danh từ: sa mạc
+亿 (yì) số từ: trăm triệu
+手套 (shǒutào) danh từ: găng tay
+面临 (miànlín) động từ: đối mặt với
+等于 (děngyú) động từ: bằng, tương đương
+当心 (dāngxīn) động từ: cẩn thận
+经营 (jīngyíng) động từ: kinh doanh, quản lý
+出席 (chūxí) động từ: tham dự
+课程 (kèchéng) danh từ: khóa học, môn học
+字母 (zìmǔ) danh từ: chữ cái
+项链 (xiàngliàn) danh từ: dây chuyền
+劝 (quàn) động từ: khuyên
+资金 (zījīn) danh từ: vốn, nguồn vốn
+原则 (yuánzé) danh từ: nguyên tắc
+哪怕 (nǎpà) liên từ: cho dù, dù cho
+纪录 (jìlù) danh từ: kỷ lục, ghi chép
+玉米 (yùmǐ) danh từ: ngô, bắp
+宠物 (chǒngwù) danh từ: thú cưng
+灰 (huī) danh từ/tính từ: màu xám; tro
+广场 (guǎngchǎng) danh từ: quảng trường
+限制 (xiànzhì) động/danh từ: hạn chế, giới hạn
+无数 (wúshù) tính từ: vô số
+烫 (tàng) tính từ/động từ: nóng; làm bỏng
+善良 (shànliáng) tính từ: lương thiện
+表面 (biǎomiàn) danh từ: bề mặt, bên ngoài
+主席 (zhǔxí) danh từ: chủ tịch
+智慧 (zhìhuì) danh từ: trí tuệ
+主动 (zhǔdòng) tính từ/phó từ: chủ động
+联合 (liánhé) động/tính từ: liên hợp, kết hợp
+漏 (lòu) động từ: rò rỉ, bỏ sót
+气氛 (qìfēn) danh từ: bầu không khí
+批准 (pīzhǔn) động từ: phê chuẩn, cho phép
+可靠 (kěkào) tính từ: đáng tin cậy
+体验 (tǐyàn) động/danh từ: trải nghiệm
+录音 (lùyīn) động/danh từ: ghi âm
+编辑 (biānjí) động/danh từ: biên tập; biên tập viên
+优势 (yōushì) danh từ: ưu thế
+临时 (línshí) tính từ: tạm thời
+黄金 (huángjīn) danh từ: vàng
+温柔 (wēnróu) tính từ: dịu dàng
+成就 (chéngjiù) danh/động từ: thành tựu; đạt được
+方案 (fāng’àn) danh từ: phương án
+形容 (xíngróng) động từ: miêu tả
+利益 (lìyì) danh từ: lợi ích
+询问 (xúnwèn) động từ: hỏi, thăm hỏi
+军事 (jūnshì) danh từ: quân sự
+捐 (juān) động từ: quyên góp
+销售 (xiāoshòu) động/danh từ: bán hàng, tiêu thụ
+结论 (jiélùn) danh từ: kết luận
+平衡 (pínghéng) danh/động từ: cân bằng
+良好 (liánghǎo) tính từ: tốt đẹp
+工人 (gōngrén) danh từ: công nhân
+自愿 (zìyuàn) tính từ: tự nguyện
+祝福 (zhùfú) động/danh từ: chúc phúc
+措施 (cuòshī) danh từ: biện pháp
+化学 (huàxué) danh từ: hóa học
+调整 (tiáozhěng) động từ: điều chỉnh
+胃 (wèi) danh từ: dạ dày
+过敏 (guòmǐn) động/tính từ: dị ứng
+包裹 (bāoguǒ) danh/động từ: gói hàng; bao bọc
+妇女 (fùnǚ) danh từ: phụ nữ
+地毯 (dìtǎn) danh từ: thảm
+总算 (zǒngsuàn) phó từ: cuối cùng thì
+宴会 (yànhuì) danh từ: tiệc, yến tiệc
+怀念 (huáiniàn) động từ: nhớ nhung, hoài niệm
+代替 (dàitì) động từ: thay thế
+干脆 (gāncuì) phó/tính từ: dứt khoát, thẳng thắn
+温暖 (wēnnuǎn) tính từ/động từ: ấm áp; làm ấm
+出版 (chūbǎn) động từ: xuất bản
+主持 (zhǔchí) động từ: chủ trì, dẫn chương trình
+缺乏 (quēfá) động từ: thiếu, thiếu hụt
+义务 (yìwù) danh từ: nghĩa vụ
+连续 (liánxù) động/tính từ: liên tục
+蜜蜂 (mìfēng) danh từ: con ong
+夸张 (kuāzhāng) tính/động từ: khoa trương, phóng đại
+保存 (bǎocún) động từ: bảo quản, lưu giữ
+如今 (rújīn) danh từ/phó từ: ngày nay, hiện nay
+不如 (bùrú) động từ: không bằng
+迟早 (chízǎo) phó từ: sớm muộn gì
+电台 (diàntái) danh từ: đài phát thanh
+推荐 (tuījiàn) động từ: giới thiệu, đề cử
+鼓掌 (gǔzhǎng) động từ: vỗ tay
+撕 (sī) động từ: xé
+咨询 (zīxún) động từ/danh từ: tư vấn; sự tư vấn
+糊涂 (hútú) tính từ: hồ đồ, không rõ ràng
+燃烧 (ránshāo) động từ: đốt cháy, cháy
+豪华 (háohuá) tính từ: xa hoa, sang trọng
+轻易 (qīngyì) phó từ/tính từ: dễ dàng
+青 (qīng) tính từ: xanh, màu xanh non
+软 (ruǎn) tính từ: mềm
+人口 (rénkǒu) danh từ: dân số
+银 (yín) danh từ: bạc
+功能 (gōngnéng) danh từ: chức năng
+明确 (míngquè) tính/động từ: rõ ràng; xác định
+把握 (bǎwò) động/danh từ: nắm chắc; sự chắc chắn
+激烈 (jīliè) tính từ: kịch liệt, gay gắt
+扶 (fú) động từ: đỡ, dìu
+集合 (jíhé) động/danh từ: tập hợp; tập hợp lại
+秘书 (mìshū) danh từ: thư ký
+闯 (chuǎng) động từ: xông vào, xông pha
+事先 (shìxiān) phó từ: trước, từ trước
+复制 (fùzhì) động từ: sao chép
+摄影 (shèyǐng) động/danh từ: chụp ảnh; nhiếp ảnh
+闪电 (shǎndiàn) danh từ: tia chớp
+车库 (chēkù) danh từ: nhà để xe
+破产 (pòchǎn) động từ: phá sản
+沙滩 (shātān) danh từ: bãi cát, bãi biển
+着火 (zháohuǒ) động từ: bốc cháy
+移民 (yímín) động/danh từ: di dân, người nhập cư
+日期 (rìqī) danh từ: ngày tháng, ngày
+赞成 (zànchéng) động từ: tán thành
+热爱 (rè’ài) động từ: yêu thích, yêu mến
+摩托车 (mótuōchē) danh từ: xe máy
+形式 (xíngshì) danh từ: hình thức
+矛盾 (máodùn) danh/tính từ: mâu thuẫn
+现象 (xiànxiàng) danh từ: hiện tượng
+结合 (jiéhé) động từ: kết hợp
+相似 (xiāngsì) tính từ: tương tự, giống nhau
+领域 (lǐngyù) danh từ: lĩnh vực
+充分 (chōngfèn) tính từ/phó từ: đầy đủ,充分
+据说 (jùshuō) phó từ: nghe nói rằng
+电池 (diànchí) danh từ: pin, ắc quy
+平安 (píng’ān) tính từ: bình an, an toàn
+家乡 (jiāxiāng) danh từ: quê hương
+迅速 (xùnsù) tính từ/phó từ: nhanh chóng
+前途 (qiántú) danh từ: tương tương, tiền đồ
+现代 (xiàndài) danh/tính từ: hiện đại
+成立 (chénglì) động từ: thành lập
+弱 (ruò) tính từ: yếu
+妨碍 (fáng’ài) động từ: cản trở
+挥 (huī) động từ: vẫy, vung
+装饰 (zhuāngshì) động/danh từ: trang trí
+诊断 (zhěnduàn) động/danh từ: chẩn đoán
+资源 (zīyuán) danh từ: tài nguyên
+成人 (chéngrèn) danh từ/tính từ: người lớn; trưởng thành
+独特 (dútè) tính từ: độc đáo, đặc biệt
+体会 (tǐhuì) động/danh từ: cảm nhận, trải nghiệm
+腰 (yāo) danh từ: eo, lưng
+生产 (shēngchǎn) động/danh từ: sản xuất
+播放 (bōfàng) động từ: phát, chiếu
+光明 (guāngmíng) tính/danh từ: sáng sủa, ánh sáng
+贷款 (dàikuǎn) danh/động từ: khoản vay; cho vay
+胆小鬼 (dǎnxiǎoguǐ) danh từ: kẻ nhát gan
+钓 (diào) động từ: câu cá
+地震 (dìzhèn) danh từ: động đất
+转变 (zhuǎnbiàn) động/danh từ: thay đổi, chuyển biến
+最初 (zuìchū) tính từ/danh từ: ban đầu
+组成 (zǔchéng) động từ: tạo thành, cấu thành
+各自 (gèzì) đại từ: mỗi người, riêng mỗi
+摘 (zhāi) động từ: hái,摘 xuống
+专心 (zhuānxīn) tính từ: chuyên tâm, tập trung
+告别 (gàobié) động từ: tạm biệt, chia tay
+贡献 (gòngxiàn) động/danh từ: cống hiến; đóng góp
+地位 (dìwèi) danh từ: địa vị
+始终 (shǐzhōng) phó từ: từ đầu đến cuối, luôn luôn
+打交道 (dǎ jiāodào) động từ: giao tiếp, tiếp xúc
+账户 (zhànghù) danh từ: tài khoản
+股票 (gǔpiào) danh từ: cổ phiếu
+形成 (xíngchéng) động từ: hình thành
+行业 (hángyè) danh từ: ngành nghề
+戏剧 (xìjù) danh từ: kịch, sân khấu
+执照 (zhízhào) danh từ: giấy phép, chứng chỉ hành nghề
+沟通 (gōutōng) động từ: giao tiếp, trao đổi
+汽油 (qìyóu) danh từ: xăng
+健身 (jiànshēn) động từ/danh từ: rèn luyện sức khỏe
+披 (pī) động từ: khoác, choàng
+寂寞 (jìmò) tính từ: cô đơn
+单位 (dānwèi) danh từ: đơn vị
+论文 (lùnwén) danh từ: luận văn
+多亏 (duōkuī) giới từ: may nhờ, nhờ có
+固定 (gùdìng) tính/động từ: cố định
+口味 (kǒuwèi) danh từ: khẩu vị
+注册 (zhùcè) động từ: đăng ký
+英俊 (yīngjùn) tính từ: đẹp trai, tuấn tú
+木头 (mùtou) danh từ: gỗ
+果然 (guǒrán) phó từ: quả nhiên
+公布 (gōngbù) động từ: công bố
+乐观 (lèguān) tính từ: lạc quan
+至今 (zhìjīn) danh từ/phó từ: cho đến nay
+争论 (zhēnglùn) động/danh từ: tranh luận
+名片 (míngpiàn) danh từ: danh thiếp
+陌生 (mòshēng) tính từ: xa lạ
+业余 (yèyú) tính từ/danh từ: nghiệp dư, ngoài giờ
+人才 (réncái) danh từ: nhân tài
+失业 (shīyè) động từ: thất nghiệp
+歪 (wāi) tính từ/động từ: lệch, nghiêng
+难怪 (nánguài) phó từ: chẳng trách, bảo sao
+克服 (kèfú) động từ: khắc phục, vượt qua
+全面 (quánmiàn) tính từ: toàn diện
+计算 (jìsuàn) động từ: tính toán
+收获 (shōuhuò) động/danh từ: thu hoạch; thành quả
+歇 (xiē) động từ: nghỉ ngơi
+有利 (yǒulì) tính từ: có lợi
+谨慎 (jǐnshèn) tính từ: cẩn thận, thận trọng
+甲 (jiǎ) danh từ: giáp; bên A (trong hợp đồng)
+犹豫 (yóuyù) động từ: do dự
+从此 (cóngcǐ) phó từ: từ đó trở đi
+下载 (xiàzǎi) động từ: tải xuống
+企业 (qǐyè) danh từ: doanh nghiệp
+狮子 (shīzi) danh từ: sư tử
+青少年 (qīngshàonián) danh từ: thanh thiếu niên
+展开 (zhǎnkāi) động từ: triển khai, mở ra
+双方 (shuāngfāng) danh từ: hai bên
+象征 (xiàngzhēng) động/danh từ: tượng trưng; biểu tượng
+开放 (kāifàng) động/tính từ: mở cửa; cởi mở
+大型 (dàxíng) tính từ: quy mô lớn
+冻 (dòng) động/tính từ: đông lạnh; lạnh cóng
+忍不住 (rěnbuzhù) động từ: không nhịn được
+文明 (wénmíng) danh/tính từ: văn minh; lịch sự
+晒 (shài) động từ: phơi, chiếu nắng
+舒适 (shūshì) tính từ: thoải mái
+大象 (dàxiàng) danh từ: con voi
+因素 (yīnsù) danh từ: yếu tố
+不足 (bùzú) tính từ/danh từ: thiếu, không đủ; thiếu sót
+疑问 (yíwèn) danh từ: nghi vấn, câu hỏi
+操心 (cāoxīn) động từ: lo lắng, bận tâm
+雾 (wù) danh từ: sương mù
+从前 (cóngqián) danh từ/phó từ: trước đây, ngày xưa
+运用 (yùnyòng) động từ: vận dụng
+天真 (tiānzhēn) tính từ: ngây thơ
+土豆 (tǔdòu) danh từ: khoai tây
+偶然 (ǒurán) tính từ/phó từ: ngẫu nhiên, tình cờ
+翅膀 (chìbǎng) danh từ: cánh
+列车 (lièchē) danh từ: tàu hỏa
+极其 (jíqí) phó từ: cực kỳ
+香肠 (xiāngcháng) danh từ: xúc xích
+届 (jiè) lượng từ: khóa, kỳ, nhiệm kỳ
+决心 (juéxīn) danh/động từ: quyết tâm; quyết định
+从事 (cóngshì) động từ: làm, tham gia vào (nghề nghiệp)
+位于 (wèiyú) động từ: nằm ở, tọa lạc ở
+传播 (chuánbō) động từ: truyền bá, lan truyền
+宽 (kuān) tính từ: rộng
+迎接 (yíngjiē) động từ: đón tiếp
+蝴蝶 (húdié) danh từ: con bướm
+反而 (fǎn’ér) phó từ: ngược lại
+总裁 (zǒngcái) danh từ: tổng giám đốc, chủ tịch tập đoàn
+尾巴 (wěiba) danh từ: cái đuôi
+剪刀 (jiǎndāo) danh từ: cái kéo
+点心 (diǎnxīn) danh từ: điểm tâm, bánh ngọt
+抽屉 (chōuti) danh từ: ngăn kéo
+朵 (duǒ) lượng từ: đóa (hoa, mây...)
+阵 (zhèn) lượng từ: trận, đợt (gió, mưa...)
+狡猾 (jiǎohuá) tính từ: xảo quyệt, gian xảo
+风景 (fēngjǐng) danh từ: phong cảnh
+写作 (xiězuò) động/danh từ: viết; việc viết
+大厦 (dàshà) danh từ: tòa nhà lớn
+赞美 (zànměi) động từ: ca ngợi
+其余 (qíyú) đại từ: còn lại
+结构 (jiégòu) danh từ: kết cấu, cấu trúc
+洒 (sǎ) động từ: rắc, tưới, vung
+证件 (zhèngjiàn) danh từ: giấy tờ, chứng từ
+热烈 (rèliè) tính từ: nhiệt liệt, sôi nổi
+发言 (fāyán) động/danh từ: phát biểu; bài phát biểu
+摔倒 (shuāidǎo) động từ: ngã, té
+辩论 (biànlùn) động/danh từ: tranh luận, biện luận
+能源 (néngyuán) danh từ: năng lượng
+胃口 (wèikǒu) danh từ: khẩu vị, cảm giác ăn uống
+落后 (luòhòu) động/tính từ: lạc hậu, tụt hậu
+传染 (chuánrǎn) động từ: truyền nhiễm
+不要紧 (búyàojǐn) tính từ: không sao, không quan trọng
+特征 (tèzhēng) danh từ: đặc trưng, đặc điểm
+实习 (shíxí) động/danh từ: thực tập
+忽视 (hūshì) động từ: xem nhẹ, bỏ qua
+赔偿 (péicháng) động từ/danh từ: bồi thường
+逻辑 (luójí) danh từ: logic, lý luận
+物理 (wùlǐ) danh từ: vật lý
+肥皂 (féizào) danh từ: xà phòng
+输入 (shūrù) động/danh từ: nhập vào, đầu vào
+管子 (guǎnzi) danh từ: ống, ống dẫn
+拦 (lán) động từ: chặn, ngăn
+宝贵 (bǎoguì) tính từ: quý báu
+情景 (qíngjǐng) danh từ: tình huống, cảnh tượng
+概念 (gàiniàn) danh từ: khái niệm
+招待 (zhāodài) động từ: tiếp đãi
+安装 (ānzhuāng) động từ: lắp đặt
+逐渐 (zhújiàn) phó từ: dần dần
+修改 (xiūgǎi) động từ: sửa đổi
+分别 (fēnbié) phó từ/động từ: lần lượt; phân biệt, chia tay
+蔬菜 (shūcài) danh từ: rau củ
+语气 (yǔqì) danh từ: ngữ khí, giọng điệu
+握手 (wòshǒu) động từ: bắt tay
+设施 (shèshī) danh từ: cơ sở vật chất, thiết bị
+奋斗 (fèndòu) động từ/danh từ: phấn đấu
+珍惜 (zhēnxī) động từ: trân trọng
+成果 (chéngguǒ) danh từ: thành quả
+培养 (péiyǎng) động từ: bồi dưỡng, đào tạo
+秩序 (zhìxù) danh từ: trật tự
+锅 (guō) danh từ: nồi, chảo
+形状 (xíngzhuàng) danh từ: hình dạng
+装修 (zhuāngxiū) động/danh từ: sửa sang, trang trí nội thất
+影子 (yǐngzi) danh từ: cái bóng
+催 (cuī) động từ: thúc giục
+成分 (chéngfèn) danh từ: thành phần
+薄 (báo/bó) tính từ: mỏng
+铃 (líng) danh từ: chuông
+税 (shuì) danh từ: thuế
+宿舍 (sùshè) danh từ: ký túc xá
+痒 (yǎng) tính từ: ngứa
+浓 (nóng) tính từ: đậm, đặc
+仿佛 (fǎngfú) phó từ: dường như, giống như
+要不 (yàobù) liên từ: hay là, nếu không thì
+业务 (yèwù) danh từ: nghiệp vụ, công việc kinh doanh
+运输 (yùnshū) động/danh từ: vận chuyển
+制定 (zhìdìng) động từ:制定, đề ra
+收据 (shōujù) danh từ: biên lai
+宁可 (nìngkě) phó từ: thà rằng
+工程师 (gōngchéngshī) danh từ: kỹ sư
+神话 (shénhuà) danh từ: thần thoại
+桃 (táo) danh từ: quả đào
+耽误 (dānwu) động từ: làm chậm trễ
+问候 (wènhòu) động từ/danh từ: hỏi thăm
+待遇 (dàiyù) danh từ: đãi ngộ
+提问 (tíwèn) động từ/danh từ: đặt câu hỏi
+核心 (héxīn) danh từ: cốt lõi
+打工 (dǎgōng) động từ: làm thuê, đi làm
+开发 (kāifā) động từ: phát triển, khai thác
+维修 (wéixiū) động từ/danh từ: sửa chữa
+文字 (wénzì) danh từ: chữ viết, văn tự
+本质 (běnzhì) danh từ: bản chất
+麦克风 (màikèfēng) danh từ: micro
+统一 (tǒngyī) động/tính từ: thống nhất
+模糊 (móhu) tính từ: mơ hồ
+补充 (bǔchōng) động từ: bổ sung
+分配 (fēnpèi) động từ: phân phối
+嘉宾 (jiābīn) danh từ: khách mời
+花生 (huāshēng) danh từ: đậu phộng
+形势 (xíngshì) danh từ: tình hình, tình thế
+软件 (ruǎnjiàn) danh từ: phần mềm
+平等 (píngděng) tính từ: bình đẳng
+零件 (língjiàn) danh từ: linh kiện
+多余 (duōyú) tính từ: thừa, dư thừa
+青春 (qīngchūn) danh từ: thanh xuân
+浅 (qiǎn) tính từ: nông,浅
+会计 (kuàijì) danh từ: kế toán
+发抖 (fādǒu) động từ: run rẩy
+工业 (gōngyè) danh từ: công nghiệp
+耳环 (ěrhuán) danh từ: bông tai
+体贴 (tǐtiē) tính từ/động từ: chu đáo, quan tâm
+日常 (rìcháng) danh/tính từ: hằng ngày
+飘 (piāo) động từ: bay, lơ lửng
+冰激凌 (bīngjīlíng) danh từ: kem
+善于 (shànyú) động từ: giỏi về, khéo về
+球迷 (qiúmí) danh từ: người hâm mộ thể thao
+集体 (jítǐ) danh/tính từ: tập thể
+改进 (gǎijìn) động từ: cải tiến
+时髦 (shímáo) tính từ: thời thượng
+生长 (shēngzhǎng) động từ: sinh trưởng
+吸收 (xīshōu) động từ: hấp thụ
+测验 (cèyàn) danh/động từ: kiểm tra
+担任 (dānrèn) động từ: đảm nhiệm
+怪不得 (guàibude) phó từ: thảo nào, chẳng trách
+随身 (suíshēn) phó từ/tính từ: mang theo bên mình
+培训 (péixùn) động/danh từ: đào tạo, huấn luyện
+县 (xiàn) danh từ: huyện
+改善 (gǎishàn) động từ: cải thiện
+总共 (zǒnggòng) phó từ: tổng cộng
+文学 (wénxué) danh từ: văn học
+打听 (dǎting) động từ: hỏi thăm, dò hỏi
+劳驾 (láojià) động từ: làm phiền (cách nói lịch sự)
+平均 (píngjūn) tính từ/động từ: trung bình, bình quân
+彩虹 (cǎihóng) danh từ: cầu vồng
+日程 (rìchéng) danh từ: lịch trình
+此外 (cǐwài) phó từ: ngoài ra
+制度 (zhìdù) danh từ: chế độ, quy định
+扩大 (kuòdà) động từ: mở rộng
+相对 (xiāngduì) tính từ/phó từ: tương đối
+单纯 (dānchún) tính từ: đơn thuần
+录取 (lùqǔ) động từ: tuyển chọn, trúng tuyển
+阳台 (yángtái) danh từ: ban công
+牛仔裤 (niúzǎikù) danh từ: quần jean
+后背 (hòubèi) danh từ: lưng phía sau
+简历 (jiǎnlì) danh từ: sơ yếu lý lịch, CV
+利润 (lìrùn) danh từ: lợi nhuận
+窗帘 (chuānglián) danh từ: rèm cửa
+重量 (zhòngliàng) danh từ: trọng lượng
+丝毫 (sīháo) phó từ: chút nào, mảy may
+商品 (shāngpǐn) danh từ: hàng hóa, sản phẩm
+反复 (fǎnfù) phó từ/tính từ: lặp đi lặp lại
+台阶 (táijiē) danh từ: bậc thang
+涨 (zhǎng) động từ: tăng lên
+突出 (tūchū) động/tính từ: nổi bật, nhô ra
+辣椒 (làjiāo) danh từ: ớt
+出示 (chūshì) động từ: xuất trình, đưa ra
+地道 (dìdào) tính từ: chính gốc, chuẩn
+强调 (qiángdiào) động từ: nhấn mạnh
+展览 (zhǎnlǎn) danh/động từ: triển lãm
+活跃 (huóyuè) tính từ/động từ: năng động, sôi nổi
+转告 (zhuǎngào) động từ: nhắn lại, chuyển lời
+删除 (shānchú) động từ: xóa bỏ
+豆腐 (dòufu) danh từ: đậu phụ
+舅舅 (jiùjiu) danh từ: cậu (anh/em trai của mẹ)
+夸 (kuā) động từ: khen
+忽然 (hūrán) phó từ: đột nhiên
+包含 (bāohán) động từ: bao gồm
+农民 (nóngmín) danh từ: nông dân
+危害 (wēihài) động/danh từ: gây hại; nguy hại
+志愿者 (zhìyuànzhě) danh từ: tình nguyện viên
+恶劣 (èliè) tính từ: tồi tệ, xấu
+责备 (zébèi) động từ: trách móc
+哲学 (zhéxué) danh từ: triết học
+反映 (fǎnyìng) động từ: phản ánh
+柜台 (guìtái) danh từ: quầy, quầy giao dịch
+抄 (chāo) động từ: chép, sao chép
+悄悄 (qiāoqiāo) phó từ/tính từ: lặng lẽ, âm thầm
+眉毛 (méimao) danh từ: lông mày
+贸易 (màoyì) danh từ: thương mại
+接待 (jiēdài) động từ/danh từ: tiếp đón
+特色 (tèsè) danh từ: đặc sắc, nét đặc trưng
+具备 (jùbèi) động từ: có, sở hữu (điều kiện)
+何况 (hékuàng) liên từ: huống chi, hơn nữa
+辅导 (fǔdǎo) động/danh từ: hướng dẫn, phụ đạo
+纪律 (jìlǜ) danh từ: kỷ luật
+对比 (duìbǐ) động/danh từ: so sánh, đối chiếu
+色彩 (sècǎi) danh từ: màu sắc
+构成 (gòuchéng) động từ: cấu thành
+姑姑 (gūgu) danh từ: cô (chị/em gái của bố)
+消化 (xiāohuà) động từ: tiêu hóa
+围巾 (wéijīn) danh từ: khăn quàng cổ
+车厢 (chēxiāng) danh từ: toa xe
+体现 (tǐxiàn) động từ: thể hiện
+乐器 (yuèqì) danh từ: nhạc cụ
+规律 (guīlǜ) danh từ: quy luật
+密切 (mìqiè) tính từ/động từ: mật thiết, gần gũi
+不得了 (bùdéliǎo) bổ ngữ/tính từ: ghê gớm, vô cùng
+外交 (wàijiāo) danh từ: ngoại giao
+否定 (fǒudìng) động/danh từ: phủ định
+观念 (guānniàn) danh từ: quan niệm
+递 (dì) động từ: đưa, chuyển
+鼓舞 (gǔwǔ) động từ: cổ vũ, khích lệ
+浇 (jiāo) động từ: tưới
+规模 (guīmó) danh từ: quy mô
+召开 (zhàokāi) động từ: tổ chức (hội nghị, cuộc họp)
+佩服 (pèifú) động từ: khâm phục
+艰苦 (jiānkǔ) tính từ: gian khổ
+嗓子 (sǎngzi) danh từ: cổ họng, giọng nói
+整体 (zhěngtǐ) danh/tính từ: tổng thể
+启发 (qǐfā) động/danh từ: gợi mở, truyền cảm hứng
+手工 (shǒugōng) danh từ/tính từ: thủ công
+报社 (bàoshè) danh từ: tòa soạn báo
+报到 (bàodào) động từ: báo danh, trình diện
+营养 (yíngyǎng) danh từ: dinh dưỡng
+幼儿园 (yòu’éryuán) danh từ: trường mẫu giáo
+吨 (dūn) lượng từ: tấn
+盆 (pén) lượng từ/danh từ: chậu; cái chậu
+匆忙 (cōngmáng) tính từ/phó từ: vội vàng
+吸取 (xīqǔ) động từ: tiếp thu, rút ra
+从而 (cóng’ér) liên từ: từ đó mà, do đó
+及格 (jígé) động từ: đạt, đủ điểm
+何必 (hébì) phó từ: hà tất, cần gì phải
+火柴 (huǒchái) danh từ: que diêm
+淡 (dàn) tính từ: nhạt, loãng
+嫩 (nèn) tính từ: non, mềm
+目录 (mùlù) danh từ: mục lục
+结实 (jiēshi) tính từ: chắc chắn, khỏe, bền
+痛快 (tòngkuai) tính từ: sảng khoái, thoải mái
+手续 (shǒuxù) danh từ: thủ tục
+综合 (zōnghé) động/tính từ: tổng hợp
+优美 (yōuměi) tính từ: ưu mỹ, đẹp đẽ
+古代 (gǔdài) danh từ/tính từ: cổ đại, thời xưa
+壶 (hú) danh từ: ấm, bình
+围绕 (wéirào) động từ: xoay quanh, bao quanh
+延长 (yáncháng) động từ: kéo dài
+外公 (wàigōng) danh từ: ông ngoại
+兼职 (jiānzhí) động/danh từ: làm thêm, công việc bán thời gian
+利息 (lìxī) danh từ: tiền lãi, lãi suất
+营业 (yíngyè) động từ/danh từ: kinh doanh, buôn bán
+消费 (xiāofèi) động/danh từ: tiêu dùng
+题目 (tímù) danh từ: đề bài, chủ đề
+岸 (àn) danh từ: bờ, bờ biển
+预订 (yùdìng) động từ: đặt trước
+效率 (xiàolǜ) danh từ: hiệu suất
+缓解 (huǎnjiě) động từ: giảm bớt, làm dịu
+休闲 (xiūxián) danh/tính từ: nghỉ ngơi, thư giãn
+预防 (yùfáng) động từ: phòng ngừa
+昆虫 (kūnchóng) danh từ: côn trùng
+谦虚 (qiānxū) tính từ: khiêm tốn
+客观 (kèguān) tính từ: khách quan
+坚决 (jiānjué) tính từ/phó từ: kiên quyết
+流泪 (liúlèi) động từ: rơi nước mắt
+亲切 (qīnqiè) tính từ: thân thiết, thân mật
+感想 (gǎnxiǎng) danh từ: cảm nghĩ
+必然 (bìrán) tính từ/phó từ: tất nhiên, chắc chắn
+比例 (bǐlì) danh từ: tỷ lệ
+爱心 (àixīn) danh từ: lòng yêu thương
+海关 (hǎiguān) danh từ: hải quan
+过期 (guòqī) động/tính từ: hết hạn
+消极 (xiāojí) tính từ: tiêu cực
+夏令营 (xiàlìngyíng) danh từ: trại hè
+日历 (rìlì) danh từ: lịch
+勿 (wù) phó từ: đừng, chớ
+拥挤 (yōngjǐ) tính từ: đông đúc, chật chội
+淘气 (táoqì) tính từ: nghịch ngợm
+看望 (kànwàng) động từ: thăm hỏi
+透明 (tòumíng) tính từ: trong suốt
+梨 (lí) danh từ: quả lê
+建设 (jiànshè) động/danh từ: xây dựng
+节省 (jiéshěng) động từ: tiết kiệm
+热心 (rèxīn) tính từ: nhiệt tình, tốt bụng
+劳动 (láodòng) động/danh từ: lao động
+流传 (liúchuán) động từ: lưu truyền
+灵活 (línghuó) tính từ: linh hoạt
+家务 (jiāwù) danh từ: việc nhà
+称赞 (chēngzàn) động từ: khen ngợi
+参考 (cānkǎo) động/danh từ: tham khảo
+躲藏 (duǒcáng) động từ: trốn, ẩn náu
+古典 (gǔdiǎn) tính từ/danh từ: cổ điển
+周到 (zhōudào) tính từ: chu đáo
+改革 (gǎigé) động/danh từ: cải cách
+名牌 (míngpái) danh từ: thương hiệu nổi tiếng
+高档 (gāodàng) tính từ: cao cấp
+数码 (shùmǎ) danh từ/tính từ: kỹ thuật số
+讨价还价 (tǎojià huánjià) động từ: mặc cả
+实践 (shíjiàn) động/danh từ: thực tiễn, thực hành
+零食 (língshí) danh từ: đồ ăn vặt
+总理 (zǒnglǐ) danh từ: thủ tướng
+灰尘 (huīchén) danh từ: bụi bẩn
+大方 (dàfang) tính từ: hào phóng; tự nhiên
+发达 (fādá) tính từ: phát triển
+厘米 (límǐ) lượng từ: centimet
+个别 (gèbié) tính từ: cá biệt, riêng lẻ
+紫 (zǐ) tính từ/danh từ: màu tím
+预报 (yùbào) động/danh từ: dự báo
+地理 (dìlǐ) danh từ: địa lý
+盼望 (pànwàng) động từ: mong đợi
+陆地 (lùdì) danh từ: đất liền
+惭愧 (cánkuì) tính từ: hổ thẹn
+性质 (xìngzhì) danh từ: tính chất
+浏览 (liúlǎn) động từ: xem, duyệt
+动画片 (dònghuàpiān) danh từ: phim hoạt hình
+印刷 (yìnshuā) động/danh từ: in ấn
+常识 (chángshí) danh từ: kiến thức thường thức
+醋 (cù) danh từ: giấm
+胶水 (jiāoshuǐ) danh từ: keo dán
+进口 (jìnkǒu) động/danh từ: nhập khẩu
+种类 (zhǒnglèi) danh từ: chủng loại
+池塘 (chítáng) danh từ: ao
+主张 (zhǔzhāng) động/danh từ: chủ trương, quan điểm
+坦率 (tǎnshuài) tính từ: thẳng thắn
+生动 (shēngdòng) tính từ: sinh động
+上当 (shàngdàng) động từ: mắc lừa
+操场 (cāochǎng) danh từ: sân thể thao
+钢铁 (gāngtiě) danh từ: sắt thép
+用途 (yòngtú) danh từ: công dụng
+疲劳 (píláo) tính/danh từ: mệt mỏi
+整齐 (zhěngqí) tính từ: ngay ngắn, gọn gàng
+失眠 (shīmián) động từ: mất ngủ
+轮流 (lúnliú) động từ: lần lượt
+罚款 (fákuǎn) động/danh từ: phạt tiền
+商务 (shāngwù) danh từ: thương vụ, kinh doanh
+粗糙 (cūcāo) tính từ: thô ráp
+键盘 (jiànpán) danh từ: bàn phím
+叉子 (chāzi) danh từ: cái nĩa
+巧妙 (qiǎomiào) tính từ: khéo léo, tinh tế
+迫切 (pòqiè) tính từ: cấp bách
+单元 (dānyuán) danh từ: đơn vị, căn hộ, bài học
+苗条 (miáotiáo) tính từ: thon thả
+未必 (wèibì) phó từ: chưa chắc
+熬夜 (áoyè) động từ: thức khuya
+描写 (miáoxiě) động từ: miêu tả
+丝绸 (sīchóu) danh từ: tơ lụa
+幸亏 (xìngkuī) phó từ: may mà
+原料 (yuánliào) danh từ: nguyên liệu
+应用 (yìngyòng) động/danh từ: ứng dụng
+征求 (zhēngqiú) động từ: trưng cầu, xin ý kiến
+词汇 (cíhuì) danh từ: từ vựng
+被子 (bèizi) danh từ: chăn
+完善 (wánshàn) động/tính từ: hoàn thiện
+海鲜 (hǎixiān) danh từ: hải sản
+步骤 (bùzhòu) danh từ: bước, trình tự
+平方 (píngfāng) danh từ: bình phương; mét vuông
+武术 (wǔshù) danh từ: võ thuật
+潮湿 (cháoshī) tính từ: ẩm ướt
+学术 (xuéshù) danh từ: học thuật
+差距 (chājù) danh từ: khoảng cách, chênh lệch
+悲观 (bēiguān) tính từ: bi quan
+促使 (cùshǐ) động từ: thúc đẩy
+推广 (tuīguǎng) động từ: quảng bá, mở rộng
+粮食 (liángshi) danh từ: lương thực
+空闲 (kòngxián) tính từ: rảnh rỗi
+叙述 (xùshù) động từ: kể lại, thuật lại
+小气 (xiǎoqì) tính từ: keo kiệt
+难免 (nánmiǎn) phó từ: khó tránh khỏi
+干燥 (gānzào) tính từ: khô ráo
+议论 (yìlùn) động/danh từ: bàn luận
+改正 (gǎizhèng) động từ: sửa chữa
+人事 (rénshì) danh từ: nhân sự
+初级 (chūjí) tính từ: sơ cấp
+优惠 (yōuhuì) danh/tính từ: ưu đãi
+急诊 (jízhěn) danh từ: cấp cứu
+长途 (chángtú) tính từ/danh từ: đường dài
+广泛 (guǎngfàn) tính từ: rộng rãi
+美术 (měishù) danh từ: mỹ thuật
+窄 (zhǎi) tính từ: hẹp
+调皮 (tiáopí) tính từ: nghịch ngợm
+光滑 (guānghuá) tính từ: trơn, nhẵn
+讲座 (jiǎngzuò) danh từ: buổi diễn thuyết, bài giảng
+斜 (xié) tính từ/động từ: nghiêng, xiên
+诚恳 (chéngkěn) tính từ: chân thành, thành khẩn
+冷淡 (lěngdàn) tính từ: lạnh nhạt, thờ ơ
+熟练 (shúliàn) tính từ: thành thạo
+册 (cè) lượng từ: quyển (sách, tài liệu)
+乙 (yǐ) danh từ: bên B; thứ hai
+办理 (bànlǐ) động từ: làm, xử lý (thủ tục)
+面积 (miànjī) danh từ: diện tích
+农业 (nóngyè) danh từ: nông nghiệp
+合影 (héyǐng) động/danh từ: chụp ảnh chung
+舍不得 (shěbude) động từ: không nỡ
+趋势 (qūshì) danh từ: xu hướng
+交际 (jiāojì) danh từ/động từ: giao tiếp
+主观 (zhǔguān) tính từ: chủ quan
+繁荣 (fánróng) tính từ/động từ: phồn vinh, phát triển
+格外 (géwài) phó từ: đặc biệt, cực kỳ
+小麦 (xiǎomài) danh từ: lúa mì
+慌张 (huāngzhāng) tính từ: hoảng hốt, luống cuống
+本领 (běnlǐng) danh từ: bản lĩnh, khả năng
+梳子 (shūzi) danh từ: cái lược
+分布 (fēnbù) động từ/danh từ: phân bố
+促进 (cùjìn) động từ: thúc đẩy
+老百姓 (lǎobǎixìng) danh từ: người dân bình thường
+姥姥 (lǎolao) danh từ: bà ngoại
+桔子 (júzi) danh từ: quả quýt
+中介 (zhōngjiè) danh từ: trung gian, môi giới
+爱护 (àihù) động từ: yêu quý, bảo vệ
+开幕式 (kāimùshì) danh từ: lễ khai mạc
+勤奋 (qínfèn) tính từ: chăm chỉ
+字幕 (zìmù) danh từ: phụ đề
+自觉 (zìjué) tính từ/phó từ: tự giác
+实用 (shíyòng) tính từ: thiết thực, hữu dụng
+象棋 (xiàngqí) danh từ: cờ tướng
+兑换 (duìhuàn) động từ: đổi, quy đổi
+傍晚 (bàngwǎn) danh từ: chiều tối
+照常 (zhàocháng) phó từ: như thường lệ
+夹子 (jiāzi) danh từ: cái kẹp
+讲究 (jiǎngjiu) động/tính từ: chú trọng, cầu kỳ
+用功 (yònggōng) tính từ/động từ: chăm chỉ học tập
+不耐烦 (bú nàifán) tính từ: mất kiên nhẫn
+缩短 (suōduǎn) động từ: rút ngắn
+振动 (zhèndòng) động/danh từ: rung động, dao động
+单调 (dāndiào) tính từ: đơn điệu
+发票 (fāpiào) danh từ: hóa đơn
+轻视 (qīngshì) động từ: coi thường
+学历 (xuélì) danh từ: trình độ học vấn
+岛屿 (dǎoyǔ) danh từ: đảo, quần đảo
+时差 (shíchā) danh từ: chênh lệch múi giờ
+纷纷 (fēnfēn) phó từ: lần lượt, liên tiếp
+艰巨 (jiānjù) tính từ: gian nan, nặng nề
+长辈 (zhǎngbèi) danh từ: người lớn tuổi, bậc trên
+竹子 (zhúzi) danh từ: cây tre
+朗读 (lǎngdú) động từ: đọc to
+打喷嚏 (dǎ pēntì) động từ: hắt hơi
+一再 (yízài) phó từ: nhiều lần, liên tục
+行人 (xíngrén) danh từ: người đi đường
+可见 (kějiàn) liên từ/phó từ: có thể thấy rằng
+再三 (zàisān) phó từ: nhiều lần, hết lần này đến lần khác
+酱油 (jiàngyóu) danh từ: nước tương
+刻苦 (kèkǔ) tính từ: chịu khó, khắc khổ
+样式 (yàngshì) danh từ: kiểu dáng
+灰心 (huīxīn) động/tính từ: nản lòng
+作文 (zuòwén) danh từ/động từ: bài văn; viết văn
+悠久 (yōujiǔ) tính từ: lâu đời
+无奈 (wúnài) tính từ/danh từ: bất đắc dĩ, không còn cách nào
+结账 (jiézhàng) động từ: thanh toán
+因而 (yīn’ér) liên từ: vì vậy, do đó
+寿命 (shòumìng) danh từ: tuổi thọ
+游览 (yóulǎn) động từ: tham quan
+硬件 (yìngjiàn) danh từ: phần cứng
+疼爱 (téng’ài) động từ: yêu thương, cưng chiều
+抽象 (chōuxiàng) tính từ: trừu tượng
+随手 (suíshǒu) phó từ: tiện tay
+书架 (shūjià) danh từ: giá sách
+逐步 (zhúbù) phó từ: từng bước, dần dần
+委屈 (wěiqu) tính từ/động từ: tủi thân; làm oan
+试卷 (shìjuàn) danh từ: bài thi, đề thi
+农村 (nóngcūn) danh từ: nông thôn
+押金 (yājīn) danh từ: tiền đặt cọc
+充电器 (chōngdiànqì) danh từ: bộ sạc
+公元 (gōngyuán) danh từ: công nguyên
+除夕 (chúxī) danh từ: đêm giao thừa
+退步 (tuìbù) động/danh từ: lùi bước, sa sút
+风俗 (fēngsú) danh từ: phong tục
+概括 (gàikuò) động từ: khái quát
+果实 (guǒshí) danh từ: hoa quả, trái cây
+次要 (cìyào) tính từ: thứ yếu
+往返 (wǎngfǎn) động/danh từ: đi lại, khứ hồi
+好客 (hàokè) tính từ: hiếu khách
+着凉 (zháoliáng) động từ: bị cảm lạnh
+提倡 (tíchàng) động từ: đề xướng, khuyến khích
+发愁 (fāchóu) động từ: lo lắng, buồn phiền
+拐弯 (guǎiwān) động từ/danh từ: rẽ, chỗ rẽ
+看不起 (kànbuqǐ) động từ: coi thường
+能干 (nénggàn) tính từ: có năng lực, giỏi giang
+广大 (guǎngdà) tính từ: rộng lớn
+省略 (shěnglüè) động từ: lược bỏ
+均匀 (jūnyún) tính từ: đều, đồng đều
+湿润 (shīrùn) tính từ: ẩm ướt
+吃亏 (chīkuī) động từ: chịu thiệt
+学问 (xuéwen) danh từ: học vấn, kiến thức
+内科 (nèikē) danh từ: nội khoa
+鲜艳 (xiānyàn) tính từ: tươi đẹp, rực rỡ
+不见得 (bú jiàndé) phó từ: chưa chắc
+光盘 (guāngpán) danh từ: đĩa CD, đĩa quang
+孝顺 (xiàoshùn) tính từ/động từ: hiếu thảo
+声调 (shēngdiào) danh từ: thanh điệu
+灾害 (zāihài) danh từ: thiên tai, tai họa
+陆续 (lùxù) phó từ: lần lượt, liên tiếp
+国庆节 (guóqìngjié) danh từ: Quốc khánh
+爱惜 (àixī) động từ: quý trọng, trân trọng
+一律 (yílǜ) phó từ: đều, tất cả như nhau
+片面 (piànmiàn) tính từ: phiến diện, một chiều
+开水 (kāishuǐ) danh từ: nước sôi
+清淡 (qīngdàn) tính từ: thanh đạm, nhạt
+鞭炮 (biānpào) danh từ: pháo
+馒头 (mántou) danh từ: bánh màn thầu
+扇子 (shànzi) danh từ: cái quạt
+经商 (jīngshāng) động từ: kinh doanh, buôn bán
+与其 (yǔqí) liên từ: thay vì
+日用品 (rìyòngpǐn) danh từ: đồ dùng hằng ngày
+中旬 (zhōngxún) danh từ: trung tuần
+干活儿 (gànhuór) động từ: làm việc, làm công việc
+胡同 (hútòng) danh từ: ngõ, hẻm (ở Bắc Kinh)
+教材 (jiàocái) danh từ: giáo trình, sách giáo khoa
+鼠标 (shǔbiāo) danh từ: chuột máy tính
+文具 (wénjù) danh từ: văn phòng phẩm
+本科 (běnkē) danh từ: đại học chính quy
+煤炭 (méitàn) danh từ: than đá
+急忙 (jímáng) phó từ: vội vàng
+推辞 (tuīcí) động từ: từ chối
+元旦 (yuándàn) danh từ: Tết Dương lịch
+提纲 (tígāng) danh từ: dàn ý, đề cương
+成语 (chéngyǔ) danh từ: thành ngữ
+汇率 (huìlǜ) danh từ: tỷ giá hối đoái
+近代 (jìndài) danh từ/tính từ: cận đại
+华裔 (huáyì) danh từ: người gốc Hoa
+粘贴 (zhāntiē) động từ: dán, ghép
+拼音 (pīnyīn) danh từ: pinyin, phiên âm
+尺子 (chǐzi) danh từ: thước
+虚心 (xūxīn) tính từ: khiêm tốn, cầu thị
+挂号 (guàhào) động từ: đăng ký khám bệnh; gửi thư bảo đảm
+标点 (biāodiǎn) danh từ: dấu câu
+归纳 (guīnà) động từ/danh từ: quy nạp, tổng kết
+太极拳 (tàijíquán) danh từ: thái cực quyền
+人民币 (rénmínbì) danh từ: Nhân dân tệ
+名胜古迹 (míngshèng gǔjì) danh từ: danh lam thắng cảnh, di tích lịch sử
+连忙 (liánmáng) phó từ: vội vàng, lập tức
+使劲儿 (shǐjìnr) động từ: dùng sức, cố gắng hết sức
+导演 (dǎoyǎn) danh/động từ: đạo diễn
+油炸 (yóuzhá) động từ/tính từ: chiên bằng dầu
+系领带 (jì lǐngdài) động từ: thắt cà vạt
+</script>
+
+<script>
+    let vocabList = [];
+    let currentQuiz = [];
+    let currentIndex = 0;
+    let score = 0;
+    let hasAnswered = false;
+    let timerInterval = null;
+    const TIME_LIMIT = 10;
+
+    function loadVocab() {
+        const rawElem = document.getElementById('raw-data');
+        if (!rawElem) return;
+        const rawText = rawElem.textContent.trim();
+        const lines = rawText.split('\n');
+        const regex = /^([^\s\(]+)\s*\((.*?)\)\s*(.*?):\s*(.*)$/;
+        
+        vocabList = [];
+        lines.forEach(line => {
+            const trimmed = line.trim();
+            if (!trimmed) return;
+            const match = trimmed.match(regex);
+            if (match) {
+                vocabList.push({
+                    cn: match[1].trim(),
+                    py: match[2].trim(),
+                    pos: match[3].trim(),
+                    vn: match[4].trim()
+                });
+            }
+        });
+        
+        const total = vocabList.length;
+        document.getElementById('total-vocab').textContent = total;
+        
+        const startElem = document.getElementById('start-idx');
+        const endElem = document.getElementById('end-idx');
+        
+        if (startElem) {
+            startElem.min = 1;
+            startElem.max = total;
+            startElem.value = 1;
+        }
+        if (endElem) {
+            endElem.min = 1;
+            endElem.max = total;
+            endElem.value = Math.min(100, total);
+        }
+    }
+
+    function shuffleArray(array) {
+        let curId = array.length;
+        while (0 !== curId) {
+            let randId = Math.floor(Math.random() * curId);
+            curId -= 1;
+            let tmp = array[curId];
+            array[curId] = array[randId];
+            array[randId] = tmp;
+        }
+        return array;
+    }
+
+    function startQuiz() {
+        const total = vocabList.length;
+        if (total === 0) {
+            alert("Không tìm thấy dữ liệu từ vựng!");
+            return;
+        }
+
+        let startVal = parseInt(document.getElementById('start-idx').value, 10);
+        let endVal = parseInt(document.getElementById('end-idx').value, 10);
+        let numQVal = parseInt(document.getElementById('num-questions').value, 10);
+        const isShuffle = document.getElementById('shuffle').checked;
+
+        if (isNaN(startVal) || startVal < 1) startVal = 1;
+        if (isNaN(endVal) || endVal > total) endVal = total;
+        if (startVal > endVal) {
+            alert(`Vui lòng nhập số thứ tự hợp lệ! (Từ số ${startVal} đến ${endVal})`);
+            return;
+        }
+
+        if (isNaN(numQVal) || numQVal < 1) numQVal = 10;
+
+        let selectedVocab = vocabList.slice(startVal - 1, endVal);
+        if (selectedVocab.length === 0) {
+            alert("Không có từ vựng nào trong phạm vi đã chọn!");
+            return;
+        }
+
+        if (isShuffle) {
+            selectedVocab = shuffleArray([...selectedVocab]);
+        }
+        
+        numQVal = Math.min(numQVal, selectedVocab.length);
+        currentQuiz = selectedVocab.slice(0, numQVal);
+
+        document.getElementById('setup-screen').classList.add('hidden');
+        document.getElementById('quiz-screen').classList.remove('hidden');
+        document.getElementById('total-q').textContent = numQVal;
+        
+        currentIndex = 0;
+        score = 0;
+        document.getElementById('score').textContent = score;
+        loadQuestion();
+    }
+
+    function loadQuestion() {
+        hasAnswered = false;
+        if (timerInterval) clearInterval(timerInterval);
+        
+        const qData = currentQuiz[currentIndex];
+        const mode = document.getElementById('quiz-mode').value;
+        const isMode1 = (mode === "1"); // Mode 1: CN -> VN. Mode 2: VN -> CN
+        
+        document.getElementById('current-q-num').textContent = currentIndex + 1;
+        document.getElementById('btn-reveal').classList.remove('hidden');
+        document.getElementById('play-area').classList.add('hidden');
+        document.getElementById('hint-text').classList.add('hidden');
+        document.getElementById('btn-next').classList.add('hidden');
+        document.getElementById('options-container').innerHTML = '';
+        document.getElementById('timer-display').textContent = `⏳ Thời gian: ${TIME_LIMIT}s`;
+        document.getElementById('timer-display').style.color = '#DC2626';
+
+        document.getElementById('question-text').textContent = isMode1 ? qData.cn : qData.vn;
+
+        // Build unique distractors (avoid duplicate option texts)
+        const targetText = isMode1 ? qData.vn : qData.cn;
+        const pool = vocabList.filter(v => (isMode1 ? v.vn : v.cn) !== targetText);
+        const posPool = pool.filter(v => v.pos === qData.pos);
+        
+        const chosenDistractors = [];
+        const usedTexts = new Set([targetText]);
+
+        function addFromPool(source) {
+            const shuffled = shuffleArray([...source]);
+            for (const item of shuffled) {
+                const txt = isMode1 ? item.vn : item.cn;
+                if (!usedTexts.has(txt)) {
+                    usedTexts.add(txt);
+                    chosenDistractors.push(item);
+                    if (chosenDistractors.length === 3) break;
+                }
+            }
+        }
+
+        addFromPool(posPool);
+        if (chosenDistractors.length < 3) {
+            addFromPool(pool);
+        }
+
+        const options = shuffleArray([qData, ...chosenDistractors]);
+
+        document.getElementById('hint-text').innerHTML = `<strong>Pinyin:</strong> ${qData.py} <br><strong>Từ loại:</strong> ${qData.pos}`;
+
+        const keyLabels = ['1', '2', '3', '4'];
+        options.forEach((opt, idx) => {
+            const btn = document.createElement('button');
+            btn.className = 'option';
+            
+            const keySpan = document.createElement('span');
+            keySpan.className = 'option-key';
+            keySpan.textContent = keyLabels[idx] || (idx + 1);
+
+            const textSpan = document.createElement('span');
+            textSpan.className = 'option-text';
+            textSpan.textContent = isMode1 ? opt.vn : opt.cn;
+
+            btn.appendChild(keySpan);
+            btn.appendChild(textSpan);
+
+            btn.setAttribute('data-index', idx + 1);
+            btn.onclick = () => checkAnswer(btn, opt.cn === qData.cn, qData);
+            document.getElementById('options-container').appendChild(btn);
+        });
+    }
+
+    function revealOptions() {
+        if (!document.getElementById('btn-reveal').classList.contains('hidden')) {
+            document.getElementById('btn-reveal').classList.add('hidden');
+            document.getElementById('play-area').classList.remove('hidden');
+            startTimer();
+        }
+    }
+
+    function startTimer() {
+        let timeLeft = TIME_LIMIT;
+        if (timerInterval) clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+            timeLeft--;
+            document.getElementById('timer-display').textContent = `⏳ Thời gian: ${timeLeft}s`;
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                handleTimeOut();
+            }
+        }, 1000);
+    }
+
+    function handleTimeOut() {
+        if (hasAnswered) return;
+        hasAnswered = true;
+        document.getElementById('timer-display').textContent = "⏳ Đã hết thời gian!";
+        document.getElementById('timer-display').style.color = '#6B7280';
+        
+        const qData = currentQuiz[currentIndex];
+        const mode = document.getElementById('quiz-mode').value;
+        const correctAnswerText = (mode === "1") ? qData.vn : qData.cn;
+
+        const allOptions = document.querySelectorAll('.option');
+        allOptions.forEach(opt => {
+            opt.style.pointerEvents = 'none';
+            const optTextElem = opt.querySelector('.option-text');
+            if (optTextElem && optTextElem.textContent === correctAnswerText) {
+                opt.classList.add('correct');
+            }
+        });
+
+        document.getElementById('btn-next').classList.remove('hidden');
+        showHint();
+    }
+
+    function showHint() {
+        document.getElementById('hint-text').classList.remove('hidden');
+    }
+
+    function checkAnswer(btn, isCorrect, correctData) {
+        if (hasAnswered) return;
+        hasAnswered = true;
+        if (timerInterval) clearInterval(timerInterval);
+
+        const allOptions = document.querySelectorAll('.option');
+        const mode = document.getElementById('quiz-mode').value;
+        const correctAnswerText = (mode === "1") ? correctData.vn : correctData.cn;
+
+        if (isCorrect) {
+            btn.classList.add('correct');
+            score++;
+            document.getElementById('score').textContent = score;
+        } else {
+            btn.classList.add('wrong');
+            allOptions.forEach(opt => {
+                const optTextElem = opt.querySelector('.option-text');
+                if (optTextElem && optTextElem.textContent === correctAnswerText) {
+                    opt.classList.add('correct');
+                }
+            });
+        }
+
+        allOptions.forEach(opt => opt.style.pointerEvents = 'none');
+        document.getElementById('btn-next').classList.remove('hidden');
+        showHint();
+    }
+
+    function nextQuestion() {
+        currentIndex++;
+        if (currentIndex < currentQuiz.length) {
+            loadQuestion();
+        } else {
+            showResult();
+        }
+    }
+
+    function showResult() {
+        if (timerInterval) clearInterval(timerInterval);
+        document.getElementById('quiz-screen').classList.add('hidden');
+        document.getElementById('result-screen').classList.remove('hidden');
+        document.getElementById('final-score').textContent = `${score}/${currentQuiz.length}`;
+        
+        const ratio = score / (currentQuiz.length || 1);
+        let feedback = "Chơi hay lắm, luyện phản xạ tiếng Trung là phải thế này!";
+        if (ratio < 0.5) feedback = "Đừng nản nhé, ráng luyện thêm vài vòng nữa là quen tay!";
+        else if (ratio < 0.8) feedback = "Cũng bén đó! Lần sau cố lên điểm tuyệt đối luôn nha.";
+        
+        document.getElementById('feedback').textContent = feedback;
+    }
+
+    function resetQuiz() {
+        if (timerInterval) clearInterval(timerInterval);
+        document.getElementById('result-screen').classList.add('hidden');
+        document.getElementById('setup-screen').classList.remove('hidden');
+    }
+
+    // Keyboard Shortcuts support
+    document.addEventListener('keydown', (e) => {
+        const quizScreen = document.getElementById('quiz-screen');
+        if (quizScreen.classList.contains('hidden')) return;
+
+        // Space or Enter key navigation
+        if (e.code === 'Space' || e.code === 'Enter') {
+            const btnReveal = document.getElementById('btn-reveal');
+            const btnNext = document.getElementById('btn-next');
+            
+            if (!btnReveal.classList.contains('hidden')) {
+                e.preventDefault();
+                revealOptions();
+            } else if (!btnNext.classList.contains('hidden')) {
+                e.preventDefault();
+                nextQuestion();
+            }
+        }
+
+        // Keys 1, 2, 3, 4 for selecting options
+        if (['1', '2', '3', '4'].includes(e.key) && !hasAnswered) {
+            const playArea = document.getElementById('play-area');
+            if (!playArea.classList.contains('hidden')) {
+                const idx = parseInt(e.key, 10);
+                const options = document.querySelectorAll('.option');
+                if (options[idx - 1]) {
+                    options[idx - 1].click();
+                }
+            }
+        }
+    });
+
+    window.onload = loadVocab;
+</script>
+</body>
+</html>
