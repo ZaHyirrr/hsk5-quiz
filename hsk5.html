@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Trắc Nghiệm HSK5 - Chế Độ Khó</title>
+    <title>Trắc Nghiệm Từ Vựng HSK (HSK1 - HSK5)</title>
     <style>
         :root { 
             --primary: #059669; 
@@ -170,9 +170,20 @@
 <body>
 
 <div class="container" id="setup-screen">
-    <h1>Cài Đặt Trắc Nghiệm HSK5</h1>
+    <h1>Cài Đặt Trắc Nghiệm Từ Vựng HSK</h1>
     <p style="text-align: center; color: #6B7280; margin-bottom: 20px;">Tổng số từ vựng: <span id="total-vocab" style="font-weight: bold; color: var(--primary);">0</span></p>
     
+            <div class="form-group">
+        <label>Chọn cấp độ HSK:</label>
+        <select id="hsk-level" onchange="onLevelChange()">
+            <option value="hsk1">HSK 1 (500 từ - HSK 3.0)</option>
+            <option value="hsk2">HSK 2 (772 từ - HSK 3.0)</option>
+            <option value="hsk3">HSK 3 (973 từ - HSK 3.0)</option>
+            <option value="hsk4">HSK 4 (1000 từ - HSK 3.0)</option>
+            <option value="hsk5" selected>HSK 5 (1337 từ - HSK 2.0/3.0)</option>
+            <option value="all">Tất cả HSK 1 - 5 (2985 từ)</option>
+        </select>
+    </div>
     <div class="form-group">
         <label>Phạm vi từ vựng (Số thứ tự):</label>
         <div style="display: flex; gap: 10px;">
@@ -250,7 +261,3260 @@
     </div>
 </div>
 
-<script type="text" id="raw-data" style="display: none;">
+<script type="text" id="raw-hsk1" style="display: none;">
+爱 (ài) động từ: yêu, thích
+爱好 (àihào) danh/động từ: sở thích; yêu thích
+八 (bā) số từ: tám, số 8
+爸爸 (bàba) danh từ: bố, cha
+吧 (ba) trợ từ: nhé, đi, chứ
+白 (bái) tính từ: trắng
+白天 (báitiān) danh từ: ban ngày
+百 (bǎi) số từ: trăm, số 100
+班 (bān) danh/lượng từ: lớp; ca làm
+半 (bàn) số từ: một nửa, nửa
+半年 (bànnián) danh từ: nửa năm
+半天 (bàntiān) danh từ: nửa ngày, lâu lắm
+帮 (bāng) động từ: giúp, giúp đỡ
+帮忙 (bāngmáng) động từ: giúp đỡ, hỗ trợ
+包 (bāo) danh/lượng từ: cái túi, bao; gói
+面包 (miànbāo) danh từ: bánh mì
+包子 (bāozi) danh từ: bánh bao
+杯 (bēi) lượng từ: cốc, ly
+杯子 (bēizi) danh từ: cái cốc, ly
+北 (běi) danh từ: hướng bắc
+北方 (běifāng) danh từ: miền bắc
+北京 (Běijīng) danh từ: Bắc Kinh
+本 (běn) lượng từ: cuốn, quyển
+一本正经 (yīběnzhèngjīng) tính từ: đứng đắn, nghiêm túc
+本子 (běnzi) danh từ: cuốn sổ, quyển vở
+比 (bǐ) giới từ: so với
+别 (bié) phó từ: đừng
+别的 (biéde) đại từ: cái khác, người khác
+别人 (biéren) đại từ: người khác
+病 (bìng) danh/động từ: bệnh, ốm
+病人 (bìngrén) danh từ: bệnh nhân
+医院 (yīyuàn) danh từ: bệnh viện
+不 (bù) phó từ: không
+不大 (búdà) phó từ: không to lắm, không hẳn
+不对 (búduì) tính từ: không đúng, sai
+不过 (búguò) liên từ: nhưng, có điều
+不好意思 (bù hǎoyìsi) cụm từ: e ngại, xin lỗi
+多久 (duōjiǔ) đại từ: bao lâu
+不客气 (bú kèqi) cụm từ: không có gì
+不用 (búyòng) phó từ: không cần
+布 (bù) danh từ: vải, vải vóc
+菜 (cài) danh từ: món ăn, rau
+菜单 (càidān) danh từ: thực đơn
+茶 (chá) danh từ: trà, chè
+茶水 (cháshuǐ) danh từ: nước trà
+茶馆 (cháguǎn) danh từ: quán trà
+差 (chà) tính từ: kém, thiếu
+常 (cháng) phó từ: thường
+常常 (chángcháng) phó từ: thường xuyên
+场 (chǎng) lượng/danh từ: trận, sân, buổi
+唱歌 (chànggē) động từ: hát
+车 (chē) danh từ: xe, xe cộ
+车票 (chēpiào) danh từ: vé xe
+车上 (chēshang) danh từ: trên xe
+车站 (chēzhàn) danh từ: bến xe, nhà ga
+吃 (chī) động từ: ăn
+吃饭 (chīfàn) động từ: ăn cơm
+出 (chū) động từ: ra, ra ngoài
+出来 (chūlái) động từ: ra đây, bước ra
+出去 (chūqù) động từ: đi ra ngoài
+出租车 (chūzūchē) danh từ: xe taxi
+穿 (chuān) động từ: mặc, đi (giày)
+床 (chuáng) danh từ: cái giường
+次 (cì) lượng từ: lần
+从 (cóng) giới từ: từ (đâu)
+从...到... (cóng...dào...) cụm từ: từ... đến...
+错 (cuò) tính từ/danh từ: sai; lỗi sai
+打 (dǎ) động từ: đánh, gõ, gọi
+打电话 (dǎ diànhuà) động từ: gọi điện thoại
+打车 (dǎchē) động từ: bắt xe taxi
+打开 (dǎkāi) động từ: mở ra
+球 (qiú) danh từ: quả bóng
+大 (dà) tính từ: to, lớn
+大学 (dàxué) danh từ: đại học
+大学生 (dàxuésheng) danh từ: sinh viên đại học
+大家 (dàjiā) đại từ: mọi người
+大声 (dàshēng) tính/phó từ: to tiếng, nói to
+带 (dài) động từ: mang, dẫn theo
+戴 (dài) động từ: đeo, đội
+男 (nán) tính từ: nam
+女 (nǚ) tính từ: nữ
+到 (dào) động từ/giới từ: đến, tới
+道 (dào) danh/lượng từ: đường; con, đạo
+道理 (dàolǐ) danh từ: đạo lý, lý lẽ
+得 (de) trợ từ: (trợ từ trạng thái)
+的 (de) trợ từ: của, mà
+等 (děng) động từ: chờ, đợi
+地 (de) trợ từ: (trợ từ trạng ngữ)
+弟弟 (dìdi) danh từ: em trai
+第 (dì) lượng từ: thứ (số thứ tự)
+第一 (dì-yī) số từ: thứ nhất, số 1
+点 (diǎn) danh/lượng/động từ: giờ; điểm; chọn
+一点儿 (yìdiǎnr) lượng từ: một chút, một ít
+点心 (diǎnxin) danh từ: điểm tâm, bánh ngọt
+点歌 (diǎngē) động từ: chọn bài hát
+电 (diàn) danh từ: điện
+电话 (diànhuà) danh từ: điện thoại
+电脑 (diànnǎo) danh từ: máy tính
+电视 (diànshì) danh từ: tivi, truyền hình
+电视机 (diànshìjī) danh từ: máy tivi
+电影 (diànyǐng) danh từ: phim, điện ảnh
+电影院 (diànyǐngyuàn) danh từ: rạp chiếu phim
+电子 (diànzǐ) danh từ: điện tử
+电子邮件 (diànzǐ yóujiàn) danh từ: thư điện tử, email
+东 (dōng) danh từ: hướng đông
+东西 (dōngxi) danh từ: đồ đạc, vật phẩm
+动 (dòng) động từ: động, cử động
+动作 (dòngzuò) danh từ: động tác
+动物 (dòngwù) danh từ: động vật
+动物园 (dòngwùyuán) danh từ: sở thú
+都 (dōu) phó từ: đều, tất cả
+读 (dú) động từ: đọc, học
+读书 (dúshū) động từ: đọc sách, đi học
+读者 (dúzhě) danh từ: độc giả, người đọc
+短 (duǎn) tính từ: ngắn
+对 (duì) tính/giới từ: đúng; đối với
+对不起 (duìbuqǐ) cụm từ: xin lỗi
+多 (duō) tính/phó từ: nhiều, bao nhiêu
+多少 (duōshao) đại từ: bao nhiêu
+饿 (è) tính từ: đói
+儿子 (érzi) danh từ: con trai
+二 (èr) số từ: hai, số 2
+发 (fā) động từ: phát, gửi
+发烧 (fāshāo) động từ: bị sốt
+发现 (fāxiàn) động từ: phát hiện
+饭 (fàn) danh từ: cơm, bữa ăn
+饭店 (fàndiàn) danh từ: nhà hàng, khách sạn
+饭馆 (fànguǎn) danh từ: quán ăn
+方便 (fāngbiàn) tính từ: thuận tiện
+房间 (fángjiān) danh từ: phòng
+房子 (fángzi) danh từ: ngôi nhà, căn nhà
+放 (fàng) động từ: đặt, để, thả
+放假 (fàngjià) động từ: nghỉ lễ, nghỉ phép
+放学 (fàngxué) động từ: tan học
+飞 (fēi) động từ: bay
+飞机 (fēijī) danh từ: máy bay
+飞机场 (fēijīchǎng) danh từ: sân bay
+分 (fēn) lượng/động từ: phút; phân chia
+分钟 (fēnzhōng) danh từ: phút
+风 (fēng) danh từ: gió
+干 (gān) tính từ: khô
+干净 (gānjìng) tính từ: sạch sẽ
+敢 (gǎn) động từ: dám
+感冒 (gǎnmào) động/danh từ: cảm cúm
+高 (gāo) tính từ: cao
+高兴 (gāoxìng) tính từ: vui vẻ, mừng
+告别 (gàobié) động từ: từ biệt, chia tay
+告诉 (gàosu) động từ: nói cho biết, bảo
+哥哥 (gēge) danh từ: anh trai
+歌 (gē) danh từ: bài hát
+个 (gè) lượng từ: cái, con, người
+给 (gěi) động/giới từ: cho, đưa; cho ai
+跟 (gēn) giới/liên từ: cùng, với
+更 (gèng) phó từ: càng, hơn
+工 (gōng) danh từ: công nhân, công việc
+工人 (gōngrén) danh từ: công nhân
+工作 (gōngzuò) động/danh từ: làm việc; công việc
+公共汽车 (gōnggòng qìchē) danh từ: xe buýt
+公司 (gōngsī) danh từ: công ty
+公园 (gōngyuán) danh từ: công viên
+够 (gòu) tính/phó từ: đủ
+瓜 (guā) danh từ: dưa
+西瓜 (xīguā) danh từ: dưa hấu
+风俗 (fēngsú) danh từ: phong tục
+关 (guān) động từ: đóng, tắt
+关上 (guānshàng) động từ: đóng lại, tắt đi
+关门 (guānmén) động từ: đóng cửa
+馆 (guǎn) danh từ: quán, nhà (ăn, sách)
+光 (guāng) danh/phó từ: ánh sáng; chỉ, hết
+广 (guǎng) tính từ: rộng lớn, rộng
+贵 (guì) tính từ: đắt, quý
+国 (guó) danh từ: đất nước, quốc gia
+国家 (guójiā) danh từ: quốc gia
+国外 (guówài) danh từ: nước ngoài
+中国 (Zhōngguó) danh từ: Trung Quốc
+果汁 (guǒzhī) danh từ: nước trái cây
+过 (guo) trợ/động từ: qua; đã từng
+海 (hǎi) danh từ: biển
+大海 (dàhǎi) danh từ: biển lớn, đại dương
+海南 (Hǎinán) danh từ: Hải Nam
+还 (hái) phó từ: còn, vẫn
+还是 (háishi) phó/liên từ: vẫn; hay là
+孩子 (háizi) danh từ: con, đứa trẻ
+汉语 (hànyǔ) danh từ: tiếng Hán, tiếng Trung
+汉字 (hànzì) danh từ: chữ Hán
+好 (hǎo) tính từ: tốt, hay, đẹp
+好吃 (hǎochī) tính từ: ngon (ăn)
+好看 (hǎokàn) tính từ: đẹp mắt, hay
+好听 (hǎotīng) tính từ: hay (nghe)
+好玩儿 (hǎowánr) tính từ: vui, thú vị
+号 (hào) danh/lượng từ: số, ngày
+喝 (hē) động từ: uống
+和 (hé) liên/giới từ: và, với
+河 (hé) danh từ: sông, con sông
+黑 (hēi) tính từ: đen, tối
+黑板 (hēibǎn) danh từ: bảng đen
+很 (hěn) phó từ: rất
+红 (hóng) tính từ: đỏ
+后 (hòu) danh từ: sau, phía sau
+后面 (hòumiàn) danh từ: phía sau
+后天 (hòutiān) danh từ: ngày kia
+花 (huā) danh/động từ: hoa; tiêu (tiền, giờ)
+花朵 (huāduǒ) danh từ: bông hoa
+画 (huà) động/danh từ: vẽ; bức tranh
+画家 (huàjiā) danh từ: họa sĩ
+画儿 (huàr) danh từ: bức tranh
+话 (huà) danh từ: lời nói, câu nói
+话剧 (huàjù) danh từ: kịch nói
+坏 (huài) tính từ: hỏng, xấu, tồi
+坏人 (huàirén) danh từ: người xấu
+欢迎 (huānyíng) động từ: hoan nghênh, chào đón
+还 (huán) động từ: trả lại
+换 (huàn) động từ: đổi, thay
+黄 (huáng) tính từ: vàng, màu vàng
+黄瓜 (huángguā) danh từ: dưa chuột
+黄河 (Huáng Hé) danh từ: Sông Hoàng Hà
+回 (huí) động từ: về, trở về
+回答 (huídá) động/danh từ: trả lời; câu trả lời
+回到 (huídào) động từ: trở về
+回来 (huílái) động từ: trở về đây
+回去 (huíqù) động từ: đi về
+回家 (huíjiā) động từ: về nhà
+会 (huì) động từ: biết, sẽ
+开会 (kāihuì) động từ: họp, mở hội nghị
+会议 (huìyì) danh từ: cuộc họp
+活 (huó) động/tính từ: sống; linh hoạt
+活动 (huódòng) động/danh từ: hoạt động
+火 (huǒ) danh từ: lửa
+火车 (huǒchē) danh từ: tàu hỏa
+火车站 (huǒchēzhàn) danh từ: ga tàu hỏa
+鸡 (jī) danh từ: con gà
+鸡蛋 (jīdàn) danh từ: trứng gà
+机 (jī) danh từ: máy, máy móc
+机票 (jīpiào) danh từ: vé máy bay
+极 (jí) phó từ: cực kỳ
+几 (jǐ) đại từ: mấy, bao nhiêu
+理解 (lǐjiě) động từ: hiểu rõ
+家 (jiā) danh/lượng từ: nhà, gia đình
+家人 (jiārén) danh từ: người nhà
+加 (jiā) động từ: thêm, cộng
+间 (jiān) lượng từ: gian, phòng
+见 (jiàn) động từ: gặp, thấy
+见面 (jiànmiàn) động từ: gặp mặt
+件 (jiàn) lượng từ: cái, chiếc (áo, việc)
+健康 (jiànkāng) tính/danh từ: khỏe mạnh; sức khỏe
+讲 (jiǎng) động từ: nói, giảng
+交 (jiāo) động từ: giao, nộp, kết bạn
+交朋友 (jiāo péngyou) động từ: kết bạn
+教 (jiāo) động từ: dạy, dạy học
+脚 (jiǎo) danh từ: bàn chân
+角 (jiǎo) lượng từ: hào (1/10 nhân dân tệ)
+饺子 (jiǎozi) danh từ: bánh há cảo, sủi cảo
+叫 (jiào) động từ: tên là, gọi
+叫作 (jiàozuò) động từ: gọi là
+教室 (jiàoshì) danh từ: phòng học
+接 (jiē) động từ: đón, nghe (điện thoại)
+街道 (jiēdào) danh từ: đường phố
+节目 (jiémù) danh từ: chương trình
+节日 (jiérì) danh từ: ngày lễ
+快 (kuài) tính/phó từ: nhanh; sắp
+姐姐 (jiějie) danh từ: chị gái
+解决 (jiějué) động từ: giải quyết
+借 (jiè) động từ: mượn, vay
+介绍 (jièshào) động từ: giới thiệu
+金 (jīn) danh từ: vàng, kim loại
+斤 (jīn) lượng từ: cân (0.5 kg)
+今 (jīn) danh từ: nay, hiện tại
+今天 (jīntiān) danh từ: hôm nay
+今年 (jīnnián) danh từ: năm nay
+今后 (jīnhòu) danh từ: sau này, từ nay về sau
+进 (jìn) động từ: vào, tiến vào
+进来 (jìnlái) động từ: đi vào đây
+进去 (jìnqù) động từ: đi vào trong
+近 (jìn) tính từ: gần
+精彩 (jīngcǎi) tính từ: đặc sắc, tuyệt vời
+经常 (jīngcháng) phó từ: thường xuyên
+经过 (jīngguò) giới/động từ: đi qua, trải qua
+经理 (jīnglǐ) danh từ: giám đốc, quản lý
+九 (jiǔ) số từ: chín, số 9
+久 (jiǔ) tính từ: lâu
+酒 (jiǔ) danh từ: rượu
+酒店 (jiǔdiàn) danh từ: khách sạn, nhà hàng
+旧 (jiù) tính từ: cũ
+就 (jiù) phó từ: liền, ngay, chính
+句子 (jùzi) danh từ: câu
+开 (kāi) động từ: mở, lái
+开车 (kāichē) động từ: lái xe
+开心 (kāixīn) tính từ: vui vẻ
+看 (kàn) động từ: nhìn, xem, đọc
+病 (bìng) danh từ: bệnh, căn bệnh
+看见 (kànjiàn) động từ: nhìn thấy
+考 (kǎo) động từ: thi, kiểm tra
+考试 (kǎoshì) động/danh từ: thi; kỳ thi
+棵 (kē) lượng từ: cây, ngọn
+科学 (kēxué) danh/tính từ: khoa học
+渴 (kě) tính từ: khát (nước)
+可爱 (kě'ài) tính từ: đáng yêu
+可能 (kěnéng) phó/động từ: có thể
+可是 (kěshì) liên từ: nhưng, thế nhưng
+可以 (kěyǐ) động từ: có thể, được
+刻 (kè) lượng từ: 15 phút, khắc
+课 (kè) danh từ: bài học, môn học
+课本 (kèběn) danh từ: sách giáo khoa
+课文 (kèwén) danh từ: bài đọc, văn bản
+空气 (kōngqì) danh từ: không khí
+空调 (kōngtiáo) danh từ: máy điều hòa
+口 (kǒu) lượng/danh từ: miệng; khẩu
+哭 (kū) động từ: khóc
+苦 (kǔ) tính từ: đắng, khổ
+裤子 (kùzi) danh từ: cái quần
+块 (kuài) lượng từ: miếng, đồng
+筷子 (kuàizi) danh từ: đôi đũa
+拉 (lā) động từ: kéo, lôi
+来 (lái) động từ: đến, tới
+来到 (láidào) động từ: đến, tới nơi
+蓝 (lán) tính từ: xanh lam
+老 (lǎo) tính từ: già, cũ
+老虎 (lǎohǔ) danh từ: con hổ
+老师 (lǎoshī) danh từ: giáo viên, thầy cô
+了 (le) trợ từ: rồi, đã
+累 (lèi) tính từ: mệt, mệt mỏi
+冷 (lěng) tính từ: lạnh
+离 (lí) giới từ: cách (khoảng cách)
+离开 (líkāi) động từ: rời khỏi
+里 (lǐ) danh từ: bên trong
+里面 (lǐmiàn) danh từ: phía trong
+礼物 (lǐwù) danh từ: quà tặng
+李 (Lǐ) danh từ: họ Lý
+立方 (lìfāng) danh từ: lập phương
+利 (lì) danh từ: lợi ích, thuận lợi
+利用 (lìyòng) động từ: tận dụng, sử dụng
+俩 (liǎ) số/lượng từ: hai người, đôi
+连 (lián) giới/liên từ: ngay cả, liên tiếp
+练习 (liànxí) động/danh từ: luyện tập; bài tập
+凉 (liáng) tính từ: mát, nguội
+凉快 (liángkuai) tính từ: mát mẻ
+两 (liǎng) số từ: hai (lượng)
+辆 (liàng) lượng từ: chiếc (xe)
+亮 (liàng) tính/động từ: sáng; làm sáng
+零 (líng) số từ: số 0, không
+另外 (lìngwài) đại/liên từ: cái khác, ngoài ra
+留 (liú) động từ: giữ lại, ở lại
+留学生 (liúxuéshēng) danh từ: du học sinh
+流 (liú) động từ: chảy
+六 (liù) số từ: sáu, số 6
+楼 (lóu) danh từ: tòa nhà, tầng
+楼上 (lóushàng) danh từ: tầng trên
+楼下 (lóuxià) danh từ: tầng dưới
+路 (lù) danh từ: đường, con đường
+路口 (lùkǒu) danh từ: ngã tư, ngã ba
+路上 (lùshang) danh từ: trên đường
+旅游 (lǚyóu) động từ: du lịch
+绿 (lǜ) tính từ: xanh lá cây
+马 (mǎ) danh từ: con ngựa
+马上 (mǎshàng) phó từ: ngay lập tức
+吗 (ma) trợ từ: không, hả (trợ từ nghi vấn)
+买 (mǎi) động từ: mua
+卖 (mài) động từ: bán
+慢 (màn) tính từ: chậm
+忙 (máng) tính từ: bận, bận rộn
+毛 (máo) lượng từ: hào (1/10 tệ)
+猫 (māo) danh từ: con mèo
+帽子 (màozi) danh từ: cái mũ, nón
+没 (méi) phó từ: không, chưa
+没关系 (méi guānxi) cụm từ: không sao, không có gì
+没有什么 (méiyǒu shénme) cụm từ: không có gì
+没有 (méiyǒu) động/phó từ: không có, chưa
+每 (měi) đại từ: mỗi, mọi
+妹妹 (mèimei) danh từ: em gái
+门 (mén) danh từ: cửa
+门口 (ménkǒu) danh từ: cổng, lối vào
+门票 (ménpiào) danh từ: vé vào cửa
+米 (mǐ) danh/lượng từ: gạo; mét
+米饭 (mǐfàn) danh từ: cơm
+面 (miàn) danh từ: mặt, mì
+面包 (miànbāo) danh từ: bánh mì
+面条 (miàntiáo) danh từ: mì sợi
+民族 (mínzú) danh từ: dân tộc
+名 (míng) lượng/danh từ: tên; người
+名字 (míngzi) danh từ: tên
+明白 (míngbai) động/tính từ: hiểu; rõ ràng
+明 (míng) tính từ: sáng, rõ
+明天 (míngtiān) danh từ: ngày mai
+明年 (míngnián) danh từ: năm sau
+拿 (ná) động từ: cầm, lấy
+哪 (nǎ) đại từ: nào, đâu
+哪儿 (nǎr) đại từ: ở đâu, chỗ nào
+哪些 (nǎxiē) đại từ: những ai, những cái nào
+那 (nà) đại từ: kia, đó
+那儿 (nàr) đại từ: chỗ kia, nơi đó
+那些 (nàxiē) đại từ: những cái kia
+那种 (nàzhǒng) đại từ: loại đó
+奶 (nǎi) danh từ: sữa
+牛奶 (niúnǎi) danh từ: sữa bò
+奶奶 (nǎinai) danh từ: bà nội
+男 (nán) tính từ: nam
+男孩 (nánhái) danh từ: bé trai
+男朋友 (nánpéngyou) danh từ: bạn trai
+男生 (nánshēng) danh từ: học sinh nam
+南 (nán) danh từ: hướng nam
+南方 (nánfāng) danh từ: miền nam
+难 (nán) tính từ: khó
+呢 (ne) trợ từ: thế, nhỉ, đây
+能 (néng) động từ: có thể
+能力 (nénglì) danh từ: năng lực
+你 (nǐ) đại từ: bạn, anh, chị (ngôi thứ 2)
+你们 (nǐmen) đại từ: các bạn
+年 (nián) danh từ: năm
+年级 (niánjí) danh từ: khối lớp, năm học
+年轻 (niánqīng) tính từ: trẻ tuổi
+念 (niàn) động từ: đọc, niệm
+您 (nín) đại từ: ngài, ông, bà (kính ngữ)
+牛奶 (niúnǎi) danh từ: sữa bò
+女 (nǚ) tính từ: nữ
+女儿 (nǚ'ér) danh từ: con gái
+女孩 (nǚhái) danh từ: bé gái
+女朋友 (nǚpéngyou) danh từ: bạn gái
+女生 (nǚshēng) danh từ: học sinh nữ
+暖和 (nuǎnhuo) tính từ: ấm áp
+爬山 (páshān) động từ: leo núi
+盘 (pán) lượng từ: cái đĩa, đĩa
+盘子 (pánzi) danh từ: cái đĩa
+胖 (pàng) tính từ: béo, mập
+旁 (páng) danh từ: bên, cạnh
+旁边 (pángbiān) danh từ: bên cạnh
+跑步 (pǎobù) động từ: chạy bộ
+朋友 (péngyou) danh từ: bạn bè
+便宜 (piányi) tính từ: rẻ
+票 (piào) danh từ: vé
+漂 (piāo) động từ: trôi
+漂亮 (piàoliang) tính từ: xinh đẹp, đẹp
+苹果 (píngguǒ) danh từ: quả táo
+瓶 (píng) lượng/danh từ: chai, bình
+瓶子 (píngzi) danh từ: cái chai
+破 (pò) tính/động từ: rách, vỡ
+七 (qī) số từ: bảy, số 7
+齐 (qí) tính từ: đều, đủ
+骑 (qí) động từ: cưỡi, đi (xe)
+起 (qǐ) động từ: dậy, nhấc
+起来 (qǐlái) động từ: đứng dậy, thức dậy
+起床 (qǐchuáng) động từ: thức dậy
+气 (qì) danh từ: khí, hơi, giận
+天气 (tiānqì) danh từ: thời tiết
+汽车 (qìchē) danh từ: xe hơi, ô tô
+汽水 (qìshuǐ) danh từ: nước ngọc, nước có ga
+千 (qiān) số từ: nghìn, ngàn
+铅笔 (qiānbǐ) danh từ: bút chì
+钱 (qián) danh từ: tiền
+钱包 (qiánbāo) danh từ: ví tiền
+前 (qián) danh từ: trước, phía trước
+前面 (qiánmiàn) danh từ: phía trước
+前天 (qiántiān) danh từ: ngày kia, hôm kia
+浅 (qiǎn) tính từ: nông, nhạt (màu)
+墙 (qiáng) danh từ: bức tường
+桥 (qiáo) danh từ: cây cầu
+巧 (qiǎo) tính từ: khéo, tình cờ
+巧克力 (qiǎokèlì) danh từ: sô-cô-la
+切 (qiē) động từ: cắt, thái
+亲 (qīn) tính/động từ: thân, hôn
+亲切 (qīnqiè) tính từ: thân thiết, ân cần
+亲戚 (qīnqi) danh từ: họ hàng
+轻 (qīng) tính từ: nhẹ
+清楚 (qīngchu) tính từ: rõ ràng
+晴 (qíng) tính từ: nắng, trời quang
+晴天 (qíngtiān) danh từ: ngày nắng
+秋 (qiū) danh từ: mùa thu
+求 (qiú) động từ: cầu xin, nhờ
+球 (qiú) danh từ: quả bóng
+去 (qù) động từ: đi
+去年 (qùnián) danh từ: năm ngoái
+全 (quán) tính từ: toàn bộ, tất cả
+全部 (quánbù) danh/tính từ: toàn bộ
+全国 (quánguó) danh từ: toàn quốc
+全身 (quánshēn) danh từ: toàn thân
+裙子 (qúnzi) danh từ: cái váy
+让 (ràng) động từ: nhường, để, cho phép
+热 (rè) tính từ: nóng
+热水 (rèshuǐ) danh từ: nước nóng
+人 (rén) danh từ: người
+人口 (rénkǒu) danh từ: dân số
+人们 (rénmen) đại từ: mọi người
+人民币 (rénmínbì) danh từ: Nhân dân tệ
+认识 (rènshi) động từ: quen biết
+认真 (rènzhēn) tính từ: nghiêm túc, chăm chỉ
+日 (rì) danh từ: ngày, mặt trời
+日记 (rìjì) danh từ: nhật ký
+日期 (rìqī) danh từ: ngày tháng
+日子 (rìzi) danh từ: ngày, ngày tháng
+三 (sān) số từ: ba, số 3
+山 (shān) danh từ: ngọn núi
+商店 (shāngdiàn) danh từ: cửa hàng
+商场 (shāngchǎng) danh từ: trung tâm thương mại
+上 (shàng) danh/động từ: trên; lên
+上班 (shàngbān) động từ: đi làm
+上边 (shàngbian) danh từ: phía trên
+上车 (shàngchē) động từ: lên xe
+上次 (shàngcì) danh từ: lần trước
+上网 (shàngwǎng) động từ: lên mạng
+上午 (shàngwǔ) danh từ: buổi sáng
+学 (xué) động từ: học
+</script>
+<script type="text" id="raw-hsk2" style="display: none;">
+阿姨 (āyí) danh từ: dì, cô, người giúp việc
+啊 (a) thán từ: à, chà, ê
+矮 (ǎi) tính từ: thấp, lùn
+爱护 (àihù) động từ: yêu quý, bảo vệ
+爱心 (àixīn) danh từ: lòng tốt, tình yêu thương
+安全 (ānquán) tính/danh từ: an toàn
+按 (àn) giới/động từ: nhấn, ấn; theo
+按时 (ànshí) phó từ: đúng giờ
+按照 (ànzhào) giới từ: dựa theo, theo
+暗 (àn) tính từ: tối, u ám
+安排 (ānpái) động/danh từ: sắp xếp, an bài
+暗中 (ànzhōng) phó từ: âm thầm, lén lút
+八月 (bāyuè) danh từ: tháng 8
+把 (bǎ) giới/lượng từ: quai, nắm; dùng để đảo tân ngữ
+把握 (bǎwò) động/danh từ: nắm bắt, sự chắc chắn
+爸爸 (bàba) danh từ: bố, cha
+吧 (ba) trợ từ: nhé, đi, chứ
+白 (bái) tính từ: trắng
+百 (bǎi) số từ: trăm, số 100
+摆 (bǎi) động từ: bày, đặt, lắc
+班 (bān) danh/lượng từ: lớp; ca làm
+搬 (bān) động từ: chuyển, dời
+板 (bǎn) danh từ: tấm bảng, miếng gỗ
+办 (bàn) động từ: làm, giải quyết
+办法 (bànfǎ) danh từ: biện pháp, cách
+办公室 (bàngōngshì) danh từ: văn phòng
+半 (bàn) số từ: một nửa, nửa
+帮忙 (bāngmáng) động từ: giúp đỡ
+帮助 (bāngzhù) động/danh từ: giúp đỡ
+包 (bāo) danh/lượng từ: cái túi, bao; gói
+包含 (bāohán) động từ: bao hàm, chứa đựng
+包裹 (bāoguǒ) danh/động từ: bưu kiện; gói lại
+保护 (bǎohù) động từ: bảo vệ
+保证 (bǎozhèng) động/danh từ: bảo đảm
+抱 (bào) động từ: ôm
+抱歉 (bàoqiàn) động/tính từ: xin lỗi, lấy làm tiếc
+报道 (bàodào) động/danh từ: đưa tin, bài báo
+报名 (bàomíng) động từ: báo danh, đăng ký
+杯 (bēi) lượng từ: cốc, ly
+杯子 (bēizi) danh từ: cái cốc, ly
+北方 (běifāng) danh từ: miền bắc
+北京 (Běijīng) danh từ: Bắc Kinh
+倍 (bèi) lượng từ: lần (gấp bội)
+背 (bèi) danh/động từ: cái lưng; học thuộc
+背景 (bèijǐng) danh từ: bối cảnh
+被 (bèi) giới từ: bị, được
+本 (běn) lượng từ: cuốn, quyển
+本来 (běnlái) phó/tính từ: vốn dĩ, ban đầu
+笨 (bèn) tính từ: ngốc ngếch, đần độn
+鼻子 (bízi) danh từ: cái mũi
+比 (bǐ) giới từ: so với
+比较 (bǐjiào) phó/động từ: khá là, so sánh
+比例 (bǐlì) danh từ: tỷ lệ
+比赛 (bǐsài) danh/động từ: cuộc thi; thi đấu
+手臂 (shǒubì) danh từ: cánh tay
+笔记本 (bǐjìběn) danh từ: sổ tay, máy tính xách tay
+毕业 (bìyè) động từ: tốt nghiệp
+遍 (biàn) lượng từ: lần (từ đầu đến cuối)
+变化 (biànhuà) động/danh từ: thay đổi, biến hóa
+标准 (biāozhǔn) danh/tính từ: tiêu chuẩn
+表达 (biǎodá) động từ: diễn đạt, bày tỏ
+表格 (biǎogé) danh từ: biểu mẫu, bảng
+表面 (biǎomiàn) danh từ: bề mặt, bề ngoài
+表明 (biǎomíng) động từ: tỏ rõ, biểu thị
+表示 (biǎoshì) động từ: biểu thị, thể hiện
+表演 (biǎoyǎn) động/danh từ: biểu diễn
+表扬 (biǎoyáng) động/danh từ: khen ngợi, tuyên dương
+别 (bié) phó từ: đừng
+别人 (biéren) đại từ: người khác
+宾馆 (bīnguǎn) danh từ: khách sạn, nhà khách
+冰箱 (bīngxiāng) danh từ: tủ lạnh
+饼干 (bǐnggān) danh từ: bánh quy
+并且 (bìngqiě) liên từ: và, đồng thời
+博士 (bóshì) danh từ: tiến sĩ
+博物馆 (bówùguǎn) danh từ: bảo tàng
+脖子 (bózi) danh từ: cái cổ
+不 (bù) phó từ: không
+不安 (bù'ān) tính từ: bất an, lo lắng
+不得不 (bùdébù) phó từ: không thể không
+不断 (búduàn) phó từ: không ngừng
+不过 (búguò) liên từ: nhưng, có điều
+不见 (bújiàn) động từ: biến mất, không thấy
+不仅 (bùjǐn) liên từ: không những
+不敢当 (bù gǎndāng) cụm từ: không dám
+不客气 (bú kèqi) cụm từ: không có gì
+部门 (bùmén) danh từ: bộ phận, phòng ban
+步骤 (bùzhòu) danh từ: các bước, quy trình
+擦 (cā) động từ: lau, chùi
+猜 (cāi) động từ: đoán
+才 (cái) phó từ: mới, vừa mới
+材料 (cáiliào) danh từ: tài liệu, nguyên liệu
+踩 (cǎi) động từ: dẫm, đạp
+采访 (cǎifǎng) động/danh từ: phỏng vấn
+采取 (cǎiqǔ) động từ: áp dụng, tiếp nhận
+菜 (cài) danh từ: món ăn, rau
+菜单 (càidān) danh từ: thực đơn
+参观 (cānguān) động từ: tham quan
+参加 (cānjiā) động từ: tham gia
+参考 (cānkǎo) động/danh từ: tham khảo
+餐厅 (cāntīng) danh từ: nhà hàng, phòng ăn
+草 (cǎo) danh từ: cỏ
+册 (cè) lượng từ: tập, cuốn
+测验 (cèyàn) động/danh từ: kiểm tra, trắc nghiệm
+层 (céng) lượng từ: tầng, lớp
+茶 (chá) danh từ: trà, chè
+查 (chá) động từ: tra, kiểm tra
+差 (chà) tính từ: kém, thiếu
+差不多 (chàbuduō) tính/phó từ: xấp xỉ, gần như
+尝 (cháng) động từ: nếm thử
+常 (cháng) phó từ: thường
+常常 (chángcháng) phó từ: thường xuyên
+长 (cháng) tính từ: dài
+长城 (Chángchéng) danh từ: Vạn Lý Trường Thành
+长江 (Cháng Jiāng) danh từ: Sông Trường Giang
+场 (chǎng) lượng/danh từ: trận, sân, buổi
+场合 (chǎnghé) danh từ: dịp, hoàn cảnh
+场所 (chǎngsuǒ) danh từ: địa điểm, nơi chốn
+唱歌 (chànggē) động từ: hát
+抄 (chāo) động từ: chép, sao chép
+超过 (chāoguò) động từ: vượt quá
+超市 (chāoshì) danh từ: siêu thị
+朝 (cháo) giới từ: hướng về
+吵 (chǎo) động/tính từ: ồn ào; cãi nhau
+炒 (chǎo) động từ: xào, rang
+车 (chē) danh từ: xe, xe cộ
+车门 (chēmén) danh từ: cửa xe
+车厢 (chēxiāng) danh từ: toa xe, khoang xe
+彻底 (chèdǐ) tính từ: triệt để
+沉 (chén) động/tính từ: chìm; nặng nề
+陈列 (chénliè) động từ: trưng bày
+衬衫 (chènshān) danh từ: áo sơ mi
+称 (chēng) động từ: cân, gọi là
+成功 (chénggōng) động/tính từ: thành công
+成果 (chéngguǒ) danh từ: thành quả
+成绩 (chéngjì) danh từ: thành tích, điểm số
+成熟 (chéngshú) tính từ: trưởng thành, chín
+成语 (chéngyǔ) danh từ: thành ngữ
+成长 (chéngzhǎng) động từ: trưởng thành, lớn lên
+城 (chéng) danh từ: thành, thành phố
+城市 (chéngshì) danh từ: thành phố
+乘坐 (chéngzuò) động từ: đi, ngồi (xe, tàu)
+吃 (chī) động từ: ăn
+吃惊 (chījīng) động từ: kinh ngạc, giật mình
+迟到 (chídào) động từ: đến muộn, trễ
+持久 (chíjiǔ) tính từ: lâu dài, bền vững
+池塘 (chítáng) danh từ: cái ao
+尺子 (chǐzi) danh từ: cây thước
+翅膀 (chìbǎng) danh từ: đôi cánh
+冲 (chōng) động từ: xông, sục, pha
+充分 (chōngfèn) tính từ: đầy đủ, phong phú
+充满 (chōngmǎn) động từ: tràn ngập, đầy
+重 (zhòng) tính từ: nặng, quan trọng
+重新 (chóngxīn) phó từ: làm lại từ đầu
+宠物 (chǒngwù) danh từ: thú cưng
+抽烟 (chōuyān) động từ: hút thuốc
+出 (chū) động từ: ra, ra ngoài
+出版 (chūbǎn) động từ: xuất bản
+出差 (chūchāi) động từ: đi công tác
+出发 (chūfā) động từ: xuất phát
+出生 (chūshēng) động từ: sinh ra
+出席 (chūxí) động từ: tham dự, có mặt
+出现 (chūxiàn) động từ: xuất hiện
+出租车 (chūzūchē) danh từ: xe taxi
+初 (chū) danh từ: đầu, ban đầu
+初步 (chūbù) tính từ: bước đầu, sơ bộ
+初中 (chūzhōng) danh từ: trường trung học cơ sở
+除了 (chúle) giới từ: ngoài ra, trừ ra
+厨房 (chúfáng) danh từ: nhà bếp
+穿 (chuān) động từ: mặc, đi (giày)
+穿过 (chuānguò) động từ: băng qua, xuyên qua
+船 (chuán) danh từ: con thuyền, tàu
+传输 (chuánshū) động từ: truyền tải, truyền dữ liệu
+传统 (chuántǒng) danh/tính từ: truyền thống
+传真 (chuánzhēn) danh/động từ: fax, gửi fax
+窗 (chuāng) danh từ: cửa sổ
+窗户 (chuānghu) danh từ: cửa sổ
+床 (chuáng) danh từ: cái giường
+闯 (chuǎng) động từ: xông vào, bươn chải
+创造 (chuàngzào) động từ: sáng tạo, tạo ra
+吹 (chuī) động từ: thổi, chém gió
+春 (chūn) danh từ: mùa xuân
+春节 (Chūnjié) danh từ: Tết Nguyên Đán
+磁带 (cídài) danh từ: băng từ, băng đĩa
+词 (cí) danh từ: từ, từ ngữ
+词典 (cídiǎn) danh từ: từ điển
+词语 (cíyǔ) danh từ: từ ngữ
+此 (cǐ) đại từ: này, đây
+此外 (cǐwài) liên từ: ngoài ra
+次 (cì) lượng từ: lần
+次要 (cìyào) tính từ: thứ yếu, phụ
+刺激 (cìjī) động/tính từ: kích thích; giật gân
+匆忙 (cōngmáng) tính từ: vội vã, hối hả
+聪明 (cōngming) tính từ: thông minh
+从 (cóng) giới từ: từ (đâu)
+从来 (cónglái) phó từ: từ trước đến nay
+从事 (cóngshì) động từ: làm, làm việc trong ngành
+凑 (còu) động từ: gom, góp
+粗 (cū) tính từ: thô, to
+粗心 (cūxīn) tính từ: cẩu thả, bất cẩn
+促使 (cùshǐ) động từ: thúc đẩy, khiến
+醋 (cù) danh từ: giấm, ghen
+催 (cuī) động từ: giục, thúc giục
+存 (cún) động từ: gửi, lưu, tồn
+存在 (cúnzài) động/danh từ: tồn tại; sự tồn tại
+错 (cuò) tính từ: sai, nhầm
+错误 (cuòwù) danh/tính từ: sai lầm, lỗi
+达到 (dádào) động từ: đạt đến
+打 (dǎ) động từ: đánh, gõ, gọi
+打扮 (dǎban) động từ: trang điểm, ăn diện
+打扰 (dǎrǎo) động từ: làm phiền
+打扫 (dǎsǎo) động từ: quét dọn
+打算 (dǎsuàn) động/danh từ: dự định, kế hoạch
+打折 (dǎzhé) động từ: giảm giá
+打针 (dǎzhēn) động từ: tiêm, chích thuốc
+大 (dà) tính từ: to, lớn
+大概 (dàgài) phó/tính từ: đại khái, khoảng
+大家 (dàjiā) đại từ: mọi người
+大使馆 (dàshǐguǎn) danh từ: đại sứ quán
+大象 (dàxiàng) danh từ: con voi
+大型 (dàxíng) tính từ: quy mô lớn, lớn
+大约 (dàyuē) phó từ: khoảng chừng
+呆 (dāi) động/tính từ: ngây người; ở lại
+带 (dài) động từ: mang, dẫn theo
+戴 (dài) động từ: đeo, đội
+代表 (dàibiǎo) danh/động từ: đại biểu, đại diện
+代替 (dàitì) động từ: thay thế
+大夫 (dàifu) danh từ: bác sĩ, đông y
+贷款 (dàikuǎn) động/danh từ: vay vốn, khoản vay
+待遇 (dàiyù) danh từ: chế độ đãi ngộ
+单纯 (dānchún) tính từ: đơn thuần, ngây thơ
+单调 (dāndiào) tính từ: đơn điệu, tẻ nhạt
+单独 (dāndú) phó/tính từ: đơn độc, một mình
+单位 (dānwèi) danh từ: đơn vị, cơ quan
+单元 (dānyuán) danh từ: đơn vị, bài học
+担任 (dānrèn) động từ: đảm nhận, giữ chức
+担心 (dānxīn) động từ: lo lắng
+胆小鬼 (dǎnxiǎoguǐ) danh từ: kẻ nhát gan
+当 (dāng) động/giới từ: làm; khi, lúc
+当地 (dāngdì) danh từ: địa phương
+当心 (dāngxīn) động từ: cẩn thận, chú ý
+当时 (dāngshí) danh từ: lúc đó, khi đó
+挡 (dǎng) động từ: che, chắn
+刀 (dāo) danh từ: con dao
+岛 (dǎo) danh từ: hòn đảo
+导游 (dǎoyóu) danh từ: hướng dẫn viên du lịch
+倒 (dǎo) động từ: đổ, ngã
+倒 (dào) phó/động từ: trái lại; rót
+到处 (dàochù) phó từ: khắp nơi
+到底 (dàodǐ) phó từ: rốt cuộc, đến cùng
+道德 (dàodé) danh từ: đạo đức
+道理 (dàolǐ) danh từ: đạo lý, lý lẽ
+道歉 (dàoqiàn) động từ: xin lỗi
+地 (de) trợ từ: (trợ từ trạng ngữ)
+得 (de) trợ từ: (trợ từ trạng thái)
+的 (de) trợ từ: của, mà
+得意 (déyì) tính từ: đắc ý, tự hào
+得 (děi) động từ: phải, cần phải
+灯 (dēng) danh từ: cái đèn
+登机牌 (dēngjīpái) danh từ: thẻ lên máy bay
+登记 (dēngjì) động từ: đăng ký
+等待 (děngdài) động từ: chờ đợi
+等候 (děnghòu) động từ: chờ đợi
+平等 (píngděng) tính từ: bình đẳng
+低 (dī) tính từ: thấp, cúi
+滴 (dī) lượng/động từ: giọt; nhỏ giọt
+底 (dǐ) danh từ: đáy, cuối
+彻底 (chèdǐ) tính từ: triệt để
+弟弟 (dìdi) danh từ: em trai
+地 (dì) danh từ: đất, mặt đất
+地道 (dìdao) tính từ: chuẩn, chính gốc
+地理 (dìlǐ) danh từ: địa lý
+地球 (dìqiú) danh từ: trái đất
+地区 (dìqū) danh từ: khu vực
+毯 (tǎn) danh từ: thảm, chăn
+地铁 (dìtiě) danh từ: tàu điện ngầm
+地图 (dìtú) danh từ: bản đồ
+地址 (dìzhǐ) danh từ: địa chỉ
+第一 (dì-yī) số từ: thứ nhất, số 1
+点 (diǎn) danh/lượng/động từ: giờ; điểm; chọn
+点心 (diǎnxin) danh từ: điểm tâm, bánh ngọt
+点头 (diǎntóu) động từ: gật đầu
+电池 (diànchí) danh từ: cục pin
+电脑 (diànnǎo) danh từ: máy tính
+电视 (diànshì) danh từ: tivi, truyền hình
+电梯 (diàntī) danh từ: thang máy
+电影 (diànyǐng) danh từ: phim, điện ảnh
+电子邮件 (diànzǐ yóujiàn) danh từ: thư điện tử, email
+雕塑 (diāosù) danh/động từ: điêu khắc
+店 (diàn) danh từ: cửa hàng, quán
+掉 (diào) động từ: rơi, rụng, mất
+调查 (diàochá) động/danh từ: điều tra, khảo sát
+丢 (diū) động từ: mất, vứt bỏ
+顶 (dǐng) danh/lượng/động từ: đỉnh; chiếc (mũ); đội
+冬 (dōng) danh từ: mùa đông
+冬天 (dōngtiān) danh từ: mùa đông
+东 (dōng) danh từ: hướng đông
+东西 (dōngxi) danh từ: đồ đạc, vật phẩm
+懂 (dǒng) động từ: hiểu, biết
+懂得 (dǒngde) động từ: hiểu rõ, biết
+冻 (dòng) động từ: đóng băng, cóng
+洞 (dòng) danh từ: cái hang, cái lỗ
+动画片 (dònghuàpiān) danh từ: phim hoạt hình
+动物 (dòngwù) danh từ: động vật
+动作 (dòngzuò) danh từ: động tác
+都 (dōu) phó từ: đều, tất cả
+首都 (shǒudū) danh từ: thủ đô
+豆腐 (dòufu) danh từ: đậu phụ
+读 (dú) động từ: đọc, học
+独立 (dúlì) tính/động từ: độc lập
+独特 (dútè) tính từ: độc đáo
+堵车 (dǔchē) động từ: kẹt xe, tắc đường
+度过 (dùguò) động từ: trải qua (thời gian)
+肚子 (dùzi) danh từ: cái bụng
+短 (duǎn) tính từ: ngắn
+段 (duàn) lượng từ: đoạn, khúc
+断 (duàn) động/tính từ: đứt, gãy
+锻炼 (duànliàn) động từ: rèn luyện, tập luyện
+堆 (duī) lượng/động từ: đống; chất đống
+对比 (duìbǐ) động/danh từ: so sánh, đối chiếu
+对 (duì) tính/giới từ: đúng; đối với
+对待 (duìdài) động từ: đối xử, đối đãi
+对方 (duìfāng) danh từ: đối phương
+对话 (duìhuà) danh/động từ: đối thoại
+对面 (duìmiàn) danh từ: đối diện
+吨 (dūn) lượng từ: tấn (1000 kg)
+蹲 (dūn) động từ: ngồi xổm
+顿 (dùn) lượng từ: bữa, trận
+多 (duō) tính/phó từ: nhiều, bao nhiêu
+多么 (duōme) phó từ: biết bao, bao nhiêu
+多少 (duōshao) đại từ: bao nhiêu
+多余 (duōyú) tính từ: dư thừa
+朵 (duǒ) lượng từ: bông (hoa), đám (mây)
+躲藏 (duǒcáng) động từ: trốn, ẩn nấp
+饿 (è) tính từ: đói
+恶劣 (èliè) tính từ: tồi tệ, khắc nghiệt
+耳朵 (ěrduo) danh từ: cái tai
+二 (èr) số từ: hai, số 2
+发 (fā) động từ: phát, gửi
+发表 (fābiǎo) động từ: phát biểu, đăng bài
+发愁 (fāchóu) động từ: lo lắng, u sầu
+发达 (fādá) tính từ: phát triển, phát đạt
+发抖 (fādǒu) động từ: run rẩy
+发挥 (fāhuī) động từ: phát huy
+发明 (fāmíng) động/danh từ: phát minh
+发起 (fāqǐ) động từ: khởi xướng, phát động
+发烧 (fāshāo) động từ: bị sốt
+发生 (fāshēng) động từ: xảy ra
+发现 (fāxiàn) động từ: phát hiện
+发展 (fāzhǎn) động/danh từ: phát triển
+罚款 (fákuǎn) động/danh từ: phạt tiền
+法律 (fǎlǜ) danh từ: pháp luật
+翻译 (fānyì) động/danh từ: dịch, phiên dịch
+烦恼 (fánnǎo) tính/danh từ: phiền brains, lo lắng
+繁荣 (fánróng) tính từ: phồn vinh, thịnh vượng
+反抗 (fǎnkàng) động từ: phản kháng
+反馈 (fǎnkuì) động/danh từ: phản hồi
+反应 (fǎnyìng) động/danh từ: phản ứng
+反映 (fǎnyìng) động từ: phản ánh
+反正 (fǎnzhèng) phó từ: dù sao thì
+饭店 (fàndiàn) danh từ: nhà hàng, khách sạn
+范围 (fànwéi) danh từ: phạm vi
+方 (fāng) danh/tính từ: phương, hướng; vuông
+方案 (fāng'àn) danh từ: phương án, kịch bản
+方便 (fāngbiàn) tính từ: thuận tiện
+方法 (fāngfǎ) danh từ: phương pháp
+方面 (fāngmiàn) danh từ: phương diện, khía cạnh
+方向 (fāngxiàng) danh từ: phương hướng
+妨碍 (fáng'ài) động từ: cản trở, làm phiền
+房东 (fángdōng) danh từ: chủ nhà
+房间 (fángjiān) danh từ: phòng
+访问 (fǎngwèn) động từ: thăm, phỏng vấn
+放 (fàng) động từ: đặt, để, thả
+放弃 (fàngqì) động từ: từ bỏ
+放暑假 (fàng shǔjià) động từ: nghỉ hè
+放松 (fàngsōng) động từ: thả lỏng, thư giãn
+放心 (fàngxīn) động từ: yên tâm
+非 (fēi) phó/động từ: không, phi
+非常 (fēicháng) phó từ: rất, cực kỳ
+飞 (fēi) động từ: bay
+飞机 (fēijī) danh từ: máy bay
+分 (fēn) lượng/động từ: phút; chia
+分开 (fēnkāi) động từ: tách ra, chia tay
+分析 (fēnxī) động/danh từ: phân tích
+奋斗 (fèndòu) động từ: phấn đấu, nỗ lực
+份 (fèn) lượng từ: phần, bản
+丰富 (fēngfù) tính/động từ: phong phú
+风景 (fēngjǐng) danh từ: phong cảnh
+封 (fēng) lượng/động từ: bức (thư); phong tỏa
+疯狂 (fēngkuáng) tính từ: phát cuồng, điên rồ
+风俗 (fēngsú) danh từ: phong tục
+风格 (fēnggé) danh từ: phong cách
+危险 (wēixiǎn) tính từ: nguy hiểm
+否定 (fǒudìng) động từ: phủ định
+否则 (fǒuzé) liên từ: nếu không thì
+夫妻 (fūqī) danh từ: vợ chồng
+妇人 (fùrén) danh từ: phụ nữ
+幅 (fú) lượng từ: bức (tranh)
+服从 (fúcóng) động từ: phục tùng, tuân theo
+服务员 (fúwùyuán) danh từ: nhân viên phục vụ
+辅导 (fǔdǎo) động từ: phụ đạo, hướng dẫn
+富 (fù) tính từ: giàu có
+付款 (fùkuǎn) động từ: thanh toán, trả tiền
+妇女 (fùnǚ) danh từ: phụ nữ
+父亲 (fùqīn) danh từ: người cha
+负责 (fùzé) động/tính từ: phụ trách; có trách nhiệm
+复印 (fùyìn) động từ: phô tô, sao chụp
+复杂 (fùzá) tính từ: phức tạp
+复习 (fùxí) động từ: ôn tập
+副 (fù) lượng/tính từ: bộ, đôi; phó
+改变 (gǎibiàn) động/danh từ: thay đổi
+改革 (gǎigé) động/danh từ: cải cách
+改进 (gǎijìn) động từ: cải tiến, nâng cao
+盖 (gài) động/danh từ: che, xây; cái nắp
+概括 (gàikuò) động/tính từ: khái quát
+概念 (gàiniàn) danh từ: khái niệm
+干杯 (gānbēi) động từ: cạn ly
+干净 (gānjìng) tính từ: sạch sẽ
+干燥 (gānzào) tính từ: khô ráo, khô hạn
+敢 (gǎn) động từ: dám
+感动 (gǎndòng) động/tính từ: cảm động
+感激 (gǎnjī) động từ: cảm kích, biết ơn
+感觉 (gǎnjué) danh/động từ: cảm giác; cảm thấy
+感情 (gǎnqíng) danh từ: tình cảm
+感染 (gǎnrǎn) động từ: lây nhiễm, truyền cảm hứng
+感冒 (gǎnmào) động/danh từ: cảm cúm
+感谢 (gǎnxiè) động/danh từ: cảm ơn, cảm tạ
+干 (gàn) động từ: làm (công việc)
+干部 (gànbù) danh từ: cán bộ
+刚 (gāng) phó từ: vừa mới
+刚才 (gāngcái) danh từ: vừa rồi
+钢铁 (gāngtiě) danh từ: gang thép
+高 (gāo) tính từ: cao
+高级 (gāojí) tính từ: cao cấp
+高度 (gāodù) danh/phó từ: độ cao; cao độ
+高兴 (gāoxìng) tính từ: vui vẻ, mừng
+高速公路 (gāosù gōnglù) danh từ: đường cao tốc
+搞 (gǎo) động từ: làm, tiến hành
+稿件 (gǎojiàn) danh từ: bản thảo, bài viết
+告别 (gàobié) động từ: từ biệt, chia tay
+告诉 (gàosu) động từ: nói cho biết, bảo
+手臂 (shǒubì) danh từ: cánh tay
+鸽子 (gēzi) danh từ: chim bồ câu
+隔壁 (gébì) danh từ: nhà bên cạnh, hàng xóm
+革命 (gémìng) danh/động từ: cách mạng
+格局 (géjú) danh từ: bố cục, tầm vóc
+格式 (géshì) danh từ: định dạng, kiểu dáng
+个 (gè) lượng từ: cái, con, người
+个人 (gèrén) danh từ: cá nhân
+个性 (gèxìng) danh từ: tính cách cá nhân
+各 (gè) đại từ: các, mỗi
+各自 (gèzì) đại từ: mỗi người, tự mỗi
+给 (gěi) động/giới từ: cho, đưa; cho ai
+根 (gēn) lượng/danh từ: cái, cây; rễ
+根据 (gēnjù) giới/danh từ: căn cứ vào; cơ sở
+跟 (gēn) giới/liên từ: cùng, với
+跟随 (gēnsuí) động từ: đi theo, theo sau
+更 (gèng) phó từ: càng, hơn
+更加 (gèngjiā) phó từ: càng thêm
+公布 (gōngbù) động từ: công bố, thông báo
+工厂 (gōngchǎng) danh từ: nhà máy, xưởng
+工程师 (gōngchéngshī) danh từ: kỹ sư
+工具 (gōngjù) danh từ: công cụ, dụng cụ
+工业 (gōngyè) danh từ: công nghiệp
+工资 (gōngzī) danh từ: tiền lương
+功夫 (gōngfu) danh từ: công phu, võ thuật
+公开 (gōngkāi) tính/động từ: công khai
+公平 (gōngpíng) tính từ: công bằng
+公司 (gōngsī) danh từ: công ty
+公寓 (gōngyù) danh từ: chung cư, căn hộ
+公元 (gōngyuán) danh từ: công nguyên
+公园 (gōngyuán) danh từ: công viên
+贡献 (gòngxiàn) động/danh từ: cống hiến, đóng góp
+沟通 (gōutōng) động từ: giao tiếp, trao đổi
+构成 (gòuchéng) động từ: cấu thành, tạo nên
+购物 (gòuwù) động từ: mua sắm
+够 (gòu) tính/phó từ: đủ
+估计 (gūjì) động/danh từ: ước tính, đánh giá
+姑娘 (gūniang) danh từ: cô gái, thiếu nữ
+鼓励 (gǔlì) động/danh từ: khích lệ, động viên
+鼓舞 (gǔwǔ) động từ: cổ vũ, truyền cảm hứng
+鼓掌 (gǔzhǎng) động từ: vỗ tay
+股票 (gǔpiào) danh từ: cổ phiếu
+骨头 (gǔtou) danh từ: cái xương
+固定 (gùdìng) tính/động từ: cố định
+顾客 (gùkè) danh từ: khách hàng
+故事 (gùshi) danh từ: câu chuyện
+故意 (gùyì) phó từ: cố ý, cố tình
+雇佣 (gùyōng) động từ: thuê, mướn
+瓜 (guā) danh từ: dưa
+刮风 (guāfēng) động từ: nổi gió
+挂 (guà) động từ: treo, móc
+拐弯 (guǎiwān) động từ: rẽ, ngoặt
+怪 (guài) tính/động/phó từ: kỳ quái; trách; khá
+关 (guān) động từ: đóng, tắt
+关键 (guānjiàn) danh/tính từ: mấu chốt, quan trọng
+关系 (guānxi) danh từ: quan hệ, mối quan hệ
+关心 (guānxīn) động từ: quan tâm
+关于 (guānyú) giới từ: về, liên quan đến
+观察 (guānchá) động từ: quan sát
+观点 (guāndiǎn) danh từ: quan điểm
+观念 (guānniàn) danh từ: quan niệm
+观众 (guānzhòng) danh từ: khán giả
+管理 (guǎnlǐ) động/danh từ: quản lý
+管子 (guǎnzi) danh từ: cái ống
+冠军 (guànjūn) danh từ: quán quân, nhà vô địch
+罐头 (guàntou) danh từ: đồ hộp
+光 (guāng) danh/phó từ: ánh sáng; chỉ, hết
+光滑 (guānghuá) tính từ: nhẵn bóng, trơn tru
+光明 (guāngmíng) tính/danh từ: quang minh, tươi sáng
+光荣 (guāngróng) tính từ: quang vinh, vẻ vang
+广播 (guǎngbō) danh/động từ: phát thanh
+广场 (guǎngchǎng) danh từ: quảng trường
+广告 (guǎnggào) danh từ: quảng cáo
+逛 (guàng) động từ: dạo chơi, đi dạo
+规定 (guīdìng) danh/động từ: quy định
+规律 (guīlǜ) danh từ: quy luật
+规模 (guīmó) danh từ: quy mô
+规则 (guīzé) danh từ: quy tắc, luật lệ
+柜台 (guìtái) danh từ: quầy hàng, quầy thu ngân
+贵 (guì) tính từ: đắt, quý
+国 (guó) danh từ: đất nước, quốc gia
+国家 (guójiā) danh từ: quốc gia
+国际 (guójì) tính từ: quốc tế
+果然 (guǒrán) phó/liên từ: quả nhiên
+果实 (guǒshí) danh từ: quả, trái cây
+果汁 (guǒzhī) danh từ: nước trái cây
+过 (guò) động từ: đi qua, trải qua
+过程 (guòchéng) danh từ: quá trình
+过渡 (guòdù) động/danh từ: quá độ, chuyển tiếp
+过分 (guòfèn) tính từ: quá đáng, quá mức
+敏感 (mǐngǎn) tính từ: nhạy cảm
+哈 (hā) thán từ: ha ha
+海 (hǎi) danh từ: biển
+海拔 (hǎibá) danh từ: độ cao so với mặt nước biển
+海关 (hǎiguān) danh từ: hải quan
+海鲜 (hǎixiān) danh từ: hải sản
+海洋 (hǎiyáng) danh từ: đại dương
+害怕 (hàipà) động/tính từ: sợ hãi
+害羞 (hàixiū) tính từ: xấu hổ, e ngại
+含 (hán) động từ: ngậm, chứa
+寒假 (hánjià) danh từ: kỳ nghỉ đông
+汗 (hàn) danh từ: mồ hôi
+汉语 (hànyǔ) danh từ: tiếng Hán, tiếng Trung
+航班 (hángbān) danh từ: chuyến bay
+行业 (hángyè) danh từ: ngành nghề
+豪华 (háohuá) tính từ: sang trọng, xa hoa
+好 (hǎo) tính từ: tốt, hay, đẹp
+好处 (hǎochu) danh từ: lợi ích, điểm tốt
+好奇 (hàoqí) tính từ: tò mò, hiếu kỳ
+好像 (hǎoxiàng) phó từ: hình như, dường như
+号 (hào) danh/lượng từ: số, ngày
+号码 (hàomǎ) danh từ: số hiệu, số
+喝 (hē) động từ: uống
+和 (hé) liên/giới từ: và, với
+和平 (hépíng) danh/tính từ: hòa bình
+何必 (hébì) phó từ: hà tất, cần gì phải
+合格 (hégé) tính từ: hợp cách, đạt tiêu chuẩn
+合理 (hélǐ) tính từ: hợp lý
+合适 (héshì) tính từ: phù hợp, vừa vặn
+合影 (héyǐng) động/danh từ: chụp ảnh lưu niệm
+合作 (hézuò) động/danh từ: hợp tác
+盒子 (hézi) danh từ: cái hộp
+核心 (héxīn) danh từ: nòng cốt, hạt nhân
+黑 (hēi) tính từ: đen, tối
+黑板 (hēibǎn) danh từ: bảng đen
+很 (hěn) phó từ: rất
+恨 (hèn) động/danh từ: hận, ghét
+横 (héng) tính/danh từ: ngang, nằm ngang
+红 (hóng) tính từ: đỏ
+猴子 (hóuzi) danh từ: con khỉ
+厚 (hòu) tính từ: dày
+后悔 (hòuhuǐ) động từ: hối hận
+后来 (hòulái) danh từ: sau này, về sau
+后面 (hòumiàn) danh từ: phía sau
+后背 (hòubèi) danh từ: sau lưng
+忽然 (hūrán) phó từ: chợt, đột nhiên
+忽视 (hūshì) động từ: coi nhẹ, bỏ qua
+呼吸 (hūxī) động từ: hít thở
+壶 (hú) lượng/danh từ: ấm, bình (trà, nước)
+蝴蝶 (húdié) danh từ: con bướm
+胡同 (hútòng) danh từ: ngõ hẻm
+胡说 (húshuō) động từ: nói nhảm, nói bậy
+胡须 (húxū) danh từ: râu, ria
+湖 (hú) danh từ: cái hồ
+互相 (hùxiāng) phó từ: lẫn nhau
+护士 (hùshi) danh từ: y sĩ, y tá
+护照 (hùzhào) danh từ: hộ chiếu
+花 (huā) danh/động từ: hoa; tiêu (tiền, giờ)
+花生 (huāshēng) danh từ: lạc, đậu phụng
+划 (huá) động từ: chèo (thuyền), rạch
+华裔 (huáyì) danh từ: người gốc Hoa
+滑 (huá) tính/động từ: trơn, trượt
+化学 (huàxué) danh từ: hóa học
+话题 (huàtí) danh từ: đề tài nói chuyện
+怀念 (huáiniàn) động từ: hoài niệm, nhớ nhung
+怀疑 (huáiyí) động từ: hoài nghi, nghi ngờ
+坏 (huài) tính từ: hỏng, xấu, tồi
+欢迎 (huānyíng) động từ: hoan nghênh, chào đón
+还 (huán) động từ: trả lại
+环境 (huánjìng) danh từ: môi trường
+换 (huàn) động từ: đổi, thay
+幻想 (huànxiǎng) động/danh từ: ảo tưởng
+黄色 (huángsè) danh từ: màu vàng
+皇帝 (huángdì) danh từ: hoàng đế
+皇后 (huánghòu) danh từ: hoàng hậu
+黄瓜 (huángguā) danh từ: dưa chuột
+黄金 (huángjīn) danh từ: vàng, kim loại vàng
+挥 (huī) động từ: vẫy, vung
+灰 (huī) tính/danh từ: xám, tro bụi
+灰心 (huīxīn) tính từ: nản lòng, thất vọng
+恢复 (huīfù) động từ: hồi phục, khôi phục
+回 (huí) động từ: về, trở về
+回答 (huídá) động/danh từ: trả lời; câu trả lời
+回忆 (huíyì) động/danh từ: hồi tưởng, kỷ niệm
+会 (huì) động từ: biết, sẽ
+会议 (huìyì) danh từ: cuộc họp
+汇率 (huìlǜ) danh từ: tỷ giá hối đoái
+婚礼 (hūnlǐ) danh từ: lễ cưới, đám cưới
+婚姻 (hūnyīn) danh từ: hôn nhân
+活动 (huódòng) động/danh từ: hoạt động
+活泼 (huópō) tính từ: hoạt bát, năng động
+火 (huǒ) danh từ: lửa
+火车 (huǒchē) danh từ: tàu hỏa
+火柴 (huǒchái) danh từ: bao diêm
+伙伴 (huǒbàn) danh từ: bạn đồng hành, đối tác
+获得 (huòdé) động từ: giành được, đạt được
+或者 (huòzhě) liên từ: hoặc là
+基本 (jīběn) tính/phó từ: cơ bản
+基础 (jīchǔ) danh/tính từ: nền tảng, cơ bản
+机场 (jīchǎng) danh từ: sân bay
+机会 (jīhuì) danh từ: cơ hội
+机器 (jīqì) danh từ: máy móc
+积极 (jījí) tính từ: tích cực
+积攒 (jīzǎn) động từ: tích góp, dành dụm
+积累 (jīlěi) động/danh từ: tích lũy
+肌肉 (jīròu) danh từ: cơ bắp
+鸡蛋 (jīdàn) danh từ: trứng gà
+激动 (jīdòng) tính/động từ: xúc động, kích động
+激烈 (jīliè) tính từ: dữ dội, kịch liệt
+及格 (jígé) động từ: đạt, đủ điểm đỗ
+及时 (jíshí) tính/phó từ: kịp thời
+极其 (jíqí) phó từ: cực kỳ, hết sức
+急 (jí) tính/động từ: gấp, vội; lo lắng
+急忙 (jímáng) phó từ: vội vã, cuống quít
+集合 (jíhé) động từ: tập hợp
+集体 (jítǐ) danh từ: tập thể
+集中 (jízhōng) động/tính từ: tập trung
+极 (jí) phó từ: cực kỳ
+计算 (jìsuàn) động từ: tính toán
+记录 (jìlù) động/danh từ: ghi chép; kỷ lục
+记忆 (jìyì) danh/động từ: ký ức; ghi nhớ
+记者 (jìzhě) danh từ: nhà báo, phóng viên
+纪律 (jìlǜ) danh từ: kỷ luật
+纪念 (jìniàn) động/danh từ: kỷ niệm
+技术 (jìshù) danh từ: kỹ thuật, công nghệ
+既然 (jìrán) liên từ: đã... thì
+继续 (jìxù) động từ: tiếp tục
+寄 (jì) động từ: gửi (thư, hàng)
+加班 (jiābān) động từ: tăng ca, làm thêm
+加油站 (jiāyóuzhàn) danh từ: cây xăng
+家具 (jiājù) danh từ: đồ nội thất
+家庭 (jiātíng) danh từ: gia đình
+家务 (jiāwù) danh từ: việc nhà
+家乡 (jiāxiāng) danh từ: quê hương
+价格 (jiàgé) danh từ: giá cả
+价值 (jiàzhí) danh từ: giá trị
+驾驶 (jiàshǐ) động từ: lái (xe, tàu)
+假 (jiǎ) tính từ: giả, giả mạo
+假装 (jiǎzhuāng) động từ: giả vờ
+嫁 (jià) động từ: gả, lấy chồng
+价格 (jiàgé) danh từ: giá cả
+煎 (jiān) động từ: chián, rán
+肩膀 (jiānbǎng) danh từ: bờ vai
+坚持 (jiānchí) động từ: kiên trì
+坚强 (jiānqiáng) tính từ: kiên cường, vững vàng
+艰苦 (jiānkǔ) tính từ: gian khổ, vất vả
+困难 (kùnnan) tính từ: khó khăn
+捡 (jiǎn) động từ: nhặt, lượm
+检查 (jiǎnchá) động/danh từ: kiểm tra
+简单 (jiǎndān) tính từ: đơn giản
+简历 (jiǎnlì) danh từ: sơ yếu lý lịch, CV
+剪刀 (jiǎndāo) danh từ: cái kéo
+减少 (jiǎnshǎo) động từ: giảm bớt
+件 (jiàn) lượng từ: cái, chiếc (áo, việc)
+健康 (jiànkāng) tính/danh từ: khỏe mạnh; sức khỏe
+建设 (jiànshè) động/danh từ: xây dựng
+建筑 (jiànzhù) danh/động từ: kiến trúc, xây dựng
+见面 (jiànmiàn) động từ: gặp mặt
+键盘 (jiànpán) danh từ: bàn phím
+将来 (jiānglái) danh từ: tương lai
+讲 (jiǎng) động từ: nói, giảng
+讲座 (jiǎngzuò) danh từ: bài diễn thuyết, tọa đàm
+奖金 (jiǎngjīn) danh từ: tiền thưởng
+降低 (jiàngdī) động từ: hạ thấp, giảm
+降落 (jiàngluò) động từ: hạ cánh
+酱油 (jiàngyóu) danh từ: nước tương, xì dầu
+教 (jiāo) động từ: dạy, dạy học
+浇 (jiāo) động từ: tưới (cây, nước)
+骄傲 (jiāo'ào) tính/danh từ: kiêu ngạo; tự hào
+交流 (jiāoliú) động/danh từ: giao lưu, trao đổi
+交通 (jiāotōng) danh từ: giao thông
+郊区 (jiāoqū) danh từ: ngoại thành
+饺子 (jiǎozi) danh từ: bánh há cảm, sủi cảo
+脚 (jiǎo) danh từ: bàn chân
+角 (jiǎo) lượng từ: hào (1/10 nhân dân tệ)
+角度 (jiǎodù) danh từ: góc độ
+叫 (jiào) động từ: tên là, gọi
+叫声 (jiàoshēng) danh từ: tiếng gọi, tiếng kêu
+教材 (jiàocái) danh từ: giáo trình
+教练 (jiàoliàn) danh từ: huấn luyện viên
+教训 (jiàoxun) danh/động từ: bài học; dạy dỗ
+教室 (jiàoshì) danh từ: phòng học
+教授 (jiàoshòu) danh từ: giáo sư
+教育 (jiàoyù) danh/động từ: giáo dục
+接 (jiē) động từ: đón, nghe (điện thoại)
+接触 (jiēchù) động từ: tiếp xúc, va chạm
+接待 (jiēdài) động từ: tiếp đón
+接近 (jiējìn) động từ: tiếp cận, gần như
+接受 (jiēshòu) động từ: tiếp nhận, chấp nhận
+街道 (jiēdào) danh từ: đường phố
+阶段 (jiēduàn) danh từ: giai đoạn
+结构 (jiégòu) danh từ: cấu trúc, kết cấu
+结合 (jiéhé) động từ: kết hợp
+结婚 (jiéhūn) động từ: kết hôn
+结论 (jiélùn) danh từ: kết luận
+结束 (jiéshù) động từ: kết thúc
+结账 (jiézhàng) động từ: thanh toán hóa đơn
+节目 (jiémù) danh từ: chương trình
+节日 (jiérì) danh từ: ngày lễ
+节省 (jiéshěng) động từ: tiết kiệm
+节约 (jiéyuē) động từ: tiết kiệm
+解决 (jiějué) động từ: giải quyết
+解释 (jiěshì) động/danh từ: giải thích
+姐姐 (jiějie) danh từ: chị gái
+借 (jiè) động từ: mượn, vay
+借口 (jièkǒu) danh/động từ: cớ, viện cớ
+介绍 (jièshào) động từ: giới thiệu
+戒烟 (jièyān) động từ: cai thuốc lá
+戒指 (jièzhi) danh từ: chiếc nhẫn
+金属 (jīnshǔ) danh từ: kim loại
+紧 (jǐn) tính từ: chặt, căng
+紧急 (jǐnjí) tính từ: khẩn cấp
+紧张 (jǐnzhāng) tính từ: căng thẳng, hồi hộp
+尽管 (jǐnguǎn) liên/phó từ: cho dù, mặc dù
+谨慎 (jǐnshèn) tính từ: cẩn trọng, dè chừng
+尽力 (jìnlì) động từ: tận lực, hết sức
+尽量 (jìnliàng) phó từ: cố gắng hết sức
+进步 (jìnbù) động/danh từ: tiến bộ
+进口 (jìnkǒu) động/danh từ: nhập khẩu
+进行 (jìnxíng) động từ: tiến hành
+近 (jìn) tính từ: gần
+禁止 (jìnzhǐ) động từ: cấm, nghiêm cấm
+精彩 (jīngcǎi) tính từ: đặc sắc, tuyệt vời
+精力 (jīnglì) danh từ: tinh lực, năng lượng
+精神 (jīngshén) danh/tính từ: tinh thần; minh mẫn
+经常 (jīngcháng) phó từ: thường xuyên
+经典 (jīngdiǎn) danh/tính từ: kinh điển
+经济 (jīngjì) danh từ: kinh tế
+经历 (jīnglì) động/danh từ: trải nghiệm, kinh nghiệm
+经验 (jīngyàn) danh từ: kinh nghiệm
+经营 (jīngyíng) động từ: kinh doanh, quản lý
+京剧 (jīngjù) danh từ: kinh kịch
+警察 (jǐngchá) danh từ: cảnh sát
+景色 (jǐngsè) danh từ: cảnh sắc, phong cảnh
+敬礼 (jìnglǐ) động từ: chào, kính lễ
+敬业 (jìngyè) tính/động từ: kính nghiệp, tận tụy
+竟然 (jìngrán) phó từ: không ngờ, lại
+竞争 (jìngzhēng) động/danh từ: cạnh tranh
+镜子 (jìngzi) danh từ: cái gương
+究竟 (jiūjìng) phó/danh từ: rốt cuộc
+九 (jiǔ) số từ: chín, số 9
+久 (jiǔ) tính từ: lâu
+</script>
+<script type="text" id="raw-hsk3" style="display: none;">
+爱 (ài) động từ: yêu, thích
+爱好 (àihào) danh/động từ: sở thích; yêu thích
+八 (bā) số từ: tám, số 8
+爸爸 (bàba) danh từ: bố, cha
+吧 (ba) trợ từ: nhé, đi, chứ
+白 (bái) tính từ: trắng
+白天 (báitiān) danh từ: ban ngày
+百 (bǎi) số từ: trăm, số 100
+班 (bān) danh/lượng từ: lớp; ca làm
+半 (bàn) số từ: một nửa, nửa
+半年 (bànnián) danh từ: nửa năm
+半天 (bàntiān) danh từ: nửa ngày, lâu lắm
+帮 (bāng) động từ: giúp, giúp đỡ
+帮忙 (bāngmáng) động từ: giúp đỡ, hỗ trợ
+包 (bāo) danh/lượng từ: cái túi, bao; gói
+面包 (miànbāo) danh từ: bánh mì
+包子 (bāozi) danh từ: bánh bao
+杯 (bēi) lượng từ: cốc, ly
+杯子 (bēizi) danh từ: cái cốc, ly
+北 (běi) danh từ: hướng bắc
+北方 (běifāng) danh từ: miền bắc
+北京 (Běijīng) danh từ: Bắc Kinh
+本 (běn) lượng từ: cuốn, quyển
+一本正经 (yīběnzhèngjīng) tính từ: đứng đắn, nghiêm túc
+本子 (běnzi) danh từ: cuốn sổ, quyển vở
+比 (bǐ) giới từ: so với
+别 (bié) phó từ: đừng
+别的 (biéde) đại từ: cái khác, người khác
+别人 (biéren) đại từ: người khác
+病 (bìng) danh/động từ: bệnh, ốm
+病人 (bìngrén) danh từ: bệnh nhân
+医院 (yīyuàn) danh từ: bệnh viện
+不 (bù) phó từ: không
+不大 (búdà) phó từ: không to lắm, không hẳn
+不对 (búduì) tính từ: không đúng, sai
+不过 (búguò) liên từ: nhưng, có điều
+不好意思 (bù hǎoyìsi) cụm từ: e ngại, xin lỗi
+多久 (duōjiǔ) đại từ: bao lâu
+不客气 (bú kèqi) cụm từ: không có gì
+不用 (búyòng) phó từ: không cần
+布 (bù) danh từ: vải, vải vóc
+菜 (cài) danh từ: món ăn, rau
+菜单 (càidān) danh từ: thực đơn
+茶 (chá) danh từ: trà, chè
+茶水 (cháshuǐ) danh từ: nước trà
+茶馆 (cháguǎn) danh từ: quán trà
+差 (chà) tính từ: kém, thiếu
+常 (cháng) phó từ: thường
+常常 (chángcháng) phó từ: thường xuyên
+场 (chǎng) lượng/danh từ: trận, sân, buổi
+唱歌 (chànggē) động từ: hát
+车 (chē) danh từ: xe, xe cộ
+车票 (chēpiào) danh từ: vé xe
+车上 (chēshang) danh từ: trên xe
+车站 (chēzhàn) danh từ: bến xe, nhà ga
+吃 (chī) động từ: ăn
+吃饭 (chīfàn) động từ: ăn cơm
+出 (chū) động từ: ra, ra ngoài
+出来 (chūlái) động từ: ra đây, bước ra
+出去 (chūqù) động từ: đi ra ngoài
+出租车 (chūzūchē) danh từ: xe taxi
+穿 (chuān) động từ: mặc, đi (giày)
+床 (chuáng) danh từ: cái giường
+次 (cì) lượng từ: lần
+从 (cóng) giới từ: từ (đâu)
+从...到... (cóng...dào...) cụm từ: từ... đến...
+错 (cuò) tính từ/danh từ: sai; lỗi sai
+打 (dǎ) động từ: đánh, gõ, gọi
+打电话 (dǎ diànhuà) động từ: gọi điện thoại
+打车 (dǎchē) động từ: bắt xe taxi
+打开 (dǎkāi) động từ: mở ra
+球 (qiú) danh từ: quả bóng
+大 (dà) tính từ: to, lớn
+大学 (dàxué) danh từ: đại học
+大学生 (dàxuésheng) danh từ: sinh viên đại học
+大家 (dàjiā) đại từ: mọi người
+大声 (dàshēng) tính/phó từ: to tiếng, nói to
+带 (dài) động từ: mang, dẫn theo
+戴 (dài) động từ: đeo, đội
+男 (nán) tính từ: nam
+女 (nǚ) tính từ: nữ
+到 (dào) động từ/giới từ: đến, tới
+道 (dào) danh/lượng từ: đường; con, đạo
+道理 (dàolǐ) danh từ: đạo lý, lý lẽ
+得 (de) trợ từ: (trợ từ trạng thái)
+的 (de) trợ từ: của, mà
+等 (děng) động từ: chờ, đợi
+地 (de) trợ từ: (trợ từ trạng ngữ)
+弟弟 (dìdi) danh từ: em trai
+第 (dì) lượng từ: thứ (số thứ tự)
+第一 (dì-yī) số từ: thứ nhất, số 1
+点 (diǎn) danh/lượng/động từ: giờ; điểm; chọn
+一点儿 (yìdiǎnr) lượng từ: một chút, một ít
+点心 (diǎnxin) danh từ: điểm tâm, bánh ngọt
+点歌 (diǎngē) động từ: chọn bài hát
+电 (diàn) danh từ: điện
+电话 (diànhuà) danh từ: điện thoại
+电脑 (diànnǎo) danh từ: máy tính
+电视 (diànshì) danh từ: tivi, truyền hình
+电视机 (diànshìjī) danh từ: máy tivi
+电影 (diànyǐng) danh từ: phim, điện ảnh
+电影院 (diànyǐngyuàn) danh từ: rạp chiếu phim
+电子 (diànzǐ) danh từ: điện tử
+电子邮件 (diànzǐ yóujiàn) danh từ: thư điện tử, email
+东 (dōng) danh từ: hướng đông
+东西 (dōngxi) danh từ: đồ đạc, vật phẩm
+动 (dòng) động từ: động, cử động
+动作 (dòngzuò) danh từ: động tác
+动物 (dòngwù) danh từ: động vật
+动物园 (dòngwùyuán) danh từ: sở thú
+都 (dōu) phó từ: đều, tất cả
+读 (dú) động từ: đọc, học
+读书 (dúshū) động từ: đọc sách, đi học
+读者 (dúzhě) danh từ: độc giả, người đọc
+短 (duǎn) tính từ: ngắn
+对 (duì) tính/giới từ: đúng; đối với
+对不起 (duìbuqǐ) cụm từ: xin lỗi
+多 (duō) tính/phó từ: nhiều, bao nhiêu
+多少 (duōshao) đại từ: bao nhiêu
+饿 (è) tính từ: đói
+儿子 (érzi) danh từ: con trai
+二 (èr) số từ: hai, số 2
+发 (fā) động từ: phát, gửi
+发烧 (fāshāo) động từ: bị sốt
+发现 (fāxiàn) động từ: phát hiện
+饭 (fàn) danh từ: cơm, bữa ăn
+饭店 (fàndiàn) danh từ: nhà hàng, khách sạn
+饭馆 (fànguǎn) danh từ: quán ăn
+方便 (fāngbiàn) tính từ: thuận tiện
+房间 (fángjiān) danh từ: phòng
+房子 (fángzi) danh từ: ngôi nhà, căn nhà
+放 (fàng) động từ: đặt, để, thả
+放假 (fàngjià) động từ: nghỉ lễ, nghỉ phép
+放学 (fàngxué) động từ: tan học
+飞 (fēi) động từ: bay
+飞机 (fēijī) danh từ: máy bay
+飞机场 (fēijīchǎng) danh từ: sân bay
+分 (fēn) lượng/động từ: phút; phân chia
+分钟 (fēnzhōng) danh từ: phút
+风 (fēng) danh từ: gió
+干 (gān) tính từ: khô
+干净 (gānjìng) tính từ: sạch sẽ
+敢 (gǎn) động từ: dám
+感冒 (gǎnmào) động/danh từ: cảm cúm
+高 (gāo) tính từ: cao
+高兴 (gāoxìng) tính từ: vui vẻ, mừng
+告别 (gàobié) động từ: từ biệt, chia tay
+告诉 (gàosu) động từ: nói cho biết, bảo
+哥哥 (gēge) danh từ: anh trai
+歌 (gē) danh từ: bài hát
+个 (gè) lượng từ: cái, con, người
+给 (gěi) động/giới từ: cho, đưa; cho ai
+跟 (gēn) giới/liên từ: cùng, với
+更 (gèng) phó từ: càng, hơn
+工 (gōng) danh từ: công nhân, công việc
+工人 (gōngrén) danh từ: công nhân
+工作 (gōngzuò) động/danh từ: làm việc; công việc
+公共汽车 (gōnggòng qìchē) danh từ: xe buýt
+公司 (gōngsī) danh từ: công ty
+公园 (gōngyuán) danh từ: công viên
+够 (gòu) tính/phó từ: đủ
+瓜 (guā) danh từ: dưa
+西瓜 (xīguā) danh từ: dưa hấu
+风俗 (fēngsú) danh từ: phong tục
+关 (guān) động từ: đóng, tắt
+关上 (guānshàng) động từ: đóng lại, tắt đi
+关门 (guānmén) động từ: đóng cửa
+馆 (guǎn) danh từ: quán, nhà (ăn, sách)
+光 (guāng) danh/phó từ: ánh sáng; chỉ, hết
+广 (guǎng) tính từ: rộng lớn, rộng
+贵 (guì) tính từ: đắt, quý
+国 (guó) danh từ: đất nước, quốc gia
+国家 (guójiā) danh từ: quốc gia
+国外 (guówài) danh từ: nước ngoài
+中国 (Zhōngguó) danh từ: Trung Quốc
+果汁 (guǒzhī) danh từ: nước trái cây
+过 (guo) trợ/động từ: qua; đã từng
+海 (hǎi) danh từ: biển
+大海 (dàhǎi) danh từ: biển lớn, đại dương
+海南 (Hǎinán) danh từ: Hải Nam
+还 (hái) phó từ: còn, vẫn
+还是 (háishi) phó/liên từ: vẫn; hay là
+孩子 (háizi) danh từ: con, đứa trẻ
+汉语 (hànyǔ) danh từ: tiếng Hán, tiếng Trung
+汉字 (hànzì) danh từ: chữ Hán
+好 (hǎo) tính từ: tốt, hay, đẹp
+好吃 (hǎochī) tính từ: ngon (ăn)
+好看 (hǎokàn) tính từ: đẹp mắt, hay
+好听 (hǎotīng) tính từ: hay (nghe)
+好玩儿 (hǎowánr) tính từ: vui, thú vị
+号 (hào) danh/lượng từ: số, ngày
+喝 (hē) động từ: uống
+和 (hé) liên/giới từ: và, với
+河 (hé) danh từ: sông, con sông
+黑 (hēi) tính từ: đen, tối
+黑板 (hēibǎn) danh từ: bảng đen
+很 (hěn) phó từ: rất
+红 (hóng) tính từ: đỏ
+后 (hòu) danh từ: sau, phía sau
+后面 (hòumiàn) danh từ: phía sau
+后天 (hòutiān) danh từ: ngày kia
+花 (huā) danh/động từ: hoa; tiêu (tiền, giờ)
+花朵 (huāduǒ) danh từ: bông hoa
+画 (huà) động/danh từ: vẽ; bức tranh
+画家 (huàjiā) danh từ: họa sĩ
+画儿 (huàr) danh từ: bức tranh
+话 (huà) danh từ: lời nói, câu nói
+话剧 (huàjù) danh từ: kịch nói
+坏 (huài) tính từ: hỏng, xấu, tồi
+坏人 (huàirén) danh từ: người xấu
+欢迎 (huānyíng) động từ: hoan nghênh, chào đón
+换 (huàn) động từ: đổi, thay
+黄 (huáng) tính từ: vàng, màu vàng
+黄瓜 (huángguā) danh từ: dưa chuột
+黄河 (Huáng Hé) danh từ: Sông Hoàng Hà
+回 (huí) động từ: về, trở về
+回答 (huídá) động/danh từ: trả lời; câu trả lời
+回到 (huídào) động từ: trở về
+回来 (huílái) động từ: trở về đây
+回去 (huíqù) động từ: đi về
+回家 (huíjiā) động từ: về nhà
+会 (huì) động từ: biết, sẽ
+开会 (kāihuì) động từ: họp, mở hội nghị
+会议 (huìyì) danh từ: cuộc họp
+活 (huó) động/tính từ: sống; linh hoạt
+活动 (huódòng) động/danh từ: hoạt động
+火 (huǒ) danh từ: lửa
+火车 (huǒchē) danh từ: tàu hỏa
+火车站 (huǒchēzhàn) danh từ: ga tàu hỏa
+鸡 (jī) danh từ: con gà
+鸡蛋 (jīdàn) danh từ: trứng gà
+机 (jī) danh từ: máy, máy móc
+机票 (jīpiào) danh từ: vé máy bay
+极 (jí) phó từ: cực kỳ
+几 (jǐ) đại từ: mấy, bao nhiêu
+理解 (lǐjiě) động từ: hiểu rõ
+家 (jiā) danh/lượng từ: nhà, gia đình
+家人 (jiārén) danh từ: người nhà
+加 (jiā) động từ: thêm, cộng
+间 (jiān) lượng từ: gian, phòng
+见 (jiàn) động từ: gặp, thấy
+见面 (jiànmiàn) động từ: gặp mặt
+件 (jiàn) lượng từ: cái, chiếc (áo, việc)
+健康 (jiànkāng) tính/danh từ: khỏe mạnh; sức khỏe
+讲 (jiǎng) động từ: nói, giảng
+交 (jiāo) động từ: giao, nộp, kết bạn
+交朋友 (jiāo péngyou) động từ: kết bạn
+教 (jiāo) động từ: dạy, dạy học
+脚 (jiǎo) danh từ: bàn chân
+角 (jiǎo) lượng từ: hào (1/10 nhân dân tệ)
+饺子 (jiǎozi) danh từ: bánh há cảo, sủi cảo
+叫 (jiào) động từ: tên là, gọi
+叫作 (jiàozuò) động từ: gọi là
+教室 (jiàoshì) danh từ: phòng học
+接 (jiē) động từ: đón, nghe (điện thoại)
+街道 (jiēdào) danh từ: đường phố
+节目 (jiémù) danh từ: chương trình
+节日 (jiérì) danh từ: ngày lễ
+快 (kuài) tính/phó từ: nhanh; sắp
+姐姐 (jiějie) danh từ: chị gái
+解决 (jiějué) động từ: giải quyết
+借 (jiè) động từ: mượn, vay
+介绍 (jièshào) động từ: giới thiệu
+金 (jīn) danh từ: vàng, kim loại
+斤 (jīn) lượng từ: cân (0.5 kg)
+今 (jīn) danh từ: nay, hiện tại
+今天 (jīntiān) danh từ: hôm nay
+今年 (jīnnián) danh từ: năm nay
+今后 (jīnhòu) danh từ: sau này, từ nay về sau
+进 (jìn) động từ: vào, tiến vào
+进来 (jìnlái) động từ: đi vào đây
+进去 (jìnqù) động từ: đi vào trong
+近 (jìn) tính từ: gần
+精彩 (jīngcǎi) tính từ: đặc sắc, tuyệt vời
+经常 (jīngcháng) phó từ: thường xuyên
+经过 (jīngguò) giới/động từ: đi qua, trải qua
+经理 (jīnglǐ) danh từ: giám đốc, quản lý
+九 (jiǔ) số từ: chín, số 9
+久 (jiǔ) tính từ: lâu
+酒 (jiǔ) danh từ: rượu
+酒店 (jiǔdiàn) danh từ: khách sạn, nhà hàng
+旧 (jiù) tính từ: cũ
+就 (jiù) phó từ: liền, ngay, chính
+句子 (jùzi) danh từ: câu
+开 (kāi) động từ: mở, lái
+开车 (kāichē) động từ: lái xe
+开心 (kāixīn) tính từ: vui vẻ
+看 (kàn) động từ: nhìn, xem, đọc
+看见 (kànjiàn) động từ: nhìn thấy
+考 (kǎo) động từ: thi, kiểm tra
+考试 (kǎoshì) động/danh từ: thi; kỳ thi
+棵 (kē) lượng từ: cây, ngọn
+科学 (kēxué) danh/tính từ: khoa học
+渴 (kě) tính từ: khát (nước)
+可爱 (kě'ài) tính từ: đáng yêu
+可能 (kěnéng) phó/động từ: có thể
+可是 (kěshì) liên từ: nhưng, thế nhưng
+可以 (kěyǐ) động từ: có thể, được
+刻 (kè) lượng từ: 15 phút, khắc
+课 (kè) danh từ: bài học, môn học
+课本 (kèběn) danh từ: sách giáo khoa
+课文 (kèwén) danh từ: bài đọc, văn bản
+空气 (kōngqì) danh từ: không khí
+空调 (kōngtiáo) danh từ: máy điều hòa
+口 (kǒu) lượng/danh từ: miệng; khẩu
+哭 (kū) động từ: khóc
+苦 (kǔ) tính từ: đắng, khổ
+裤子 (kùzi) danh từ: cái quần
+块 (kuài) lượng từ: miếng, đồng
+筷子 (kuàizi) danh từ: đôi đũa
+拉 (lā) động từ: kéo, lôi
+来 (lái) động từ: đến, tới
+来到 (láidào) động từ: đến, tới nơi
+蓝 (lán) tính từ: xanh lam
+老 (lǎo) tính từ: già, cũ
+老虎 (lǎohǔ) danh từ: con hổ
+老师 (lǎoshī) danh từ: giáo viên, thầy cô
+了 (le) trợ từ: rồi, đã
+累 (lèi) tính từ: mệt, mệt mỏi
+冷 (lěng) tính từ: lạnh
+离 (lí) giới từ: cách (khoảng cách)
+离开 (líkāi) động từ: rời khỏi
+里 (lǐ) danh từ: bên trong
+里面 (lǐmiàn) danh từ: phía trong
+礼物 (lǐwù) danh từ: quà tặng
+李 (Lǐ) danh từ: họ Lý
+立方 (lìfāng) danh từ: lập phương
+利 (lì) danh từ: lợi ích, thuận lợi
+利用 (lìyòng) động từ: tận dụng, sử dụng
+俩 (liǎ) số/lượng từ: hai người, đôi
+连 (lián) giới/liên từ: ngay cả, liên tiếp
+练习 (liànxí) động/danh từ: luyện tập; bài tập
+凉 (liáng) tính từ: mát, nguội
+凉快 (liángkuai) tính từ: mát mẻ
+两 (liǎng) số từ: hai (lượng)
+辆 (liàng) lượng từ: chiếc (xe)
+亮 (liàng) tính/động từ: sáng; làm sáng
+零 (líng) số từ: số 0, không
+另外 (lìngwài) đại/liên từ: cái khác, ngoài ra
+留 (liú) động từ: giữ lại, ở lại
+留学生 (liúxuéshēng) danh từ: du học sinh
+流 (liú) động từ: chảy
+六 (liù) số từ: sáu, số 6
+楼 (lóu) danh từ: tòa nhà, tầng
+楼上 (lóushàng) danh từ: tầng trên
+楼下 (lóuxià) danh từ: tầng dưới
+路 (lù) danh từ: đường, con đường
+路口 (lùkǒu) danh từ: ngã tư, ngã ba
+路上 (lùshang) danh từ: trên đường
+旅游 (lǚyóu) động từ: du lịch
+绿 (lǜ) tính từ: xanh lá cây
+马 (mǎ) danh từ: con ngựa
+马上 (mǎshàng) phó từ: ngay lập tức
+吗 (ma) trợ từ: không, hả (trợ từ nghi vấn)
+买 (mǎi) động từ: mua
+卖 (mài) động từ: bán
+慢 (màn) tính từ: chậm
+忙 (máng) tính từ: bận, bận rộn
+毛 (máo) lượng từ: hào (1/10 tệ)
+猫 (māo) danh từ: con mèo
+帽子 (màozi) danh từ: cái mũ, nón
+没 (méi) phó từ: không, chưa
+没关系 (méi guānxi) cụm từ: không sao, không có gì
+没有什么 (méiyǒu shénme) cụm từ: không có gì
+没有 (méiyǒu) động/phó từ: không có, chưa
+每 (měi) đại từ: mỗi, mọi
+妹妹 (mèimei) danh từ: em gái
+门 (mén) danh từ: cửa
+门口 (ménkǒu) danh từ: cổng, lối vào
+门票 (ménpiào) danh từ: vé vào cửa
+米 (mǐ) danh/lượng từ: gạo; mét
+米饭 (mǐfàn) danh từ: cơm
+面 (miàn) danh từ: mặt, mì
+面条 (miàntiáo) danh từ: mì sợi
+民族 (mínzú) danh từ: dân tộc
+名 (míng) lượng/danh từ: tên; người
+名字 (míngzi) danh từ: tên
+明白 (míngbai) động/tính từ: hiểu; rõ ràng
+明 (míng) tính từ: sáng, rõ
+明天 (míngtiān) danh từ: ngày mai
+明年 (míngnián) danh từ: năm sau
+拿 (ná) động từ: cầm, lấy
+哪 (nǎ) đại từ: nào, đâu
+哪儿 (nǎr) đại từ: ở đâu, chỗ nào
+哪些 (nǎxiē) đại từ: những ai, những cái nào
+那 (nà) đại từ: kia, đó
+那儿 (nàr) đại từ: chỗ kia, nơi đó
+那些 (nàxiē) đại từ: những cái kia
+那种 (nàzhǒng) đại từ: loại đó
+奶 (nǎi) danh từ: sữa
+牛奶 (niúnǎi) danh từ: sữa bò
+奶奶 (nǎinai) danh từ: bà nội
+男孩 (nánhái) danh từ: bé trai
+男朋友 (nánpéngyou) danh từ: bạn trai
+男生 (nánshēng) danh từ: học sinh nam
+南 (nán) danh từ: hướng nam
+南方 (nánfāng) danh từ: miền nam
+难 (nán) tính từ: khó
+呢 (ne) trợ từ: thế, nhỉ, đây
+能 (néng) động từ: có thể
+能力 (nénglì) danh từ: năng lực
+你 (nǐ) đại từ: bạn, anh, chị (ngôi thứ 2)
+你们 (nǐmen) đại từ: các bạn
+年 (nián) danh từ: năm
+年级 (niánjí) danh từ: khối lớp, năm học
+年轻 (niánqīng) tính từ: trẻ tuổi
+念 (niàn) động từ: đọc, niệm
+您 (nín) đại từ: ngài, ông, bà (kính ngữ)
+女儿 (nǚ'ér) danh từ: con gái
+女孩 (nǚhái) danh từ: bé gái
+女朋友 (nǚpéngyou) danh từ: bạn gái
+女生 (nǚshēng) danh từ: học sinh nữ
+暖和 (nuǎnhuo) tính từ: ấm áp
+爬山 (páshān) động từ: leo núi
+盘 (pán) lượng từ: cái đĩa, đĩa
+盘子 (pánzi) danh từ: cái đĩa
+胖 (pàng) tính từ: béo, mập
+旁 (páng) danh từ: bên, cạnh
+旁边 (pángbiān) danh từ: bên cạnh
+跑步 (pǎobù) động từ: chạy bộ
+朋友 (péngyou) danh từ: bạn bè
+便宜 (piányi) tính từ: rẻ
+票 (piào) danh từ: vé
+漂 (piāo) động từ: trôi
+漂亮 (piàoliang) tính từ: xinh đẹp, đẹp
+苹果 (píngguǒ) danh từ: quả táo
+瓶 (píng) lượng/danh từ: chai, bình
+瓶子 (píngzi) danh từ: cái chai
+破 (pò) tính/động từ: rách, vỡ
+七 (qī) số từ: bảy, số 7
+齐 (qí) tính từ: đều, đủ
+骑 (qí) động từ: cưỡi, đi (xe)
+起 (qǐ) động từ: dậy, nhấc
+起来 (qǐlái) động từ: đứng dậy, thức dậy
+起床 (qǐchuáng) động từ: thức dậy
+气 (qì) danh từ: khí, hơi, giận
+天气 (tiānqì) danh từ: thời tiết
+汽车 (qìchē) danh từ: xe hơi, ô tô
+汽水 (qìshuǐ) danh từ: nước ngọc, nước có ga
+千 (qiān) số từ: nghìn, ngàn
+铅笔 (qiānbǐ) danh từ: bút chì
+钱 (qián) danh từ: tiền
+钱包 (qiánbāo) danh từ: ví tiền
+前 (qián) danh từ: trước, phía trước
+前面 (qiánmiàn) danh từ: phía trước
+前天 (qiántiān) danh từ: ngày kia, hôm kia
+浅 (qiǎn) tính từ: nông, nhạt (màu)
+墙 (qiáng) danh từ: bức tường
+桥 (qiáo) danh từ: cây cầu
+巧 (qiǎo) tính từ: khéo, tình cờ
+巧克力 (qiǎokèlì) danh từ: sô-cô-la
+切 (qiē) động từ: cắt, thái
+亲 (qīn) tính/động từ: thân, hôn
+亲切 (qīnqiè) tính từ: thân thiết, ân cần
+亲戚 (qīnqi) danh từ: họ hàng
+轻 (qīng) tính từ: nhẹ
+清楚 (qīngchu) tính từ: rõ ràng
+晴 (qíng) tính từ: nắng, trời quang
+晴天 (qíngtiān) danh từ: ngày nắng
+秋 (qiū) danh từ: mùa thu
+求 (qiú) động từ: cầu xin, nhờ
+去 (qù) động từ: đi
+去年 (qùnián) danh từ: năm ngoái
+全 (quán) tính từ: toàn bộ, tất cả
+全部 (quánbù) danh/tính từ: toàn bộ
+全国 (quánguó) danh từ: toàn quốc
+全身 (quánshēn) danh từ: toàn thân
+裙子 (qúnzi) danh từ: cái váy
+让 (ràng) động từ: nhường, để, cho phép
+热 (rè) tính từ: nóng
+热水 (rèshuǐ) danh từ: nước nóng
+人 (rén) danh từ: người
+人口 (rénkǒu) danh từ: dân số
+人们 (rénmen) đại từ: mọi người
+人民币 (rénmínbì) danh từ: Nhân dân tệ
+认识 (rènshi) động từ: quen biết
+认真 (rènzhēn) tính từ: nghiêm túc, chăm chỉ
+日 (rì) danh từ: ngày, mặt trời
+日记 (rìjì) danh từ: nhật ký
+日期 (rìqī) danh từ: ngày tháng
+日子 (rìzi) danh từ: ngày, ngày tháng
+三 (sān) số từ: ba, số 3
+山 (shān) danh từ: ngọn núi
+商店 (shāngdiàn) danh từ: cửa hàng
+商场 (shāngchǎng) danh từ: trung tâm thương mại
+上 (shàng) danh/động từ: trên; lên
+上班 (shàngbān) động từ: đi làm
+上边 (shàngbian) danh từ: phía trên
+上车 (shàngchē) động từ: lên xe
+上次 (shàngcì) danh từ: lần trước
+上网 (shàngwǎng) động từ: lên mạng
+上午 (shàngwǔ) danh từ: buổi sáng
+学 (xué) động từ: học
+少 (shǎo) tính từ: ít
+社会 (shèhuì) danh từ: xã hội
+谁 (shéi) đại từ: ai
+身体 (shēntǐ) danh từ: cơ thể, sức khỏe
+深 (shēn) tính từ: sâu, đậm
+什么 (shénme) đại từ: cái gì
+声 (shēng) lượng/danh từ: tiếng; âm thanh
+声音 (shēngyīn) danh từ: âm thanh
+生 (shēng) động/tính từ: sinh; sống, chưa chín
+生病 (shēngbìng) động từ: bị bệnh, ốm
+生活 (shēnghuó) danh/động từ: cuộc sống; sống
+生日 (shēngrì) danh từ: sinh nhật
+省 (shěng) danh/động từ: tỉnh; tiết kiệm
+十 (shí) số từ: mười, số 10
+石 (shí) danh từ: đá
+石头 (shítou) danh từ: hòn đá
+时 (shí) danh từ: giờ, khi
+时间 (shíjiān) danh từ: thời gian
+时候 (shíhou) danh từ: lúc, khi
+小时 (xiǎoshí) danh từ: tiếng đồng hồ
+表 (biǎo) danh từ: biểu, đồng hồ
+是 (shì) động từ: là, đúng
+是不是 (shìbúshì) cụm từ: có phải hay không
+事 (shì) danh từ: việc, sự việc
+事情 (shìqing) danh từ: công việc, sự việc
+试 (shì) động từ: thử
+收 (shōu) động từ: nhận, thu
+手 (shǒu) danh từ: bàn chân, bàn tay
+手表 (shǒubiǎo) danh từ: đồng hồ đeo tay
+手机 (shǒujī) danh từ: điện thoại di động
+瘦 (shòu) tính từ: gầy, ốm
+书 (shū) danh từ: sách
+书店 (shūdiàn) danh từ: hiệu sách
+书包 (shūbāo) danh từ: cặp sách
+叔叔 (shūshu) danh từ: chú, bác
+舒服 (shūfu) tính từ: thoải mái, dễ chịu
+树 (shù) danh từ: cái cây
+树木 (shùmù) danh từ: cây cối
+数学 (shùxué) danh từ: môn toán
+双 (shuāng) lượng từ: đôi, cặp
+水 (shuǐ) danh từ: nước
+水果 (shuǐguǒ) danh từ: hoa quả, trái cây
+水平 (shuǐpíng) danh từ: trình độ
+睡觉 (shuìjiào) động từ: ngủ
+说 (shuō) động từ: nói
+说话 (shuōhuà) động từ: nói chuyện
+说明 (shuōmíng) động/danh từ: giải thích; thuyết minh
+思考 (sīkǎo) động từ: suy nghĩ, tư duy
+四 (sì) số từ: bốn, số 4
+送 (sòng) động từ: tặng, tiễn
+岁 (suì) lượng từ: tuổi
+所以 (suǒyǐ) liên từ: cho nên, vì vậy
+所有 (suǒyǒu) tính/danh từ: tất cả, sở hữu
+他 (tā) đại từ: anh ấy, ông ấy
+他们 (tāmen) đại từ: họ (nam/chung)
+她 (tā) đại từ: cô ấy, bà ấy
+她们 (tāmen) đại từ: họ (nữ)
+它 (tā) đại từ: nó (vật, con vật)
+它们 (tāmen) đại từ: chúng nó
+太 (tài) phó từ: quá, lắm
+太阳 (tàiyáng) danh từ: mặt trời
+态度 (tàidu) danh từ: thái độ
+谈 (tán) động từ: nói chuyện, đàm đạo
+汤 (tāng) danh từ: canh, súp
+糖 (táng) danh từ: đường, kẹo
+躺 (tǎng) động từ: nằm
+讨论 (tǎolùn) động/danh từ: thảo luận
+特别 (tèbié) phó/tính từ: đặc biệt
+疼 (téng) tính từ: đau
+踢 (tī) động từ: đá
+踢足球 (tī zúqiú) động từ: đá bóng
+提 (tí) động từ: xách, nêu ra
+提高 (tígāo) động từ: nâng cao
+题 (tí) danh từ: câu hỏi, đề bài
+体 (tǐ) danh từ: cơ thể, thể
+体育 (tǐyù) danh từ: thể dục, thể thao
+体育馆 (tǐyùguǎn) danh từ: nhà thi đấu thể thao
+天天 (tiāntiān) danh từ: hàng ngày, mỗi ngày
+甜 (tián) tính từ: ngọt
+填 (tián) động từ: điền (vào)
+条 (tiáo) lượng từ: con, sợi, cái (sông, quần, cá)
+跳 (tiào) động từ: nhảy
+跳舞 (tiàowǔ) động từ: nhảy múa
+听 (tīng) động từ: nghe
+听到 (tīngdào) động từ: nghe thấy
+听见 (tīngjiàn) động từ: nghe thấy
+听写 (tīngxiě) động/danh từ: nghe viết, chính tả
+停 (tíng) động từ: dừng, đỗ (xe)
+停车 (tíngchē) động từ: đỗ xe
+停车场 (tíngchēchǎng) danh từ: bãi đỗ xe
+挺 (tǐng) phó/tính từ: rất; thẳng
+通 (tōng) động/tính từ: thông, hiểu
+通过 (tōngguò) giới/động từ: thông qua, duyệt
+通知 (tōngzhī) động/danh từ: thông báo
+同学 (tóngxué) danh từ: bạn học
+同意 (tóngyì) động từ: đồng ý
+头发 (tóufa) danh từ: tóc
+突然 (tūrán) phó/tính từ: đột nhiên
+图 (tú) danh từ: tranh, hình ảnh
+图片 (túpiàn) danh từ: hình ảnh
+图书馆 (túshūguǎn) danh từ: thư viện
+推 (tuī) động từ: đẩy
+腿 (tuǐ) danh từ: cái chân
+外 (wài) danh từ: bên ngoài
+外国 (wàiguó) danh từ: nước ngoài
+外国人 (wàiguórén) danh từ: người nước ngoài
+外语 (wàiyǔ) danh từ: ngoại ngữ
+外面 (wàimiàn) danh từ: phía ngoài
+完 (wán) động từ: xong, hoàn thành
+完成 (wánchéng) động từ: hoàn thành
+完全 (wánquán) phó/tính từ: hoàn toàn
+玩 (wán) động từ: chơi
+玩具 (wánjù) danh từ: đồ chơi
+晚 (wǎn) tính/danh từ: muộn; buổi tối
+晚饭 (wǎnfàn) danh từ: cơm tối
+晚上 (wǎnshang) danh từ: buổi tối
+碗 (wǎn) danh/lượng từ: cái bát; chén
+万 (wàn) số từ: mười nghìn, vạn
+网 (wǎng) danh từ: mạng, lưới
+网球 (wǎngqiú) danh từ: quần vợt, tennis
+网站 (wǎngzhàn) danh từ: trang web
+往 (wǎng) giới từ: hướng về, đi về
+忘 (wàng) động từ: quên
+忘记 (wàngjì) động từ: quên
+为 (wèi) giới từ: vì, cho
+为了 (wèile) giới từ: để, vì
+为什么 (wèi shénme) đại từ: tại sao, vì sao
+位 (wèi) lượng từ: vị (người)
+喂 (wèi) thán từ: alo, này
+文 (wén) danh từ: văn, ngôn ngữ
+文化 (wénhuà) danh từ: văn hóa
+文章 (wénzhāng) danh từ: bài văn, bài báo
+问 (wèn) động từ: hỏi
+问好 (wènhǎo) động từ: gửi lời hỏi thăm
+问题 (wèntí) danh từ: câu hỏi, vấn đề
+我 (wǒ) đại từ: tôi, tớ (ngôi thứ 1)
+我们 (wǒmen) đại từ: chúng tôi, chúng ta
+握手 (wòshǒu) động từ: bắt tay
+屋子 (wūzi) danh từ: căn phòng
+五 (wǔ) số từ: năm, số 5
+午饭 (wǔfàn) danh từ: cơm trưa
+西 (xī) danh từ: hướng tây
+西方 (xīfāng) danh từ: phương tây
+希 (xī) động từ: hy vọng
+希望 (xīwàng) động/danh từ: hy vọng
+息 (xī) danh từ: hơi thở, tin tức
+休息 (xiūxi) động từ: nghỉ ngơi
+习惯 (xíguàn) động/danh từ: thói quen; quen
+洗 (xǐ) động từ: rửa, giặt
+洗洗 (xǐxǐ) động từ: rửa rửa
+洗手间 (xǐshǒujiān) danh từ: nhà vệ sinh
+洗澡 (xǐzǎo) động từ: tắm rửa
+喜欢 (xǐhuan) động từ: thích
+细 (xì) tính từ: tinh tế, nhỏ mỏng
+下 (xià) danh/động từ: dưới; xuống
+下班 (xiàbān) động từ: tan làm
+下边 (xiàbian) danh từ: phía dưới
+下车 (xiàchē) động từ: xuống xe
+下次 (xiàcì) danh từ: lần sau
+下午 (xiàwǔ) danh từ: buổi chiều
+下雪 (xiàxuě) động từ: tuyết rơi
+下雨 (xiàyǔ) động từ: mưa, rơi mưa
+夏 (xià) danh từ: mùa hè
+夏天 (xiàtiān) danh từ: mùa hè
+先 (xiān) phó từ: trước, đầu tiên
+先生 (xiānsheng) danh từ: ngài, ông, tiễn sinh
+鲜 (xiān) tính từ: tươi, tươi ngon
+新鲜 (xīnxiān) tính từ: tươi mới, trong lành
+咸 (xián) tính từ: mặn
+相 (xiāng) phó/động từ: tương, cùng; soi
+相信 (xiāngxìn) động từ: tin tưởng
+香 (xiāng) tính từ: thơm
+香蕉 (xiāngjiāo) danh từ: quả chuối
+想 (xiǎng) động từ: muốn, nghĩ, nhớ
+响 (xiǎng) động/tính từ: kêu, vang
+向 (xiàng) giới từ: hướng về, về phía
+像 (xiàng) động/giới từ: giống như
+小 (xiǎo) tính từ: nhỏ, bé
+小孩儿 (xiǎoháir) danh từ: trẻ em
+小姐 (xiǎojiě) danh từ: cô gái, tiểu thư
+小学 (xiǎoxué) danh từ: trường tiểu học
+小学生 (xiǎoxuéshēng) danh từ: học sinh tiểu học
+小心 (xiǎoxīn) động/tính từ: cẩn thận
+笑 (xiào) động từ: cười
+笑话 (xiàohua) danh/động từ: truyện cười; giễu cợt
+些 (xiē) lượng từ: một số, một vài
+一些 (yìxiē) lượng từ: một số, một ít
+鞋 (xié) danh từ: giày
+写 (xiě) động từ: viết
+谢谢 (xièxie) động từ: cảm ơn
+心 (xīn) danh từ: trái tim, tấm lòng
+心情 (xīnqíng) danh từ: tâm trạng
+新 (xīn) tính từ: mới
+新闻 (xīnwén) danh từ: tin tức, thời sự
+新年 (xīnnián) danh từ: năm mới
+信 (xìn) danh/động từ: thư; tin tưởng
+星期 (xīngqī) danh từ: tuần, thứ
+星期日 (xīngqīrì) danh từ: chủ nhật
+星期天 (xīngqītiān) danh từ: chủ nhật
+行 (xíng) động/tính từ: được, ổn
+行李 (xíngli) danh từ: hành lý
+兴趣 (xìngqù) danh từ: hứng thú
+姓 (xìng) động/danh từ: họ, mang họ
+姓名 (xìngmíng) danh từ: họ và tên
+休 (xiū) động từ: nghỉ
+修 (xiū) động từ: sửa chữa
+需要 (xūyào) động/danh từ: cần, nhu cầu
+许 (xǔ) động/phó từ: cho phép; có lẽ
+选 (xuǎn) động từ: chọn
+选择 (xuǎnzé) động/danh từ: lựa chọn
+学生 (xuésheng) danh từ: học sinh, sinh viên
+学习 (xuéxí) động từ: học tập
+学校 (xuéxiào) danh từ: trường học
+雪 (xuě) danh từ: tuyết
+颜色 (yánsè) danh từ: màu sắc
+眼 (yǎn) danh từ: đôi mắt
+眼睛 (yǎnjing) danh từ: đôi mắt
+羊 (yáng) danh từ: con dê, cừu
+羊肉 (yángròu) danh từ: thịt dê
+阳 (yáng) danh từ: mặt trời, dương
+阳光 (yángguāng) danh từ: ánh nắng
+样子 (yàngzi) danh từ: dáng vẻ, kiểu dáng
+要求 (yāoqiú) động/danh từ: yêu cầu
+药 (yào) danh từ: thuốc
+药店 (yàodiàn) danh từ: hiệu thuốc
+要 (yào) động từ: muốn, cần, sẽ
+爷爷 (yéye) danh từ: ông nội
+也 (yě) phó từ: cũng
+页 (yè) lượng từ: trang (sách)
+夜 (yè) danh từ: đêm, buổi đêm
+一 (yī) số từ: một, số 1
+一般 (yìbān) tính/phó từ: bình thường, thông thường
+边 (biān) danh từ: bên, cạnh
+一边...一边... (yìbiān...yìbiān...) cụm từ: vừa... vừa...
+一点 (yìdiǎn) lượng từ: một chút, một ít
+一定 (yídìng) phó từ: nhất định
+一共 (yígòng) phó từ: tổng cộng
+一会儿 (yíhuìr) danh từ: một lúc, một lát
+一块儿 (yíkuàir) phó từ: cùng nhau
+一起 (yìqǐ) phó từ: cùng nhau
+一样 (yíyàng) tính từ: giống nhau
+一直 (yìzhí) phó từ: luôn luôn, thẳng
+医 (yī) danh từ: y học, bác sĩ
+医生 (yīshēng) danh từ: bác sĩ
+衣 (yī) danh từ: áo, quần áo
+衣服 (yīfu) danh từ: quần áo
+移动 (yídòng) động từ: di chuyển
+意 (yì) danh từ: ý, ý chí
+意思 (yìsi) danh từ: ý nghĩa, thú vị
+意见 (yìjiàn) danh từ: ý kiến
+因 (yīn) liên từ: vì, nguyên do
+因为 (yīnwèi) liên từ: vì, bởi vì
+阴 (yīn) tính từ: âm u, trời râm
+音 (yīn) danh từ: âm thanh
+音乐 (yīnyuè) danh từ: âm nhạc
+银行 (yínháng) danh từ: ngân hàng
+银 (yín) danh từ: bạc
+应 (yīng) động từ: nên, phải
+应该 (yīnggāi) động từ: nên, cần phải
+英 (yīng) danh từ: anh hùng, Anh
+英国 (Yīngguó) danh từ: Nước Anh
+英语 (Yīngyǔ) danh từ: tiếng Anh
+用 (yòng) động/giới từ: dùng, sử dụng
+有用 (yǒuyòng) tính từ: hữu ích, có dụng
+由 (yóu) giới từ: do, từ
+邮局 (yóujú) danh từ: bưu điện
+游 (yóu) động từ: bơi, du ngoạn
+游泳 (yóuyǒng) động từ: bơi lội
+游戏 (yóuxì) danh từ: trò chơi
+有 (yǒu) động từ: có
+有名 (yǒumíng) tính từ: nổi tiếng
+又 (yòu) phó từ: lại, vừa... vừa...
+右 (yòu) danh từ: bên phải
+右边 (yòubian) danh từ: bên phải
+鱼 (yú) danh từ: con cá
+愉快 (yúkuài) tính từ: vui vẻ, dễ chịu
+雨 (yǔ) danh từ: mưa
+雨水 (yǔshuǐ) danh từ: nước mưa
+元 (yuán) lượng từ: đồng (đơn vị tiền)
+远 (yuǎn) tính từ: xa
+运动 (yùndòng) động/danh từ: thể thao, vận động
+运动员 (yùndòngyuán) danh từ: vận động viên
+月 (yuè) danh từ: tháng, mặt trăng
+月亮 (yuèliang) danh từ: mặt trăng
+越 (yuè) phó từ: càng
+越...越... (yuè...yuè...) cụm từ: càng... càng...
+云 (yún) danh từ: đám mây
+再 (zài) phó từ: lại, nữa
+再见 (zàijiàn) động từ: tạm biệt
+在 (zài) giới/động/phó từ: ở, tại; đang
+在家 (zàijiā) động từ: ở nhà
+早 (zǎo) tính/danh từ: sớm; buổi sáng
+早饭 (zǎofàn) danh từ: cơm sáng
+早上 (zǎoshang) danh từ: buổi sáng
+站 (zhàn) động/danh từ: đứng; trạm, ga
+张 (zhāng) lượng từ: tờ, tấm, chiếc
+长 (zhǎng) động từ: lớn lên, trưởng thành
+掌握 (zhǎngwò) động từ: nắm vững
+丈夫 (zhàngfu) danh từ: chồng
+找 (zhǎo) động từ: tìm kiếm, thối lại tiền
+照顾 (zhàogù) động từ: chăm sóc
+照片 (zhàopiàn) danh từ: bức ảnh
+照相机 (zhàoxiàngjī) danh từ: máy ảnh
+着 (zhe) trợ từ: đang (tiếp diễn trạng thái)
+真 (zhēn) phó từ: thật, thực sự
+真正 (zhēnzhèng) tính/phó từ: chân chính, thực sự
+整 (zhěng) tính từ: toàn bộ, tròn
+整齐 (zhěngqí) tính từ: gọn gàng, ngăn nắp
+正 (zhèng) phó từ: đang, đúng lúc
+正在 (zhèngzài) phó từ: đang
+知 (zhī) động từ: biết
+知道 (zhīdào) động từ: biết
+知识 (zhīshi) danh từ: kiến thức
+纸 (zhǐ) danh từ: tờ giấy
+指 (zhǐ) động từ: chỉ, trỏ
+重 (zhòng) tính từ: nặng, quan trọng
+重要 (zhòngyào) tính từ: quan trọng
+主 (zhǔ) danh từ: chủ, chủ nhân
+主要 (zhǔyào) tính từ: chủ yếu
+住 (zhù) động từ: ở, cư trú
+祝 (zhù) động từ: chúc
+抓 (zhuā) động từ: bắt, nắm
+桌 (zhuō) danh từ: cái bàn
+桌子 (zhuōzi) danh từ: cái bàn
+字 (zì) danh từ: chữ, ký tự
+词 (cí) danh từ: từ vựng
+自 (zì) đại từ: tự, bản thân
+自己 (zìjǐ) đại từ: bản thân, tự mình
+自行车 (zìxíngchē) danh từ: xe đạp
+走 (zǒu) động từ: đi, đi bộ
+走路 (zǒulù) động từ: đi bộ
+最 (zuì) phó từ: nhất
+最好 (zuìhǎo) phó từ: tốt nhất
+最后 (zuìhòu) danh từ: cuối cùng
+最近 (zuìjìn) danh từ: gần đây
+昨天 (zuótiān) danh từ: hôm qua
+左 (zuǒ) danh từ: bên trái
+左边 (zuǒbian) danh từ: bên trái
+作 (zuò) động từ: làm, tác phẩm
+作业 (zuòyè) danh từ: bài tập về nhà
+坐 (zuò) động từ: ngồi
+坐下 (zuòxia) động từ: ngồi xuống
+座 (zuò) lượng/danh từ: ngọn, tòa; chỗ ngồi
+做 (zuò) động từ: làm
+做饭 (zuòfàn) động từ: nấu ăn
+阿姨 (āyí) danh từ: dì, cô, người giúp việc
+啊 (a) thán từ: à, chà, ê
+矮 (ǎi) tính từ: thấp, lùn
+爱护 (àihù) động từ: yêu quý, bảo vệ
+爱心 (àixīn) danh từ: lòng tốt, tình yêu thương
+安全 (ānquán) tính/danh từ: an toàn
+按 (àn) giới/động từ: nhấn, ấn; theo
+按时 (ànshí) phó từ: đúng giờ
+按照 (ànzhào) giới từ: dựa theo, theo
+暗 (àn) tính từ: tối, u ám
+安排 (ānpái) động/danh từ: sắp xếp, an bài
+暗中 (ànzhōng) phó từ: âm thầm, lén lút
+八月 (bāyuè) danh từ: tháng 8
+把 (bǎ) giới/lượng từ: quai, nắm; dùng để đảo tân ngữ
+把握 (bǎwò) động/danh từ: nắm bắt, sự chắc chắn
+摆 (bǎi) động từ: bày, đặt, lắc
+搬 (bān) động từ: chuyển, dời
+板 (bǎn) danh từ: tấm bảng, miếng gỗ
+办 (bàn) động từ: làm, giải quyết
+办法 (bànfǎ) danh từ: biện pháp, cách
+办公室 (bàngōngshì) danh từ: văn phòng
+帮助 (bāngzhù) động/danh từ: giúp đỡ
+包含 (bāohán) động từ: bao hàm, chứa đựng
+包裹 (bāoguǒ) danh/động từ: bưu kiện; gói lại
+保护 (bǎohù) động từ: bảo vệ
+保证 (bǎozhèng) động/danh từ: bảo đảm
+抱 (bào) động từ: ôm
+抱歉 (bàoqiàn) động/tính từ: xin lỗi, lấy làm tiếc
+报道 (bàodào) động/danh từ: đưa tin, bài báo
+报名 (bàomíng) động từ: báo danh, đăng ký
+倍 (bèi) lượng từ: lần (gấp bội)
+背 (bèi) danh/động từ: cái lưng; học thuộc
+背景 (bèijǐng) danh từ: bối cảnh
+被 (bèi) giới từ: bị, được
+本来 (běnlái) phó/tính từ: vốn dĩ, ban đầu
+笨 (bèn) tính từ: ngốc ngếch, đần độn
+鼻子 (bízi) danh từ: cái mũi
+比较 (bǐjiào) phó/động từ: khá là, so sánh
+比例 (bǐlì) danh từ: tỷ lệ
+比赛 (bǐsài) danh/động từ: cuộc thi; thi đấu
+手臂 (shǒubì) danh từ: cánh tay
+笔记本 (bǐjìběn) danh từ: sổ tay, máy tính xách tay
+毕业 (bìyè) động từ: tốt nghiệp
+遍 (biàn) lượng từ: lần (từ đầu đến cuối)
+变化 (biànhuà) động/danh từ: thay đổi, biến hóa
+标准 (biāozhǔn) danh/tính từ: tiêu chuẩn
+表达 (biǎodá) động từ: diễn đạt, bày tỏ
+表格 (biǎogé) danh từ: biểu mẫu, bảng
+表面 (biǎomiàn) danh từ: bề mặt, bề ngoài
+表明 (biǎomíng) động từ: tỏ rõ, biểu thị
+表示 (biǎoshì) động từ: biểu thị, thể hiện
+表演 (biǎoyǎn) động/danh từ: biểu diễn
+表扬 (biǎoyáng) động/danh từ: khen ngợi, tuyên dương
+宾馆 (bīnguǎn) danh từ: khách sạn, nhà khách
+冰箱 (bīngxiāng) danh từ: tủ lạnh
+饼干 (bǐnggān) danh từ: bánh quy
+并且 (bìngqiě) liên từ: và, đồng thời
+博士 (bóshì) danh từ: tiến sĩ
+博物馆 (bówùguǎn) danh từ: bảo tàng
+脖子 (bózi) danh từ: cái cổ
+不安 (bù'ān) tính từ: bất an, lo lắng
+不得不 (bùdébù) phó từ: không thể không
+不断 (búduàn) phó từ: không ngừng
+不见 (bújiàn) động từ: biến mất, không thấy
+不仅 (bùjǐn) liên từ: không những
+不敢当 (bù gǎndāng) cụm từ: không dám
+部门 (bùmén) danh từ: bộ phận, phòng ban
+步骤 (bùzhòu) danh từ: các bước, quy trình
+擦 (cā) động từ: lau, chùi
+猜 (cāi) động từ: đoán
+才 (cái) phó từ: mới, vừa mới
+材料 (cáiliào) danh từ: tài liệu, nguyên liệu
+踩 (cǎi) động từ: dẫm, đạp
+采访 (cǎifǎng) động/danh từ: phỏng vấn
+采取 (cǎiqǔ) động từ: áp dụng, tiếp nhận
+参观 (cānguān) động từ: tham quan
+参加 (cānjiā) động từ: tham gia
+参考 (cānkǎo) động/danh từ: tham khảo
+餐厅 (cāntīng) danh từ: nhà hàng, phòng ăn
+草 (cǎo) danh từ: cỏ
+册 (cè) lượng từ: tập, cuốn
+测验 (cèyàn) động/danh từ: kiểm tra, trắc nghiệm
+层 (céng) lượng từ: tầng, lớp
+查 (chá) động từ: tra, kiểm tra
+差不多 (chàbuduō) tính/phó từ: xấp xỉ, gần như
+尝 (cháng) động từ: nếm thử
+长城 (Chángchéng) danh từ: Vạn Lý Trường Thành
+长江 (Cháng Jiāng) danh từ: Sông Trường Giang
+场合 (chǎnghé) danh từ: dịp, hoàn cảnh
+场所 (chǎngsuǒ) danh từ: địa điểm, nơi chốn
+抄 (chāo) động từ: chép, sao chép
+超过 (chāoguò) động từ: vượt quá
+超市 (chāoshì) danh từ: siêu thị
+朝 (cháo) giới từ: hướng về
+吵 (chǎo) động/tính từ: ồn ào; cãi nhau
+炒 (chǎo) động từ: xào, rang
+车门 (chēmén) danh từ: cửa xe
+车厢 (chēxiāng) danh từ: toa xe, khoang xe
+彻底 (chèdǐ) tính từ: triệt để
+沉 (chén) động/tính từ: chìm; nặng nề
+陈列 (chénliè) động từ: trưng bày
+衬衫 (chènshān) danh từ: áo sơ mi
+称 (chēng) động từ: cân, gọi là
+成功 (chénggōng) động/tính từ: thành công
+成果 (chéngguǒ) danh từ: thành quả
+成绩 (chéngjì) danh từ: thành tích, điểm số
+成熟 (chéngshú) tính từ: trưởng thành, chín
+成语 (chéngyǔ) danh từ: thành ngữ
+成长 (chéngzhǎng) động từ: trưởng thành, lớn lên
+城 (chéng) danh từ: thành, thành phố
+城市 (chéngshì) danh từ: thành phố
+乘坐 (chéngzuò) động từ: đi, ngồi (xe, tàu)
+吃惊 (chījīng) động từ: kinh ngạc, giật mình
+迟到 (chídào) động từ: đến muộn, trễ
+持久 (chíjiǔ) tính từ: lâu dài, bền vững
+池塘 (chítáng) danh từ: cái ao
+尺子 (chǐzi) danh từ: cây thước
+翅膀 (chìbǎng) danh từ: đôi cánh
+冲 (chōng) động từ: xông, sục, pha
+充分 (chōngfèn) tính từ: đầy đủ, phong phú
+充满 (chōngmǎn) động từ: tràn ngập, đầy
+重新 (chóngxīn) phó từ: làm lại từ đầu
+宠物 (chǒngwù) danh từ: thú cưng
+抽烟 (chōuyān) động từ: hút thuốc
+出版 (chūbǎn) động từ: xuất bản
+出差 (chūchāi) động từ: đi công tác
+出发 (chūfā) động từ: xuất phát
+出生 (chūshēng) động từ: sinh ra
+出席 (chūxí) động từ: tham dự, có mặt
+出现 (chūxiàn) động từ: xuất hiện
+初 (chū) danh từ: đầu, ban đầu
+初步 (chūbù) tính từ: bước đầu, sơ bộ
+初中 (chūzhōng) danh từ: trường trung học cơ sở
+除了 (chúle) giới từ: ngoài ra, trừ ra
+厨房 (chúfáng) danh từ: nhà bếp
+</script>
+<script type="text" id="raw-hsk4" style="display: none;">
+声音 (shēngyīn) danh từ: âm thanh
+生 (shēng) động/tính từ: sinh; sống, chưa chín
+生病 (shēngbìng) động từ: bị bệnh, ốm
+生活 (shēnghuó) danh/động từ: cuộc sống; sống
+生日 (shēngrì) danh từ: sinh nhật
+省 (shěng) danh/động từ: tỉnh; tiết kiệm
+十 (shí) số từ: mười, số 10
+石 (shí) danh từ: đá
+石头 (shítou) danh từ: hòn đá
+时 (shí) danh từ: giờ, khi
+时间 (shíjiān) danh từ: thời gian
+时候 (shíhou) danh từ: lúc, khi
+小时 (xiǎoshí) danh từ: tiếng đồng hồ
+表 (biǎo) danh từ: biểu, đồng hồ
+是 (shì) động từ: là, đúng
+是不是 (shìbúshì) cụm từ: có phải hay không
+事 (shì) danh từ: việc, sự việc
+事情 (shìqing) danh từ: công việc, sự việc
+试 (shì) động từ: thử
+收 (shōu) động từ: nhận, thu
+手 (shǒu) danh từ: bàn chân, bàn tay
+手表 (shǒubiǎo) danh từ: đồng hồ đeo tay
+手机 (shǒujī) danh từ: điện thoại di động
+瘦 (shòu) tính từ: gầy, ốm
+书 (shū) danh từ: sách
+书店 (shūdiàn) danh từ: hiệu sách
+书包 (shūbāo) danh từ: cặp sách
+叔叔 (shūshu) danh từ: chú, bác
+舒服 (shūfu) tính từ: thoải mái, dễ chịu
+树 (shù) danh từ: cái cây
+树木 (shùmù) danh từ: cây cối
+数学 (shùxué) danh từ: môn toán
+双 (shuāng) lượng từ: đôi, cặp
+水 (shuǐ) danh từ: nước
+水果 (shuǐguǒ) danh từ: hoa quả, trái cây
+水平 (shuǐpíng) danh từ: trình độ
+睡觉 (shuìjiào) động từ: ngủ
+说 (shuō) động từ: nói
+说话 (shuōhuà) động từ: nói chuyện
+说明 (shuōmíng) động/danh từ: giải thích; thuyết minh
+思考 (sīkǎo) động từ: suy nghĩ, tư duy
+四 (sì) số từ: bốn, số 4
+送 (sòng) động từ: tặng, tiễn
+岁 (suì) lượng từ: tuổi
+所以 (suǒyǐ) liên từ: cho nên, vì vậy
+所有 (suǒyǒu) tính/danh từ: tất cả, sở hữu
+他 (tā) đại từ: anh ấy, ông ấy
+他们 (tāmen) đại từ: họ (nam/chung)
+她 (tā) đại từ: cô ấy, bà ấy
+她们 (tāmen) đại từ: họ (nữ)
+它 (tā) đại từ: nó (vật, con vật)
+它们 (tāmen) đại từ: chúng nó
+太 (tài) phó từ: quá, lắm
+太阳 (tàiyáng) danh từ: mặt trời
+态度 (tàidu) danh từ: thái độ
+谈 (tán) động từ: nói chuyện, đàm đạo
+汤 (tāng) danh từ: canh, súp
+糖 (táng) danh từ: đường, kẹo
+躺 (tǎng) động từ: nằm
+讨论 (tǎolùn) động/danh từ: thảo luận
+特别 (tèbié) phó/tính từ: đặc biệt
+疼 (téng) tính từ: đau
+踢 (tī) động từ: đá
+踢足球 (tī zúqiú) động từ: đá bóng
+提 (tí) động từ: xách, nêu ra
+提高 (tígāo) động từ: nâng cao
+题 (tí) danh từ: câu hỏi, đề bài
+体 (tǐ) danh từ: cơ thể, thể
+体育 (tǐyù) danh từ: thể dục, thể thao
+体育馆 (tǐyùguǎn) danh từ: nhà thi đấu thể thao
+天天 (tiāntiān) danh từ: hàng ngày, mỗi ngày
+甜 (tián) tính từ: ngọt
+填 (tián) động từ: điền (vào)
+条 (tiáo) lượng từ: con, sợi, cái (sông, quần, cá)
+跳 (tiào) động từ: nhảy
+跳舞 (tiàowǔ) động từ: nhảy múa
+听 (tīng) động từ: nghe
+听到 (tīngdào) động từ: nghe thấy
+听见 (tīngjiàn) động từ: nghe thấy
+听写 (tīngxiě) động/danh từ: nghe viết, chính tả
+停 (tíng) động từ: dừng, đỗ (xe)
+停车 (tíngchē) động từ: đỗ xe
+停车场 (tíngchēchǎng) danh từ: bãi đỗ xe
+挺 (tǐng) phó/tính từ: rất; thẳng
+通 (tōng) động/tính từ: thông, hiểu
+通过 (tōngguò) giới/động từ: thông qua, duyệt
+通知 (tōngzhī) động/danh từ: thông báo
+同学 (tóngxué) danh từ: bạn học
+同意 (tóngyì) động từ: đồng ý
+头发 (tóufa) danh từ: tóc
+突然 (tūrán) phó/tính từ: đột nhiên
+图 (tú) danh từ: tranh, hình ảnh
+图片 (túpiàn) danh từ: hình ảnh
+图书馆 (túshūguǎn) danh từ: thư viện
+推 (tuī) động từ: đẩy
+腿 (tuǐ) danh từ: cái chân
+外 (wài) danh từ: bên ngoài
+外国 (wàiguó) danh từ: nước ngoài
+外国人 (wàiguórén) danh từ: người nước ngoài
+外语 (wàiyǔ) danh từ: ngoại ngữ
+外面 (wàimiàn) danh từ: phía ngoài
+完 (wán) động từ: xong, hoàn thành
+完成 (wánchéng) động từ: hoàn thành
+完全 (wánquán) phó/tính từ: hoàn toàn
+玩 (wán) động từ: chơi
+玩具 (wánjù) danh từ: đồ chơi
+晚 (wǎn) tính/danh từ: muộn; buổi tối
+晚饭 (wǎnfàn) danh từ: cơm tối
+晚上 (wǎnshang) danh từ: buổi tối
+碗 (wǎn) danh/lượng từ: cái bát; chén
+万 (wàn) số từ: mười nghìn, vạn
+网 (wǎng) danh từ: mạng, lưới
+网球 (wǎngqiú) danh từ: quần vợt, tennis
+网站 (wǎngzhàn) danh từ: trang web
+往 (wǎng) giới từ: hướng về, đi về
+忘 (wàng) động từ: quên
+忘记 (wàngjì) động từ: quên
+为 (wèi) giới từ: vì, cho
+为了 (wèile) giới từ: để, vì
+为什么 (wèi shénme) đại từ: tại sao, vì sao
+位 (wèi) lượng từ: vị (người)
+喂 (wèi) thán từ: alo, này
+文 (wén) danh từ: văn, ngôn ngữ
+文化 (wénhuà) danh từ: văn hóa
+文章 (wénzhāng) danh từ: bài văn, bài báo
+问 (wèn) động từ: hỏi
+问好 (wènhǎo) động từ: gửi lời hỏi thăm
+问题 (wèntí) danh từ: câu hỏi, vấn đề
+我 (wǒ) đại từ: tôi, tớ (ngôi thứ 1)
+我们 (wǒmen) đại từ: chúng tôi, chúng ta
+握手 (wòshǒu) động từ: bắt tay
+屋子 (wūzi) danh từ: căn phòng
+五 (wǔ) số từ: năm, số 5
+午饭 (wǔfàn) danh từ: cơm trưa
+西 (xī) danh từ: hướng tây
+西方 (xīfāng) danh từ: phương tây
+希 (xī) động từ: hy vọng
+希望 (xīwàng) động/danh từ: hy vọng
+息 (xī) danh từ: hơi thở, tin tức
+休息 (xiūxi) động từ: nghỉ ngơi
+习惯 (xíguàn) động/danh từ: thói quen; quen
+洗 (xǐ) động từ: rửa, giặt
+洗洗 (xǐxǐ) động từ: rửa rửa
+洗手间 (xǐshǒujiān) danh từ: nhà vệ sinh
+洗澡 (xǐzǎo) động từ: tắm rửa
+喜欢 (xǐhuan) động từ: thích
+细 (xì) tính từ: tinh tế, nhỏ mỏng
+下 (xià) danh/động từ: dưới; xuống
+下班 (xiàbān) động từ: tan làm
+下边 (xiàbian) danh từ: phía dưới
+下车 (xiàchē) động từ: xuống xe
+下次 (xiàcì) danh từ: lần sau
+下午 (xiàwǔ) danh từ: buổi chiều
+下雪 (xiàxuě) động từ: tuyết rơi
+下雨 (xiàyǔ) động từ: mưa, rơi mưa
+夏 (xià) danh từ: mùa hè
+夏天 (xiàtiān) danh từ: mùa hè
+先 (xiān) phó từ: trước, đầu tiên
+先生 (xiānsheng) danh từ: ngài, ông, tiễn sinh
+鲜 (xiān) tính từ: tươi, tươi ngon
+新鲜 (xīnxiān) tính từ: tươi mới, trong lành
+咸 (xián) tính từ: mặn
+相 (xiāng) phó/động từ: tương, cùng; soi
+相信 (xiāngxìn) động từ: tin tưởng
+香 (xiāng) tính từ: thơm
+香蕉 (xiāngjiāo) danh từ: quả chuối
+想 (xiǎng) động từ: muốn, nghĩ, nhớ
+响 (xiǎng) động/tính từ: kêu, vang
+向 (xiàng) giới từ: hướng về, về phía
+像 (xiàng) động/giới từ: giống như
+小 (xiǎo) tính từ: nhỏ, bé
+小孩儿 (xiǎoháir) danh từ: trẻ em
+小姐 (xiǎojiě) danh từ: cô gái, tiểu thư
+小学 (xiǎoxué) danh từ: trường tiểu học
+小学生 (xiǎoxuéshēng) danh từ: học sinh tiểu học
+小心 (xiǎoxīn) động/tính từ: cẩn thận
+笑 (xiào) động từ: cười
+笑话 (xiàohua) danh/động từ: truyện cười; giễu cợt
+些 (xiē) lượng từ: một số, một vài
+一些 (yìxiē) lượng từ: một số, một ít
+鞋 (xié) danh từ: giày
+写 (xiě) động từ: viết
+谢谢 (xièxie) động từ: cảm ơn
+心 (xīn) danh từ: trái tim, tấm lòng
+心情 (xīnqíng) danh từ: tâm trạng
+新 (xīn) tính từ: mới
+新闻 (xīnwén) danh từ: tin tức, thời sự
+新年 (xīnnián) danh từ: năm mới
+信 (xìn) danh/động từ: thư; tin tưởng
+星期 (xīngqī) danh từ: tuần, thứ
+星期日 (xīngqīrì) danh từ: chủ nhật
+星期天 (xīngqītiān) danh từ: chủ nhật
+行 (xíng) động/tính từ: được, ổn
+行李 (xíngli) danh từ: hành lý
+兴趣 (xìngqù) danh từ: hứng thú
+姓 (xìng) động/danh từ: họ, mang họ
+姓名 (xìngmíng) danh từ: họ và tên
+休 (xiū) động từ: nghỉ
+修 (xiū) động từ: sửa chữa
+需要 (xūyào) động/danh từ: cần, nhu cầu
+许 (xǔ) động/phó từ: cho phép; có lẽ
+选 (xuǎn) động từ: chọn
+选择 (xuǎnzé) động/danh từ: lựa chọn
+学生 (xuésheng) danh từ: học sinh, sinh viên
+学习 (xuéxí) động từ: học tập
+学校 (xuéxiào) danh từ: trường học
+雪 (xuě) danh từ: tuyết
+颜色 (yánsè) danh từ: màu sắc
+眼 (yǎn) danh từ: đôi mắt
+眼睛 (yǎnjing) danh từ: đôi mắt
+羊 (yáng) danh từ: con dê, cừu
+羊肉 (yángròu) danh từ: thịt dê
+阳 (yáng) danh từ: mặt trời, dương
+阳光 (yángguāng) danh từ: ánh nắng
+样子 (yàngzi) danh từ: dáng vẻ, kiểu dáng
+要求 (yāoqiú) động/danh từ: yêu cầu
+药 (yào) danh từ: thuốc
+药店 (yàodiàn) danh từ: hiệu thuốc
+要 (yào) động từ: muốn, cần, sẽ
+爷爷 (yéye) danh từ: ông nội
+也 (yě) phó từ: cũng
+页 (yè) lượng từ: trang (sách)
+夜 (yè) danh từ: đêm, buổi đêm
+一 (yī) số từ: một, số 1
+一般 (yìbān) tính/phó từ: bình thường, thông thường
+边 (biān) danh từ: bên, cạnh
+一边...一边... (yìbiān...yìbiān...) cụm từ: vừa... vừa...
+一点 (yìdiǎn) lượng từ: một chút, một ít
+一定 (yídìng) phó từ: nhất định
+一共 (yígòng) phó từ: tổng cộng
+一会儿 (yíhuìr) danh từ: một lúc, một lát
+一块儿 (yíkuàir) phó từ: cùng nhau
+一起 (yìqǐ) phó từ: cùng nhau
+一样 (yíyàng) tính từ: giống nhau
+一直 (yìzhí) phó từ: luôn luôn, thẳng
+医 (yī) danh từ: y học, bác sĩ
+医生 (yīshēng) danh từ: bác sĩ
+衣 (yī) danh từ: áo, quần áo
+衣服 (yīfu) danh từ: quần áo
+移动 (yídòng) động từ: di chuyển
+意 (yì) danh từ: ý, ý chí
+意思 (yìsi) danh từ: ý nghĩa, thú vị
+意见 (yìjiàn) danh từ: ý kiến
+因 (yīn) liên từ: vì, nguyên do
+因为 (yīnwèi) liên từ: vì, bởi vì
+阴 (yīn) tính từ: âm u, trời râm
+音 (yīn) danh từ: âm thanh
+音乐 (yīnyuè) danh từ: âm nhạc
+银行 (yínháng) danh từ: ngân hàng
+银 (yín) danh từ: bạc
+应 (yīng) động từ: nên, phải
+应该 (yīnggāi) động từ: nên, cần phải
+英 (yīng) danh từ: anh hùng, Anh
+英国 (Yīngguó) danh từ: Nước Anh
+英语 (Yīngyǔ) danh từ: tiếng Anh
+用 (yòng) động/giới từ: dùng, sử dụng
+有用 (yǒuyòng) tính từ: hữu ích, có dụng
+由 (yóu) giới từ: do, từ
+邮局 (yóujú) danh từ: bưu điện
+游 (yóu) động từ: bơi, du ngoạn
+游泳 (yóuyǒng) động từ: bơi lội
+游戏 (yóuxì) danh từ: trò chơi
+有 (yǒu) động từ: có
+有名 (yǒumíng) tính từ: nổi tiếng
+又 (yòu) phó từ: lại, vừa... vừa...
+右 (yòu) danh từ: bên phải
+右边 (yòubian) danh từ: bên phải
+鱼 (yú) danh từ: con cá
+愉快 (yúkuài) tính từ: vui vẻ, dễ chịu
+雨 (yǔ) danh từ: mưa
+雨水 (yǔshuǐ) danh từ: nước mưa
+元 (yuán) lượng từ: đồng (đơn vị tiền)
+远 (yuǎn) tính từ: xa
+运动 (yùndòng) động/danh từ: thể thao, vận động
+运动员 (yùndòngyuán) danh từ: vận động viên
+月 (yuè) danh từ: tháng, mặt trăng
+月亮 (yuèliang) danh từ: mặt trăng
+越 (yuè) phó từ: càng
+越...越... (yuè...yuè...) cụm từ: càng... càng...
+云 (yún) danh từ: đám mây
+再 (zài) phó từ: lại, nữa
+再见 (zàijiàn) động từ: tạm biệt
+在 (zài) giới/động/phó từ: ở, tại; đang
+在家 (zàijiā) động từ: ở nhà
+早 (zǎo) tính/danh từ: sớm; buổi sáng
+早饭 (zǎofàn) danh từ: cơm sáng
+早上 (zǎoshang) danh từ: buổi sáng
+站 (zhàn) động/danh từ: đứng; trạm, ga
+张 (zhāng) lượng từ: tờ, tấm, chiếc
+长 (zhǎng) động từ: lớn lên, trưởng thành
+掌握 (zhǎngwò) động từ: nắm vững
+丈夫 (zhàngfu) danh từ: chồng
+找 (zhǎo) động từ: tìm kiếm, thối lại tiền
+照顾 (zhàogù) động từ: chăm sóc
+照片 (zhàopiàn) danh từ: bức ảnh
+照相机 (zhàoxiàngjī) danh từ: máy ảnh
+着 (zhe) trợ từ: đang (tiếp diễn trạng thái)
+真 (zhēn) phó từ: thật, thực sự
+真正 (zhēnzhèng) tính/phó từ: chân chính, thực sự
+整 (zhěng) tính từ: toàn bộ, tròn
+整齐 (zhěngqí) tính từ: gọn gàng, ngăn nắp
+正 (zhèng) phó từ: đang, đúng lúc
+正在 (zhèngzài) phó từ: đang
+知 (zhī) động từ: biết
+知道 (zhīdào) động từ: biết
+知识 (zhīshi) danh từ: kiến thức
+纸 (zhǐ) danh từ: tờ giấy
+指 (zhǐ) động từ: chỉ, trỏ
+重 (zhòng) tính từ: nặng, quan trọng
+重要 (zhòngyào) tính từ: quan trọng
+主 (zhǔ) danh từ: chủ, chủ nhân
+主要 (zhǔyào) tính từ: chủ yếu
+住 (zhù) động từ: ở, cư trú
+祝 (zhù) động từ: chúc
+抓 (zhuā) động từ: bắt, nắm
+桌 (zhuō) danh từ: cái bàn
+桌子 (zhuōzi) danh từ: cái bàn
+字 (zì) danh từ: chữ, ký tự
+词 (cí) danh từ: từ vựng
+自 (zì) đại từ: tự, bản thân
+自己 (zìjǐ) đại từ: bản thân, tự mình
+自行车 (zìxíngchē) danh từ: xe đạp
+走 (zǒu) động từ: đi, đi bộ
+走路 (zǒulù) động từ: đi bộ
+最 (zuì) phó từ: nhất
+最好 (zuìhǎo) phó từ: tốt nhất
+最后 (zuìhòu) danh từ: cuối cùng
+最近 (zuìjìn) danh từ: gần đây
+昨天 (zuótiān) danh từ: hôm qua
+左 (zuǒ) danh từ: bên trái
+左边 (zuǒbian) danh từ: bên trái
+作 (zuò) động từ: làm, tác phẩm
+作业 (zuòyè) danh từ: bài tập về nhà
+坐 (zuò) động từ: ngồi
+坐下 (zuòxia) động từ: ngồi xuống
+座 (zuò) lượng/danh từ: ngọn, tòa; chỗ ngồi
+做 (zuò) động từ: làm
+做饭 (zuòfàn) động từ: nấu ăn
+阿姨 (āyí) danh từ: dì, cô, người giúp việc
+啊 (a) thán từ: à, chà, ê
+矮 (ǎi) tính từ: thấp, lùn
+爱护 (àihù) động từ: yêu quý, bảo vệ
+爱心 (àixīn) danh từ: lòng tốt, tình yêu thương
+安全 (ānquán) tính/danh từ: an toàn
+按 (àn) giới/động từ: nhấn, ấn; theo
+按时 (ànshí) phó từ: đúng giờ
+按照 (ànzhào) giới từ: dựa theo, theo
+暗 (àn) tính từ: tối, u ám
+安排 (ānpái) động/danh từ: sắp xếp, an bài
+暗中 (ànzhōng) phó từ: âm thầm, lén lút
+八月 (bāyuè) danh từ: tháng 8
+把 (bǎ) giới/lượng từ: quai, nắm; dùng để đảo tân ngữ
+把握 (bǎwò) động/danh từ: nắm bắt, sự chắc chắn
+摆 (bǎi) động từ: bày, đặt, lắc
+搬 (bān) động từ: chuyển, dời
+板 (bǎn) danh từ: tấm bảng, miếng gỗ
+办 (bàn) động từ: làm, giải quyết
+办法 (bànfǎ) danh từ: biện pháp, cách
+办公室 (bàngōngshì) danh từ: văn phòng
+帮助 (bāngzhù) động/danh từ: giúp đỡ
+包含 (bāohán) động từ: bao hàm, chứa đựng
+包裹 (bāoguǒ) danh/động từ: bưu kiện; gói lại
+保护 (bǎohù) động từ: bảo vệ
+保证 (bǎozhèng) động/danh từ: bảo đảm
+抱 (bào) động từ: ôm
+抱歉 (bàoqiàn) động/tính từ: xin lỗi, lấy làm tiếc
+报道 (bàodào) động/danh từ: đưa tin, bài báo
+报名 (bàomíng) động từ: báo danh, đăng ký
+倍 (bèi) lượng từ: lần (gấp bội)
+背 (bèi) danh/động từ: cái lưng; học thuộc
+背景 (bèijǐng) danh từ: bối cảnh
+被 (bèi) giới từ: bị, được
+本来 (běnlái) phó/tính từ: vốn dĩ, ban đầu
+笨 (bèn) tính từ: ngốc ngếch, đần độn
+鼻子 (bízi) danh từ: cái mũi
+比较 (bǐjiào) phó/động từ: khá là, so sánh
+比例 (bǐlì) danh từ: tỷ lệ
+比赛 (bǐsài) danh/động từ: cuộc thi; thi đấu
+手臂 (shǒubì) danh từ: cánh tay
+笔记本 (bǐjìběn) danh từ: sổ tay, máy tính xách tay
+毕业 (bìyè) động từ: tốt nghiệp
+遍 (biàn) lượng từ: lần (từ đầu đến cuối)
+变化 (biànhuà) động/danh từ: thay đổi, biến hóa
+标准 (biāozhǔn) danh/tính từ: tiêu chuẩn
+表达 (biǎodá) động từ: diễn đạt, bày tỏ
+表格 (biǎogé) danh từ: biểu mẫu, bảng
+表面 (biǎomiàn) danh từ: bề mặt, bề ngoài
+表明 (biǎomíng) động từ: tỏ rõ, biểu thị
+表示 (biǎoshì) động từ: biểu thị, thể hiện
+表演 (biǎoyǎn) động/danh từ: biểu diễn
+表扬 (biǎoyáng) động/danh từ: khen ngợi, tuyên dương
+宾馆 (bīnguǎn) danh từ: khách sạn, nhà khách
+冰箱 (bīngxiāng) danh từ: tủ lạnh
+饼干 (bǐnggān) danh từ: bánh quy
+并且 (bìngqiě) liên từ: và, đồng thời
+博士 (bóshì) danh từ: tiến sĩ
+博物馆 (bówùguǎn) danh từ: bảo tàng
+脖子 (bózi) danh từ: cái cổ
+不安 (bù'ān) tính từ: bất an, lo lắng
+不得不 (bùdébù) phó từ: không thể không
+不断 (búduàn) phó từ: không ngừng
+不见 (bújiàn) động từ: biến mất, không thấy
+不仅 (bùjǐn) liên từ: không những
+不敢当 (bù gǎndāng) cụm từ: không dám
+部门 (bùmén) danh từ: bộ phận, phòng ban
+步骤 (bùzhòu) danh từ: các bước, quy trình
+擦 (cā) động từ: lau, chùi
+猜 (cāi) động từ: đoán
+才 (cái) phó từ: mới, vừa mới
+材料 (cáiliào) danh từ: tài liệu, nguyên liệu
+踩 (cǎi) động từ: dẫm, đạp
+采访 (cǎifǎng) động/danh từ: phỏng vấn
+采取 (cǎiqǔ) động từ: áp dụng, tiếp nhận
+参观 (cānguān) động từ: tham quan
+参加 (cānjiā) động từ: tham gia
+参考 (cānkǎo) động/danh từ: tham khảo
+餐厅 (cāntīng) danh từ: nhà hàng, phòng ăn
+草 (cǎo) danh từ: cỏ
+册 (cè) lượng từ: tập, cuốn
+测验 (cèyàn) động/danh từ: kiểm tra, trắc nghiệm
+层 (céng) lượng từ: tầng, lớp
+查 (chá) động từ: tra, kiểm tra
+差不多 (chàbuduō) tính/phó từ: xấp xỉ, gần như
+尝 (cháng) động từ: nếm thử
+长城 (Chángchéng) danh từ: Vạn Lý Trường Thành
+长江 (Cháng Jiāng) danh từ: Sông Trường Giang
+场合 (chǎnghé) danh từ: dịp, hoàn cảnh
+场所 (chǎngsuǒ) danh từ: địa điểm, nơi chốn
+抄 (chāo) động từ: chép, sao chép
+超过 (chāoguò) động từ: vượt quá
+超市 (chāoshì) danh từ: siêu thị
+朝 (cháo) giới từ: hướng về
+吵 (chǎo) động/tính từ: ồn ào; cãi nhau
+炒 (chǎo) động từ: xào, rang
+车门 (chēmén) danh từ: cửa xe
+车厢 (chēxiāng) danh từ: toa xe, khoang xe
+彻底 (chèdǐ) tính từ: triệt để
+沉 (chén) động/tính từ: chìm; nặng nề
+陈列 (chénliè) động từ: trưng bày
+衬衫 (chènshān) danh từ: áo sơ mi
+称 (chēng) động từ: cân, gọi là
+成功 (chénggōng) động/tính từ: thành công
+成果 (chéngguǒ) danh từ: thành quả
+成绩 (chéngjì) danh từ: thành tích, điểm số
+成熟 (chéngshú) tính từ: trưởng thành, chín
+成语 (chéngyǔ) danh từ: thành ngữ
+成长 (chéngzhǎng) động từ: trưởng thành, lớn lên
+城 (chéng) danh từ: thành, thành phố
+城市 (chéngshì) danh từ: thành phố
+乘坐 (chéngzuò) động từ: đi, ngồi (xe, tàu)
+吃惊 (chījīng) động từ: kinh ngạc, giật mình
+迟到 (chídào) động từ: đến muộn, trễ
+持久 (chíjiǔ) tính từ: lâu dài, bền vững
+池塘 (chítáng) danh từ: cái ao
+尺子 (chǐzi) danh từ: cây thước
+翅膀 (chìbǎng) danh từ: đôi cánh
+冲 (chōng) động từ: xông, sục, pha
+充分 (chōngfèn) tính từ: đầy đủ, phong phú
+充满 (chōngmǎn) động từ: tràn ngập, đầy
+重新 (chóngxīn) phó từ: làm lại từ đầu
+宠物 (chǒngwù) danh từ: thú cưng
+抽烟 (chōuyān) động từ: hút thuốc
+出版 (chūbǎn) động từ: xuất bản
+出差 (chūchāi) động từ: đi công tác
+出发 (chūfā) động từ: xuất phát
+出生 (chūshēng) động từ: sinh ra
+出席 (chūxí) động từ: tham dự, có mặt
+出现 (chūxiàn) động từ: xuất hiện
+初 (chū) danh từ: đầu, ban đầu
+初步 (chūbù) tính từ: bước đầu, sơ bộ
+初中 (chūzhōng) danh từ: trường trung học cơ sở
+除了 (chúle) giới từ: ngoài ra, trừ ra
+厨房 (chúfáng) danh từ: nhà bếp
+穿过 (chuānguò) động từ: băng qua, xuyên qua
+船 (chuán) danh từ: con thuyền, tàu
+传输 (chuánshū) động từ: truyền tải, truyền dữ liệu
+传统 (chuántǒng) danh/tính từ: truyền thống
+传真 (chuánzhēn) danh/động từ: fax, gửi fax
+窗 (chuāng) danh từ: cửa sổ
+窗户 (chuānghu) danh từ: cửa sổ
+闯 (chuǎng) động từ: xông vào, bươn chải
+创造 (chuàngzào) động từ: sáng tạo, tạo ra
+吹 (chuī) động từ: thổi, chém gió
+春 (chūn) danh từ: mùa xuân
+春节 (Chūnjié) danh từ: Tết Nguyên Đán
+磁带 (cídài) danh từ: băng từ, băng đĩa
+词典 (cídiǎn) danh từ: từ điển
+词语 (cíyǔ) danh từ: từ ngữ
+此 (cǐ) đại từ: này, đây
+此外 (cǐwài) liên từ: ngoài ra
+次要 (cìyào) tính từ: thứ yếu, phụ
+刺激 (cìjī) động/tính từ: kích thích; giật gân
+匆忙 (cōngmáng) tính từ: vội vã, hối hả
+聪明 (cōngming) tính từ: thông minh
+从来 (cónglái) phó từ: từ trước đến nay
+从事 (cóngshì) động từ: làm, làm việc trong ngành
+凑 (còu) động từ: gom, góp
+粗 (cū) tính từ: thô, to
+粗心 (cūxīn) tính từ: cẩu thả, bất cẩn
+促使 (cùshǐ) động từ: thúc đẩy, khiến
+醋 (cù) danh từ: giấm, ghen
+催 (cuī) động từ: giục, thúc giục
+存 (cún) động từ: gửi, lưu, tồn
+存在 (cúnzài) động/danh từ: tồn tại; sự tồn tại
+错误 (cuòwù) danh/tính từ: sai lầm, lỗi
+达到 (dádào) động từ: đạt đến
+打扮 (dǎban) động từ: trang điểm, ăn diện
+打扰 (dǎrǎo) động từ: làm phiền
+打扫 (dǎsǎo) động từ: quét dọn
+打算 (dǎsuàn) động/danh từ: dự định, kế hoạch
+打折 (dǎzhé) động từ: giảm giá
+打针 (dǎzhēn) động từ: tiêm, chích thuốc
+大概 (dàgài) phó/tính từ: đại khái, khoảng
+大使馆 (dàshǐguǎn) danh từ: đại sứ quán
+大象 (dàxiàng) danh từ: con voi
+大型 (dàxíng) tính từ: quy mô lớn, lớn
+大约 (dàyuē) phó từ: khoảng chừng
+呆 (dāi) động/tính từ: ngây người; ở lại
+代表 (dàibiǎo) danh/động từ: đại biểu, đại diện
+代替 (dàitì) động từ: thay thế
+大夫 (dàifu) danh từ: bác sĩ, đông y
+贷款 (dàikuǎn) động/danh từ: vay vốn, khoản vay
+待遇 (dàiyù) danh từ: chế độ đãi ngộ
+单纯 (dānchún) tính từ: đơn thuần, ngây thơ
+单调 (dāndiào) tính từ: đơn điệu, tẻ nhạt
+单独 (dāndú) phó/tính từ: đơn độc, một mình
+单位 (dānwèi) danh từ: đơn vị, cơ quan
+单元 (dānyuán) danh từ: đơn vị, bài học
+担任 (dānrèn) động từ: đảm nhận, giữ chức
+担心 (dānxīn) động từ: lo lắng
+胆小鬼 (dǎnxiǎoguǐ) danh từ: kẻ nhát gan
+当 (dāng) động/giới từ: làm; khi, lúc
+当地 (dāngdì) danh từ: địa phương
+当心 (dāngxīn) động từ: cẩn thận, chú ý
+当时 (dāngshí) danh từ: lúc đó, khi đó
+挡 (dǎng) động từ: che, chắn
+刀 (dāo) danh từ: con dao
+岛 (dǎo) danh từ: hòn đảo
+导游 (dǎoyóu) danh từ: hướng dẫn viên du lịch
+倒 (dǎo) động từ: đổ, ngã
+到处 (dàochù) phó từ: khắp nơi
+到底 (dàodǐ) phó từ: rốt cuộc, đến cùng
+道德 (dàodé) danh từ: đạo đức
+道歉 (dàoqiàn) động từ: xin lỗi
+得意 (déyì) tính từ: đắc ý, tự hào
+灯 (dēng) danh từ: cái đèn
+登机牌 (dēngjīpái) danh từ: thẻ lên máy bay
+登记 (dēngjì) động từ: đăng ký
+等待 (děngdài) động từ: chờ đợi
+等候 (děnghòu) động từ: chờ đợi
+平等 (píngděng) tính từ: bình đẳng
+低 (dī) tính từ: thấp, cúi
+滴 (dī) lượng/động từ: giọt; nhỏ giọt
+底 (dǐ) danh từ: đáy, cuối
+地道 (dìdao) tính từ: chuẩn, chính gốc
+地理 (dìlǐ) danh từ: địa lý
+地球 (dìqiú) danh từ: trái đất
+地区 (dìqū) danh từ: khu vực
+毯 (tǎn) danh từ: thảm, chăn
+地铁 (dìtiě) danh từ: tàu điện ngầm
+地图 (dìtú) danh từ: bản đồ
+地址 (dìzhǐ) danh từ: địa chỉ
+点头 (diǎntóu) động từ: gật đầu
+电池 (diànchí) danh từ: cục pin
+电梯 (diàntī) danh từ: thang máy
+雕塑 (diāosù) danh/động từ: điêu khắc
+店 (diàn) danh từ: cửa hàng, quán
+掉 (diào) động từ: rơi, rụng, mất
+调查 (diàochá) động/danh từ: điều tra, khảo sát
+丢 (diū) động từ: mất, vứt bỏ
+顶 (dǐng) danh/lượng/động từ: đỉnh; chiếc (mũ); đội
+冬 (dōng) danh từ: mùa đông
+冬天 (dōngtiān) danh từ: mùa đông
+懂 (dǒng) động từ: hiểu, biết
+懂得 (dǒngde) động từ: hiểu rõ, biết
+冻 (dòng) động từ: đóng băng, cóng
+洞 (dòng) danh từ: cái hang, cái lỗ
+动画片 (dònghuàpiān) danh từ: phim hoạt hình
+首都 (shǒudū) danh từ: thủ đô
+豆腐 (dòufu) danh từ: đậu phụ
+独立 (dúlì) tính/động từ: độc lập
+独特 (dútè) tính từ: độc đáo
+堵车 (dǔchē) động từ: kẹt xe, tắc đường
+度过 (dùguò) động từ: trải qua (thời gian)
+肚子 (dùzi) danh từ: cái bụng
+段 (duàn) lượng từ: đoạn, khúc
+断 (duàn) động/tính từ: đứt, gãy
+锻炼 (duànliàn) động từ: rèn luyện, tập luyện
+堆 (duī) lượng/động từ: đống; chất đống
+对比 (duìbǐ) động/danh từ: so sánh, đối chiếu
+对待 (duìdài) động từ: đối xử, đối đãi
+对方 (duìfāng) danh từ: đối phương
+对话 (duìhuà) danh/động từ: đối thoại
+对面 (duìmiàn) danh từ: đối diện
+吨 (dūn) lượng từ: tấn (1000 kg)
+蹲 (dūn) động từ: ngồi xổm
+顿 (dùn) lượng từ: bữa, trận
+多么 (duōme) phó từ: biết bao, bao nhiêu
+多余 (duōyú) tính từ: dư thừa
+朵 (duǒ) lượng từ: bông (hoa), đám (mây)
+躲藏 (duǒcáng) động từ: trốn, ẩn nấp
+恶劣 (èliè) tính từ: tồi tệ, khắc nghiệt
+耳朵 (ěrduo) danh từ: cái tai
+发表 (fābiǎo) động từ: phát biểu, đăng bài
+发愁 (fāchóu) động từ: lo lắng, u sầu
+发达 (fādá) tính từ: phát triển, phát đạt
+发抖 (fādǒu) động từ: run rẩy
+发挥 (fāhuī) động từ: phát huy
+发明 (fāmíng) động/danh từ: phát minh
+发起 (fāqǐ) động từ: khởi xướng, phát động
+发生 (fāshēng) động từ: xảy ra
+发展 (fāzhǎn) động/danh từ: phát triển
+罚款 (fákuǎn) động/danh từ: phạt tiền
+法律 (fǎlǜ) danh từ: pháp luật
+翻译 (fānyì) động/danh từ: dịch, phiên dịch
+烦恼 (fánnǎo) tính/danh từ: phiền brains, lo lắng
+繁荣 (fánróng) tính từ: phồn vinh, thịnh vượng
+反抗 (fǎnkàng) động từ: phản kháng
+反馈 (fǎnkuì) động/danh từ: phản hồi
+反应 (fǎnyìng) động/danh từ: phản ứng
+反映 (fǎnyìng) động từ: phản ánh
+反正 (fǎnzhèng) phó từ: dù sao thì
+范围 (fànwéi) danh từ: phạm vi
+方 (fāng) danh/tính từ: phương, hướng; vuông
+方案 (fāng'àn) danh từ: phương án, kịch bản
+方法 (fāngfǎ) danh từ: phương pháp
+方面 (fāngmiàn) danh từ: phương diện, khía cạnh
+方向 (fāngxiàng) danh từ: phương hướng
+妨碍 (fáng'ài) động từ: cản trở, làm phiền
+房东 (fángdōng) danh từ: chủ nhà
+访问 (fǎngwèn) động từ: thăm, phỏng vấn
+放弃 (fàngqì) động từ: từ bỏ
+放暑假 (fàng shǔjià) động từ: nghỉ hè
+放松 (fàngsōng) động từ: thả lỏng, thư giãn
+放心 (fàngxīn) động từ: yên tâm
+非 (fēi) phó/động từ: không, phi
+非常 (fēicháng) phó từ: rất, cực kỳ
+分开 (fēnkāi) động từ: tách ra, chia tay
+分析 (fēnxī) động/danh từ: phân tích
+奋斗 (fèndòu) động từ: phấn đấu, nỗ lực
+份 (fèn) lượng từ: phần, bản
+丰富 (fēngfù) tính/động từ: phong phú
+风景 (fēngjǐng) danh từ: phong cảnh
+封 (fēng) lượng/động từ: bức (thư); phong tỏa
+疯狂 (fēngkuáng) tính từ: phát cuồng, điên rồ
+风格 (fēnggé) danh từ: phong cách
+危险 (wēixiǎn) tính từ: nguy hiểm
+否定 (fǒudìng) động từ: phủ định
+否则 (fǒuzé) liên từ: nếu không thì
+夫妻 (fūqī) danh từ: vợ chồng
+妇人 (fùrén) danh từ: phụ nữ
+幅 (fú) lượng từ: bức (tranh)
+服从 (fúcóng) động từ: phục tùng, tuân theo
+服务员 (fúwùyuán) danh từ: nhân viên phục vụ
+辅导 (fǔdǎo) động từ: phụ đạo, hướng dẫn
+富 (fù) tính từ: giàu có
+付款 (fùkuǎn) động từ: thanh toán, trả tiền
+妇女 (fùnǚ) danh từ: phụ nữ
+父亲 (fùqīn) danh từ: người cha
+负责 (fùzé) động/tính từ: phụ trách; có trách nhiệm
+复印 (fùyìn) động từ: phô tô, sao chụp
+复杂 (fùzá) tính từ: phức tạp
+复习 (fùxí) động từ: ôn tập
+副 (fù) lượng/tính từ: bộ, đôi; phó
+改变 (gǎibiàn) động/danh từ: thay đổi
+改革 (gǎigé) động/danh từ: cải cách
+改进 (gǎijìn) động từ: cải tiến, nâng cao
+盖 (gài) động/danh từ: che, xây; cái nắp
+概括 (gàikuò) động/tính từ: khái quát
+概念 (gàiniàn) danh từ: khái niệm
+干杯 (gānbēi) động từ: cạn ly
+干燥 (gānzào) tính từ: khô ráo, khô hạn
+感动 (gǎndòng) động/tính từ: cảm động
+感激 (gǎnjī) động từ: cảm kích, biết ơn
+感觉 (gǎnjué) danh/động từ: cảm giác; cảm thấy
+感情 (gǎnqíng) danh từ: tình cảm
+感染 (gǎnrǎn) động từ: lây nhiễm, truyền cảm hứng
+感谢 (gǎnxiè) động/danh từ: cảm ơn, cảm tạ
+干部 (gànbù) danh từ: cán bộ
+刚 (gāng) phó từ: vừa mới
+刚才 (gāngcái) danh từ: vừa rồi
+钢铁 (gāngtiě) danh từ: gang thép
+高级 (gāojí) tính từ: cao cấp
+高度 (gāodù) danh/phó từ: độ cao; cao độ
+高速公路 (gāosù gōnglù) danh từ: đường cao tốc
+搞 (gǎo) động từ: làm, tiến hành
+稿件 (gǎojiàn) danh từ: bản thảo, bài viết
+鸽子 (gēzi) danh từ: chim bồ câu
+隔壁 (gébì) danh từ: nhà bên cạnh, hàng xóm
+革命 (gémìng) danh/động từ: cách mạng
+格局 (géjú) danh từ: bố cục, tầm vóc
+格式 (géshì) danh từ: định dạng, kiểu dáng
+个人 (gèrén) danh từ: cá nhân
+个性 (gèxìng) danh từ: tính cách cá nhân
+各 (gè) đại từ: các, mỗi
+各自 (gèzì) đại từ: mỗi người, tự mỗi
+根 (gēn) lượng/danh từ: cái, cây; rễ
+根据 (gēnjù) giới/danh từ: căn cứ vào; cơ sở
+跟随 (gēnsuí) động từ: đi theo, theo sau
+更加 (gèngjiā) phó từ: càng thêm
+公布 (gōngbù) động từ: công bố, thông báo
+工厂 (gōngchǎng) danh từ: nhà máy, xưởng
+工程师 (gōngchéngshī) danh từ: kỹ sư
+工具 (gōngjù) danh từ: công cụ, dụng cụ
+工业 (gōngyè) danh từ: công nghiệp
+工资 (gōngzī) danh từ: tiền lương
+功夫 (gōngfu) danh từ: công phu, võ thuật
+公开 (gōngkāi) tính/động từ: công khai
+公平 (gōngpíng) tính từ: công bằng
+公寓 (gōngyù) danh từ: chung cư, căn hộ
+公元 (gōngyuán) danh từ: công nguyên
+贡献 (gòngxiàn) động/danh từ: cống hiến, đóng góp
+沟通 (gōutōng) động từ: giao tiếp, trao đổi
+构成 (gòuchéng) động từ: cấu thành, tạo nên
+购物 (gòuwù) động từ: mua sắm
+估计 (gūjì) động/danh từ: ước tính, đánh giá
+姑娘 (gūniang) danh từ: cô gái, thiếu nữ
+鼓励 (gǔlì) động/danh từ: khích lệ, động viên
+鼓舞 (gǔwǔ) động từ: cổ vũ, truyền cảm hứng
+鼓掌 (gǔzhǎng) động từ: vỗ tay
+股票 (gǔpiào) danh từ: cổ phiếu
+骨头 (gǔtou) danh từ: cái xương
+固定 (gùdìng) tính/động từ: cố định
+顾客 (gùkè) danh từ: khách hàng
+故事 (gùshi) danh từ: câu chuyện
+故意 (gùyì) phó từ: cố ý, cố tình
+雇佣 (gùyōng) động từ: thuê, mướn
+刮风 (guāfēng) động từ: nổi gió
+挂 (guà) động từ: treo, móc
+拐弯 (guǎiwān) động từ: rẽ, ngoặt
+怪 (guài) tính/động/phó từ: kỳ quái; trách; khá
+关键 (guānjiàn) danh/tính từ: mấu chốt, quan trọng
+关系 (guānxi) danh từ: quan hệ, mối quan hệ
+关心 (guānxīn) động từ: quan tâm
+关于 (guānyú) giới từ: về, liên quan đến
+观察 (guānchá) động từ: quan sát
+观点 (guāndiǎn) danh từ: quan điểm
+观念 (guānniàn) danh từ: quan niệm
+观众 (guānzhòng) danh từ: khán giả
+管理 (guǎnlǐ) động/danh từ: quản lý
+管子 (guǎnzi) danh từ: cái ống
+冠军 (guànjūn) danh từ: quán quân, nhà vô địch
+罐头 (guàntou) danh từ: đồ hộp
+光滑 (guānghuá) tính từ: nhẵn bóng, trơn tru
+光明 (guāngmíng) tính/danh từ: quang minh, tươi sáng
+光荣 (guāngróng) tính từ: quang vinh, vẻ vang
+广播 (guǎngbō) danh/động từ: phát thanh
+广场 (guǎngchǎng) danh từ: quảng trường
+广告 (guǎnggào) danh từ: quảng cáo
+逛 (guàng) động từ: dạo chơi, đi dạo
+规定 (guīdìng) danh/động từ: quy định
+规律 (guīlǜ) danh từ: quy luật
+规模 (guīmó) danh từ: quy mô
+规则 (guīzé) danh từ: quy tắc, luật lệ
+柜台 (guìtái) danh từ: quầy hàng, quầy thu ngân
+国际 (guójì) tính từ: quốc tế
+果然 (guǒrán) phó/liên từ: quả nhiên
+果实 (guǒshí) danh từ: quả, trái cây
+过程 (guòchéng) danh từ: quá trình
+过渡 (guòdù) động/danh từ: quá độ, chuyển tiếp
+过分 (guòfèn) tính từ: quá đáng, quá mức
+敏感 (mǐngǎn) tính từ: nhạy cảm
+哈 (hā) thán từ: ha ha
+海拔 (hǎibá) danh từ: độ cao so với mặt nước biển
+海关 (hǎiguān) danh từ: hải quan
+海鲜 (hǎixiān) danh từ: hải sản
+海洋 (hǎiyáng) danh từ: đại dương
+害怕 (hàipà) động/tính từ: sợ hãi
+害羞 (hàixiū) tính từ: xấu hổ, e ngại
+含 (hán) động từ: ngậm, chứa
+寒假 (hánjià) danh từ: kỳ nghỉ đông
+汗 (hàn) danh từ: mồ hôi
+航班 (hángbān) danh từ: chuyến bay
+行业 (hángyè) danh từ: ngành nghề
+豪华 (háohuá) tính từ: sang trọng, xa hoa
+好处 (hǎochu) danh từ: lợi ích, điểm tốt
+好奇 (hàoqí) tính từ: tò mò, hiếu kỳ
+好像 (hǎoxiàng) phó từ: hình như, dường như
+号码 (hàomǎ) danh từ: số hiệu, số
+和平 (hépíng) danh/tính từ: hòa bình
+何必 (hébì) phó từ: hà tất, cần gì phải
+合格 (hégé) tính từ: hợp cách, đạt tiêu chuẩn
+合理 (hélǐ) tính từ: hợp lý
+合适 (héshì) tính từ: phù hợp, vừa vặn
+合影 (héyǐng) động/danh từ: chụp ảnh lưu niệm
+合作 (hézuò) động/danh từ: hợp tác
+盒子 (hézi) danh từ: cái hộp
+核心 (héxīn) danh từ: nòng cốt, hạt nhân
+恨 (hèn) động/danh từ: hận, ghét
+横 (héng) tính/danh từ: ngang, nằm ngang
+猴子 (hóuzi) danh từ: con khỉ
+厚 (hòu) tính từ: dày
+后悔 (hòuhuǐ) động từ: hối hận
+后来 (hòulái) danh từ: sau này, về sau
+后背 (hòubèi) danh từ: sau lưng
+忽然 (hūrán) phó từ: chợt, đột nhiên
+忽视 (hūshì) động từ: coi nhẹ, bỏ qua
+呼吸 (hūxī) động từ: hít thở
+壶 (hú) lượng/danh từ: ấm, bình (trà, nước)
+蝴蝶 (húdié) danh từ: con bướm
+胡同 (hútòng) danh từ: ngõ hẻm
+胡说 (húshuō) động từ: nói nhảm, nói bậy
+胡须 (húxū) danh từ: râu, ria
+湖 (hú) danh từ: cái hồ
+互相 (hùxiāng) phó từ: lẫn nhau
+护士 (hùshi) danh từ: y sĩ, y tá
+护照 (hùzhào) danh từ: hộ chiếu
+花生 (huāshēng) danh từ: lạc, đậu phụng
+划 (huá) động từ: chèo (thuyền), rạch
+华裔 (huáyì) danh từ: người gốc Hoa
+滑 (huá) tính/động từ: trơn, trượt
+化学 (huàxué) danh từ: hóa học
+话题 (huàtí) danh từ: đề tài nói chuyện
+怀念 (huáiniàn) động từ: hoài niệm, nhớ nhung
+怀疑 (huáiyí) động từ: hoài nghi, nghi ngờ
+环境 (huánjìng) danh từ: môi trường
+幻想 (huànxiǎng) động/danh từ: ảo tưởng
+黄色 (huángsè) danh từ: màu vàng
+皇帝 (huángdì) danh từ: hoàng đế
+皇后 (huánghòu) danh từ: hoàng hậu
+黄金 (huángjīn) danh từ: vàng, kim loại vàng
+挥 (huī) động từ: vẫy, vung
+灰 (huī) tính/danh từ: xám, tro bụi
+灰心 (huīxīn) tính từ: nản lòng, thất vọng
+恢复 (huīfù) động từ: hồi phục, khôi phục
+回忆 (huíyì) động/danh từ: hồi tưởng, kỷ niệm
+汇率 (huìlǜ) danh từ: tỷ giá hối đoái
+婚礼 (hūnlǐ) danh từ: lễ cưới, đám cưới
+婚姻 (hūnyīn) danh từ: hôn nhân
+活泼 (huópō) tính từ: hoạt bát, năng động
+火柴 (huǒchái) danh từ: bao diêm
+伙伴 (huǒbàn) danh từ: bạn đồng hành, đối tác
+获得 (huòdé) động từ: giành được, đạt được
+或者 (huòzhě) liên từ: hoặc là
+基本 (jīběn) tính/phó từ: cơ bản
+基础 (jīchǔ) danh/tính từ: nền tảng, cơ bản
+机场 (jīchǎng) danh từ: sân bay
+机会 (jīhuì) danh từ: cơ hội
+机器 (jīqì) danh từ: máy móc
+积极 (jījí) tính từ: tích cực
+积攒 (jīzǎn) động từ: tích góp, dành dụm
+积累 (jīlěi) động/danh từ: tích lũy
+肌肉 (jīròu) danh từ: cơ bắp
+激动 (jīdòng) tính/động từ: xúc động, kích động
+激烈 (jīliè) tính từ: dữ dội, kịch liệt
+及格 (jígé) động từ: đạt, đủ điểm đỗ
+及时 (jíshí) tính/phó từ: kịp thời
+极其 (jíqí) phó từ: cực kỳ, hết sức
+急 (jí) tính/động từ: gấp, vội; lo lắng
+急忙 (jímáng) phó từ: vội vã, cuống quít
+集合 (jíhé) động từ: tập hợp
+集体 (jítǐ) danh từ: tập thể
+集中 (jízhōng) động/tính từ: tập trung
+计算 (jìsuàn) động từ: tính toán
+记录 (jìlù) động/danh từ: ghi chép; kỷ lục
+记忆 (jìyì) danh/động từ: ký ức; ghi nhớ
+记者 (jìzhě) danh từ: nhà báo, phóng viên
+纪律 (jìlǜ) danh từ: kỷ luật
+纪念 (jìniàn) động/danh từ: kỷ niệm
+技术 (jìshù) danh từ: kỹ thuật, công nghệ
+既然 (jìrán) liên từ: đã... thì
+继续 (jìxù) động từ: tiếp tục
+寄 (jì) động từ: gửi (thư, hàng)
+加班 (jiābān) động từ: tăng ca, làm thêm
+加油站 (jiāyóuzhàn) danh từ: cây xăng
+家具 (jiājù) danh từ: đồ nội thất
+家庭 (jiātíng) danh từ: gia đình
+家务 (jiāwù) danh từ: việc nhà
+家乡 (jiāxiāng) danh từ: quê hương
+价格 (jiàgé) danh từ: giá cả
+价值 (jiàzhí) danh từ: giá trị
+驾驶 (jiàshǐ) động từ: lái (xe, tàu)
+假 (jiǎ) tính từ: giả, giả mạo
+假装 (jiǎzhuāng) động từ: giả vờ
+嫁 (jià) động từ: gả, lấy chồng
+煎 (jiān) động từ: chián, rán
+肩膀 (jiānbǎng) danh từ: bờ vai
+坚持 (jiānchí) động từ: kiên trì
+坚强 (jiānqiáng) tính từ: kiên cường, vững vàng
+艰苦 (jiānkǔ) tính từ: gian khổ, vất vả
+困难 (kùnnan) tính từ: khó khăn
+捡 (jiǎn) động từ: nhặt, lượm
+检查 (jiǎnchá) động/danh từ: kiểm tra
+简单 (jiǎndān) tính từ: đơn giản
+简历 (jiǎnlì) danh từ: sơ yếu lý lịch, CV
+剪刀 (jiǎndāo) danh từ: cái kéo
+减少 (jiǎnshǎo) động từ: giảm bớt
+建设 (jiànshè) động/danh từ: xây dựng
+建筑 (jiànzhù) danh/động từ: kiến trúc, xây dựng
+键盘 (jiànpán) danh từ: bàn phím
+将来 (jiānglái) danh từ: tương lai
+讲座 (jiǎngzuò) danh từ: bài diễn thuyết, tọa đàm
+奖金 (jiǎngjīn) danh từ: tiền thưởng
+降低 (jiàngdī) động từ: hạ thấp, giảm
+降落 (jiàngluò) động từ: hạ cánh
+酱油 (jiàngyóu) danh từ: nước tương, xì dầu
+浇 (jiāo) động từ: tưới (cây, nước)
+骄傲 (jiāo'ào) tính/danh từ: kiêu ngạo; tự hào
+交流 (jiāoliú) động/danh từ: giao lưu, trao đổi
+交通 (jiāotōng) danh từ: giao thông
+郊区 (jiāoqū) danh từ: ngoại thành
+角度 (jiǎodù) danh từ: góc độ
+叫声 (jiàoshēng) danh từ: tiếng gọi, tiếng kêu
+教材 (jiàocái) danh từ: giáo trình
+教练 (jiàoliàn) danh từ: huấn luyện viên
+教训 (jiàoxun) danh/động từ: bài học; dạy dỗ
+教授 (jiàoshòu) danh từ: giáo sư
+教育 (jiàoyù) danh/động từ: giáo dục
+接触 (jiēchù) động từ: tiếp xúc, va chạm
+接待 (jiēdài) động từ: tiếp đón
+接近 (jiējìn) động từ: tiếp cận, gần như
+接受 (jiēshòu) động từ: tiếp nhận, chấp nhận
+阶段 (jiēduàn) danh từ: giai đoạn
+结构 (jiégòu) danh từ: cấu trúc, kết cấu
+结合 (jiéhé) động từ: kết hợp
+结婚 (jiéhūn) động từ: kết hôn
+结论 (jiélùn) danh từ: kết luận
+结束 (jiéshù) động từ: kết thúc
+结账 (jiézhàng) động từ: thanh toán hóa đơn
+节省 (jiéshěng) động từ: tiết kiệm
+节约 (jiéyuē) động từ: tiết kiệm
+解释 (jiěshì) động/danh từ: giải thích
+借口 (jièkǒu) danh/động từ: cớ, viện cớ
+戒烟 (jièyān) động từ: cai thuốc lá
+戒指 (jièzhi) danh từ: chiếc nhẫn
+金属 (jīnshǔ) danh từ: kim loại
+紧 (jǐn) tính từ: chặt, căng
+紧急 (jǐnjí) tính từ: khẩn cấp
+紧张 (jǐnzhāng) tính từ: căng thẳng, hồi hộp
+尽管 (jǐnguǎn) liên/phó từ: cho dù, mặc dù
+谨慎 (jǐnshèn) tính từ: cẩn trọng, dè chừng
+尽力 (jìnlì) động từ: tận lực, hết sức
+尽量 (jìnliàng) phó từ: cố gắng hết sức
+进步 (jìnbù) động/danh từ: tiến bộ
+进口 (jìnkǒu) động/danh từ: nhập khẩu
+进行 (jìnxíng) động từ: tiến hành
+禁止 (jìnzhǐ) động từ: cấm, nghiêm cấm
+精力 (jīnglì) danh từ: tinh lực, năng lượng
+精神 (jīngshén) danh/tính từ: tinh thần; minh mẫn
+经典 (jīngdiǎn) danh/tính từ: kinh điển
+经济 (jīngjì) danh từ: kinh tế
+经历 (jīnglì) động/danh từ: trải nghiệm, kinh nghiệm
+经验 (jīngyàn) danh từ: kinh nghiệm
+经营 (jīngyíng) động từ: kinh doanh, quản lý
+京剧 (jīngjù) danh từ: kinh kịch
+警察 (jǐngchá) danh từ: cảnh sát
+景色 (jǐngsè) danh từ: cảnh sắc, phong cảnh
+敬礼 (jìnglǐ) động từ: chào, kính lễ
+敬业 (jìngyè) tính/động từ: kính nghiệp, tận tụy
+竟然 (jìngrán) phó từ: không ngờ, lại
+竞争 (jìngzhēng) động/danh từ: cạnh tranh
+镜子 (jìngzi) danh từ: cái gương
+究竟 (jiūjìng) phó/danh từ: rốt cuộc
+酒吧 (jiǔbā) danh từ: quán bar
+救 (jiù) động từ: cứu, giải cứu
+救护车 (jiùhùchē) danh từ: xe cấp cứu
+舅舅 (jiùjiu) danh từ: cậu (anh/em của mẹ)
+橘子 (júzi) danh từ: quả quýt
+举 (jǔ) động từ: giơ, nâng
+举办 (jǔbàn) động từ: tổ chức
+举行 (jǔxíng) động từ: tiến hành, tổ chức
+具备 (jùbèi) động từ: có đủ, trang bị
+具体 (jùtǐ) tính từ: cụ thể
+巨大 (jùdà) tính từ: to lớn, khổng lồ
+拒绝 (jùjué) động từ: từ chối
+俱乐部 (jùlèbù) danh từ: câu lạc bộ
+距离 (jùlí) danh/động từ: khoảng cách; cách
+聚会 (jùhuì) động/danh từ: tụ họp, tiệc tùng
+捐 (juān) động từ: quyên góp, hiến
+卷 (juǎn) động/danh/lượng từ: cuốn; cuộn
+决定 (juédìng) động/danh từ: quyết định
+决心 (juéxīn) danh/động từ: quyết tâm
+绝对 (juéduì) phó/tính từ: tuyệt đối
+角色 (juésè) danh từ: vai diễn, nhân vật
+军事 (jūnshì) danh từ: quân sự
+均匀 (jūnyún) tính từ: đều đặn, đồng đều
+卡车 (kǎchē) danh từ: xe tải
+咖啡 (kāfēi) danh từ: cà phê
+开发 (kāifā) động từ: phát triển, khai thác
+开放 (kāifàng) động/tính từ: mở cửa, cởi mở
+开始 (kāishǐ) động/danh từ: bắt đầu
+开玩笑 (kāi wánxiào) động từ: nói đùa
+砍 (kǎn) động từ: chặt, đốn, chém
+看望 (kànwàng) động từ: thăm hỏi, thăm viếng
+看法 (kànfǎ) danh từ: quan điểm, cách nhìn
+考虑 (kǎolǜ) động từ: suy nghĩ, cân nhắc
+颗粒 (kēlì) danh từ: hạt, hạt nhỏ
+咳嗽 (késou) động từ: ho
+可见 (kějiàn) liên từ: có thể thấy
+可靠 (kěkào) tính từ: đáng tin cậy
+可怕 (kěpà) tính từ: đáng sợ, kinh hãi
+可惜 (kěxī) tính/phó từ: đáng tiếc
+克 (kè) lượng từ: gam (g)
+克服 (kèfú) động từ: khắc phục, vượt qua
+刻苦 (kèkǔ) tính từ: khắc khổ, chăm chỉ
+客气 (kèqi) tính từ: khách khí, lịch sự
+客厅 (kètīng) danh từ: phòng khách
+课程 (kèchéng) danh từ: chương trình học
+肯定 (kěndìng) phó/động/tính từ: khẳng định; chắc chắn
+空间 (kōngjiān) danh từ: không gian
+</script>
+<script type="text" id="raw-hsk5" style="display: none;">
 嗯 (èn) thán từ: ừ, vâng
 杀 (shā) động từ: giết
 所 (suǒ) lượng từ/danh từ: nơi; lượng từ cho trường học, cơ quan...
@@ -1635,22 +4899,28 @@
         });
     }
 
-    function loadVocab() {
-        preloadMemes();
+    function getRawTextByLevel(levelKey) {
+        if (levelKey === 'all') {
+            const keys = ['hsk1', 'hsk2', 'hsk3', 'hsk4', 'hsk5'];
+            return keys.map(k => {
+                const el = document.getElementById('raw-' + k);
+                return el ? el.textContent.trim() : '';
+            }).join('\n');
+        }
+        const el = document.getElementById('raw-' + levelKey);
+        return el ? el.textContent.trim() : '';
+    }
 
-        const rawElem = document.getElementById('raw-data');
-        if (!rawElem) return;
-        const rawText = rawElem.textContent.trim();
+    function parseRawText(rawText) {
         const lines = rawText.split('\n');
         const regex = /^([^\s\(]+)\s*\((.*?)\)\s*(.*?):\s*(.*)$/;
-        
-        vocabList = [];
+        const list = [];
         lines.forEach(line => {
             const trimmed = line.trim();
             if (!trimmed) return;
             const match = trimmed.match(regex);
             if (match) {
-                vocabList.push({
+                list.push({
                     cn: match[1].trim(),
                     py: match[2].trim(),
                     pos: match[3].trim(),
@@ -1658,6 +4928,17 @@
                 });
             }
         });
+        return list;
+    }
+
+    function loadVocab() {
+        preloadMemes();
+
+        const levelElem = document.getElementById('hsk-level');
+        const levelKey = levelElem ? levelElem.value : 'hsk5';
+        const rawText = getRawTextByLevel(levelKey);
+        
+        vocabList = parseRawText(rawText);
         
         const total = vocabList.length;
         document.getElementById('total-vocab').textContent = total;
@@ -1675,6 +4956,10 @@
             endElem.max = total;
             endElem.value = Math.min(100, total);
         }
+    }
+
+    function onLevelChange() {
+        loadVocab();
     }
 
     function shuffleArray(array) {
