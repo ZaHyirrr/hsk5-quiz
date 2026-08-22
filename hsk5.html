@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Trắc Nghiệm Từ Vựng HSK (HSK1 - HSK5)</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
     <style>
         :root { 
             --primary: #059669; 
@@ -213,11 +214,11 @@
     </div>
 
     <div class="form-group hidden" id="custom-file-group">
-        <label>Tải lên / Kéo thả file từ vựng (.txt, .csv):</label>
+        <label>Tải lên / Kéo thả file từ vựng (.docx, .txt, .csv):</label>
         <div id="drop-zone" style="border: 2px dashed var(--primary); border-radius: 8px; padding: 18px 12px; text-align: center; background: #F9FAFB; cursor: pointer; transition: all 0.2s;" onclick="document.getElementById('custom-file-input').click()">
             <p style="margin: 0; font-weight: 600; color: var(--primary); font-size: 15px;">📄 Thả file vào đây hoặc bấm để chọn file</p>
-            <p style="margin: 6px 0 0; font-size: 13px; color: #6B7280;">Hỗ trợ file .txt, .csv (Định dạng: <i>Chữ Hán - Nghĩa</i> hoặc <i>Chữ Hán (pinyin) loại: Nghĩa</i>)</p>
-            <input type="file" id="custom-file-input" accept=".txt,.csv" style="display: none;" onchange="handleFileSelect(event)">
+            <p style="margin: 6px 0 0; font-size: 13px; color: #6B7280;">Hỗ trợ file Word (.docx), TXT, CSV (Tự động lọc số thứ tự 1., 2., 3...)</p>
+            <input type="file" id="custom-file-input" accept=".txt,.csv,.docx" style="display: none;" onchange="handleFileSelect(event)">
         </div>
         <div id="file-info" class="hidden" style="margin-top: 10px; font-size: 14px; color: #059669; font-weight: 600; display: flex; align-items: center; justify-content: space-between; background: #ECFDF5; padding: 8px 12px; border-radius: 6px;">
             <span id="file-status-text">Đã tải: custom.txt (0 từ)</span>
@@ -4924,15 +4925,19 @@
     function parseCustomFile(rawText) {
         const lines = rawText.split(/\r?\n/);
         const list = [];
-        const regexFull = /^([^\s\(]+)\s*\((.*?)\)\s*(.*?):\s*(.*)$/;
-        const regexNoPos = /^([^\s\(]+)\s*\((.*?)\)\s*:\s*(.*)$/;
+        const regexFull = /^([^\s\(\[\:\-]+)\s*[\(\[](.*?)[\)\]]\s*(.*?):\s*(.*)$/;
+        const regexNoPos = /^([^\s\(\[\:\-]+)\s*[\(\[](.*?)[\)\]]\s*[:\-\—\–]?\s*(.*)$/;
 
         lines.forEach(line => {
             let trimmed = line.trim();
             if (!trimmed || trimmed.startsWith('#') || trimmed.startsWith('//')) return;
 
+            // Tự động loại bỏ số thứ tự ở đầu dòng (ví dụ: "1327.", "1.", "1327) ", "• ")
+            trimmed = trimmed.replace(/^[\d\s\.\,\)\/\-\–\—\•\t]+/, '').trim();
+            if (!trimmed) return;
+
             let match = trimmed.match(regexFull);
-            if (match) {
+            if (match && match[1] && match[4]) {
                 list.push({
                     cn: match[1].trim(),
                     py: match[2].trim(),
@@ -4943,7 +4948,7 @@
             }
 
             match = trimmed.match(regexNoPos);
-            if (match) {
+            if (match && match[1] && match[3]) {
                 list.push({
                     cn: match[1].trim(),
                     py: match[2].trim(),
@@ -4954,26 +4959,19 @@
             }
 
             let py = '', pos = 'từ', cn = '', vn = '';
-            const pinyinMatch = trimmed.match(/\((.*?)\)/);
+            const pinyinMatch = trimmed.match(/[\(\[](.*?)[\)\]]/);
             if (pinyinMatch) {
                 py = pinyinMatch[1].trim();
-                trimmed = trimmed.replace(/\(.*?\)/, '').trim();
+                trimmed = trimmed.replace(/[\(\[](.*?)[\)\]]/, '').trim();
             }
 
             let parts = [];
-            if (trimmed.includes('\t')) {
-                parts = trimmed.split('\t');
-            } else if (trimmed.includes(':')) {
-                parts = trimmed.split(':');
-            } else if (trimmed.includes(' - ')) {
-                parts = trimmed.split(' - ');
-            } else if (trimmed.includes('—')) {
-                parts = trimmed.split('—');
-            } else if (trimmed.includes(',')) {
-                parts = trimmed.split(',');
-            } else if (trimmed.includes('-')) {
-                parts = trimmed.split('-');
-            }
+            if (trimmed.includes('\t')) parts = trimmed.split('\t');
+            else if (trimmed.includes(':')) parts = trimmed.split(':');
+            else if (trimmed.includes(' - ')) parts = trimmed.split(' - ');
+            else if (trimmed.includes('—')) parts = trimmed.split('—');
+            else if (trimmed.includes(',')) parts = trimmed.split(',');
+            else if (trimmed.includes('-')) parts = trimmed.split('-');
 
             if (parts.length >= 2) {
                 cn = parts[0].trim();
@@ -4999,30 +4997,67 @@
     }
 
     function processFile(file) {
-        const reader = new FileReader();
-        reader.onload = function(e) {
-            const text = e.target.result;
-            const parsed = parseCustomFile(text);
-            if (parsed.length === 0) {
-                alert("Không thể đọc từ vựng từ file này. Vui lòng kiểm tra lại định dạng file! (Ví dụ: Chữ Hán - Nghĩa hoặc Chữ Hán (pinyin) loại: Nghĩa)");
-                return;
-            }
-            customVocabList = parsed;
-            customFileName = file.name;
+        const fileName = file.name.toLowerCase();
+        
+        if (fileName.endsWith('.docx')) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const arrayBuffer = e.target.result;
+                if (window.JSZip) {
+                    JSZip.loadAsync(arrayBuffer).then(function(zip) {
+                        return zip.file("word/document.xml").async("string");
+                    }).then(function(xmlText) {
+                        const parser = new DOMParser();
+                        const xmlDoc = parser.parseFromString(xmlText, "text/xml");
+                        const paragraphs = xmlDoc.getElementsByTagName("w:p");
+                        const lines = [];
+                        for (let i = 0; i < paragraphs.length; i++) {
+                            const texts = paragraphs[i].getElementsByTagName("w:t");
+                            let pText = "";
+                            for (let j = 0; j < texts.length; j++) {
+                                pText += texts[j].textContent;
+                            }
+                            if (pText.trim()) lines.push(pText.trim());
+                        }
+                        handleParsedTextContent(lines.join('\n'), file.name);
+                    }).catch(function(err) {
+                        console.error(err);
+                        alert("Không thể đọc file .docx này. Vui lòng kiểm tra lại file!");
+                    });
+                } else {
+                    alert("Đang tải bộ đọc file Word (.docx), vui lòng thử lại sau giây lát!");
+                }
+            };
+            reader.readAsArrayBuffer(file);
+        } else {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                handleParsedTextContent(e.target.result, file.name);
+            };
+            reader.readAsText(file, 'UTF-8');
+        }
+    }
 
-            try {
-                localStorage.setItem('hsk_custom_vocab', JSON.stringify({
-                    name: customFileName,
-                    data: customVocabList
-                }));
-            } catch (err) {
-                console.error("Storage error:", err);
-            }
+    function handleParsedTextContent(text, name) {
+        const parsed = parseCustomFile(text);
+        if (parsed.length === 0) {
+            alert("Không thể đọc từ vựng từ file này. Vui lòng kiểm tra lại định dạng file!");
+            return;
+        }
+        customVocabList = parsed;
+        customFileName = name;
 
-            updateCustomFileInfo();
-            loadVocab();
-        };
-        reader.readAsText(file, 'UTF-8');
+        try {
+            localStorage.setItem('hsk_custom_vocab', JSON.stringify({
+                name: customFileName,
+                data: customVocabList
+            }));
+        } catch (err) {
+            console.error("Storage error:", err);
+        }
+
+        updateCustomFileInfo();
+        loadVocab();
     }
 
     function updateCustomFileInfo() {
