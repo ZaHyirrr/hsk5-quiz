@@ -155,7 +155,7 @@
         }
         .meme-img {
             max-width: 100%;
-            max-height: 240px;
+            max-height: 250px;
             border-radius: 12px;
             object-fit: contain;
             margin: 12px 0;
@@ -1599,41 +1599,54 @@
     let timerInterval = null;
     const TIME_LIMIT = 10;
 
-    // Danh sách các ảnh Meme CHẮC CHẮN HIỆN DIỆN (bắt đầu bằng 2 ảnh mẫu hoạt động 100%)
+    // Danh sách đường dẫn TẤT CẢ các ảnh meme thực tế đã được nạp
     let happyMemes = [
-        'memes/happy/happy1.svg',
-        'memes/happy/happy2.svg'
-    ];
+        "memes/happy/0a232c5d3c459b0fa716bdfebfa90de2.jpg",
+        "memes/happy/13bb14f6a1852c5257220d402786eb61.jpg",
+        "memes/happy/3f8e8f7d3ab0bce40e06ea808a22b1df.jpg",
+        "memes/happy/6101fede41c955dba405d568ed301e05.jpg",
+        "memes/happy/6101fede41c955dba405d568ed301e050.jpg",
+        "memes/happy/65bd465d2d14121bfeb35eb369442a8c.jpg",
+        "memes/happy/94ccc12f67a9335016451934bca10331.jpg",
+        "memes/happy/be5c9f1b4b760dc89f17650da3c4a2d4.jpg",
+        "memes/happy/f11ff23632e2cc68120c88d5f29103e7.jpg",
+        "memes/happy/f7218e2f3c154d5b0b7fb2a9997748fa.jpg",
+        "memes/happy/happy_1.jpg",
+        "memes/happy/happy_10.jpg",
+        "memes/happy/happy_2.jpg",
+        "memes/happy/happy_3.jpg",
+        "memes/happy/happy_4.jpg",
+        "memes/happy/happy_5.jpg",
+        "memes/happy/happy_6.jpg",
+        "memes/happy/happy_7.jpg",
+        "memes/happy/happy_8.jpg",
+        "memes/happy/happy_9.jpg"
+];
+
     let sadMemes = [
-        'memes/sad/sad1.svg',
-        'memes/sad/sad2.svg'
-    ];
-
-    // Tự động kiểm tra và nạp ảnh thực sự tồn tại (ảnh 1.jpg, 2.png, 3.gif...) khi khởi chạy
-    function registerExistingUserMemes() {
-        const exts = ['jpg', 'png', 'jpeg', 'gif', 'webp', 'svg'];
-        for (let i = 1; i <= 20; i++) {
-            exts.forEach(ext => {
-                const hUrl = `memes/happy/${i}.${ext}`;
-                const imgH = new Image();
-                imgH.onload = function() {
-                    if (!happyMemes.includes(hUrl)) happyMemes.push(hUrl);
-                };
-                imgH.src = hUrl;
-
-                const sUrl = `memes/sad/${i}.${ext}`;
-                const imgS = new Image();
-                imgS.onload = function() {
-                    if (!sadMemes.includes(sUrl)) sadMemes.push(sUrl);
-                };
-                imgS.src = sUrl;
-            });
-        }
-    }
+        "memes/sad/207f6c528eaa8517ba7324d32dedce8c.jpg",
+        "memes/sad/5104dee264dd2a4f699f582b79dfff9c.jpg",
+        "memes/sad/5104dee264dd2a4f699f582b79dfff9c0.jpg",
+        "memes/sad/7c671e59434500a7bbce783166ea31e5.jpg",
+        "memes/sad/7c671e59434500a7bbce783166ea31e50.jpg",
+        "memes/sad/8986f72b515c3f892b1c7dccc6e977e4.jpg",
+        "memes/sad/8d48cf9647191379804e669ba7a319e4.jpg",
+        "memes/sad/e0fc45299989eae7b7a65367328f926d.jpg",
+        "memes/sad/f7218e2f3c154d5b0b7fb2a9997748fa.jpg",
+        "memes/sad/fb2f21b1c8af4fa454a7379d5485821b.jpg",
+        "memes/sad/sad_1.jpg",
+        "memes/sad/sad_10.jpg",
+        "memes/sad/sad_2.jpg",
+        "memes/sad/sad_3.jpg",
+        "memes/sad/sad_4.jpg",
+        "memes/sad/sad_5.jpg",
+        "memes/sad/sad_6.jpg",
+        "memes/sad/sad_7.jpg",
+        "memes/sad/sad_8.jpg",
+        "memes/sad/sad_9.jpg"
+];
 
     function loadVocab() {
-        registerExistingUserMemes();
-
         const rawElem = document.getElementById('raw-data');
         if (!rawElem) return;
         const rawText = rawElem.textContent.trim();
@@ -1898,15 +1911,11 @@
             descElem.textContent = customMsg || "Đừng nản, xem lại đáp án và cố lên ở câu sau!";
         }
 
-        // Tự động fallback nếu chọn phải file chưa nạp xong
-        imgElem.onerror = function() {
-            this.onerror = null;
-            this.src = isCorrect ? 'memes/happy/happy1.svg' : 'memes/sad/sad1.svg';
-        };
-
         const memeList = isCorrect ? happyMemes : sadMemes;
-        const randMeme = memeList[Math.floor(Math.random() * memeList.length)];
-        imgElem.src = randMeme;
+        if (memeList && memeList.length > 0) {
+            const randMeme = memeList[Math.floor(Math.random() * memeList.length)];
+            imgElem.src = randMeme;
+        }
 
         setTimeout(() => {
             modal.classList.remove('hidden');
