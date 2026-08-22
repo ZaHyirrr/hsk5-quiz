@@ -143,7 +143,8 @@
             z-index: 1000;
             backdrop-filter: blur(4px);
         }
-        .modal-content {
+                .modal-content {
+            position: relative;
             background: white;
             padding: 24px;
             border-radius: 16px;
@@ -152,6 +153,31 @@
             text-align: center;
             box-shadow: 0 20px 25px -5px rgba(0,0,0,0.3);
             animation: popIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .modal-close-btn {
+            position: absolute;
+            top: 10px;
+            right: 12px;
+            background: #F3F4F6;
+            color: #4B5563;
+            border: 1px solid #D1D5DB;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            font-size: 22px;
+            font-weight: bold;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            padding-bottom: 3px;
+        }
+        .modal-close-btn:hover {
+            background: #E5E7EB;
+            color: #111827;
+            border-color: #9CA3AF;
         }
         .meme-img {
             max-width: 100%;
@@ -251,7 +277,8 @@
 <!-- Meme Modal Overlay -->
 <div class="modal-overlay hidden" id="meme-modal">
     <div class="modal-content">
-        <h3 id="meme-title" style="margin: 0; font-size: 22px; color: var(--primary);">🎉 Đúng rồi!</h3>
+        <button class="modal-close-btn" onclick="closeMemeModal()" title="Ẩn Meme để xem câu hỏi & đáp án">-</button>
+        <h3 id="meme-title" style="margin: 0; font-size: 22px; color: var(--primary); padding-right: 24px;">🎉 Đúng rồi!</h3>
         <img id="meme-img" class="meme-img" src="" alt="Meme Feedback">
         <p id="meme-desc" style="color: #4B5563; font-size: 15px; margin: 8px 0 16px; font-weight: 500;"></p>
         <button class="btn" id="btn-meme-next" onclick="closeMemeAndNext()">
