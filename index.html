@@ -225,14 +225,18 @@
 
         <div class="form-group">
         <label>Thời gian thử thách (mỗi câu):</label>
-        <select id="time-limit">
-            <option value="5">5 giây (Nhanh / Thử thách ⚡)</option>
-            <option value="10" selected>10 giây (Mặc định)</option>
-            <option value="15">15 giây</option>
-            <option value="20">20 giây</option>
-            <option value="30">30 giây (Thong thả ☕)</option>
-            <option value="0">Không giới hạn ♾️</option>
-        </select>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <select id="time-limit-preset" onchange="onTimePresetChange(this.value)" style="flex: 1; min-width: 180px;">
+                <option value="5">5 giây (Nhanh ⚡)</option>
+                <option value="10" selected>10 giây (Mặc định)</option>
+                <option value="15">15 giây</option>
+                <option value="20">20 giây</option>
+                <option value="30">30 giây (Thong thả ☕)</option>
+                <option value="0">Không giới hạn ♾️</option>
+                <option value="custom">✍️ Tự nhập số giây tùy chỉnh...</option>
+            </select>
+            <input type="number" id="custom-time-input" placeholder="Số giây" value="10" min="0" class="hidden" style="width: 130px;">
+        </div>
     </div>
     <div class="form-group">
         <label>Chế độ kiểm tra:</label>
@@ -4937,6 +4941,30 @@
         });
     }
 
+    function onTimePresetChange(val) {
+        const inputElem = document.getElementById('custom-time-input');
+        if (!inputElem) return;
+        if (val === 'custom') {
+            inputElem.classList.remove('hidden');
+            inputElem.focus();
+        } else {
+            inputElem.classList.add('hidden');
+        }
+    }
+
+    function getTimeLimitValue() {
+        const presetElem = document.getElementById('time-limit-preset');
+        if (!presetElem) return 10;
+        const val = presetElem.value;
+        if (val === 'custom') {
+            const inputElem = document.getElementById('custom-time-input');
+            const customVal = inputElem ? parseInt(inputElem.value, 10) : 10;
+            return isNaN(customVal) || customVal < 0 ? 10 : customVal;
+        }
+        const pVal = parseInt(val, 10);
+        return isNaN(pVal) || pVal < 0 ? 10 : pVal;
+    }
+
     function getRawTextByLevel(levelKey) {
         if (levelKey === 'all') {
             const keys = ['hsk1', 'hsk2', 'hsk3', 'hsk4', 'hsk5'];
@@ -5013,11 +5041,7 @@
     }
 
     function startQuiz() {
-        const timeElem = document.getElementById('time-limit');
-        if (timeElem) {
-            let tVal = parseInt(timeElem.value, 10);
-            TIME_LIMIT = isNaN(tVal) ? 10 : tVal;
-        }
+        TIME_LIMIT = getTimeLimitValue();
         const total = vocabList.length;
         if (total === 0) {
             alert("Không tìm thấy dữ liệu từ vựng!");
