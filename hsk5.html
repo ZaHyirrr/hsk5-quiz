@@ -223,6 +223,17 @@
         <input type="number" id="num-questions" value="10" min="1">
     </div>
 
+        <div class="form-group">
+        <label>Thời gian thử thách (mỗi câu):</label>
+        <select id="time-limit">
+            <option value="5">5 giây (Nhanh / Thử thách ⚡)</option>
+            <option value="10" selected>10 giây (Mặc định)</option>
+            <option value="15">15 giây</option>
+            <option value="20">20 giây</option>
+            <option value="30">30 giây (Thong thả ☕)</option>
+            <option value="0">Không giới hạn ♾️</option>
+        </select>
+    </div>
     <div class="form-group">
         <label>Chế độ kiểm tra:</label>
         <select id="quiz-mode">
@@ -4888,7 +4899,7 @@
     let score = 0;
     let hasAnswered = false;
     let timerInterval = null;
-    const TIME_LIMIT = 10;
+    let TIME_LIMIT = 10;
 
     // Đường dẫn tuyệt đối chuẩn xác từ gốc domain (có dấu / ở đầu) giúp chạy mượt cả trên Messenger / Safari / Mobile 3G/4G
     const happyMemes = [
@@ -5002,6 +5013,11 @@
     }
 
     function startQuiz() {
+        const timeElem = document.getElementById('time-limit');
+        if (timeElem) {
+            let tVal = parseInt(timeElem.value, 10);
+            TIME_LIMIT = isNaN(tVal) ? 10 : tVal;
+        }
         const total = vocabList.length;
         if (total === 0) {
             alert("Không tìm thấy dữ liệu từ vựng!");
@@ -5060,8 +5076,15 @@
         document.getElementById('hint-text').classList.add('hidden');
         document.getElementById('btn-next').classList.add('hidden');
         document.getElementById('options-container').innerHTML = '';
-        document.getElementById('timer-display').textContent = `⏳ Thời gian: ${TIME_LIMIT}s`;
-        document.getElementById('timer-display').style.color = '#DC2626';
+        if (TIME_LIMIT > 0) {
+            document.getElementById('timer-display').textContent = `⏳ Thời gian: ${TIME_LIMIT}s`;
+            document.getElementById('timer-display').style.color = '#DC2626';
+            document.getElementById('btn-reveal').innerHTML = `<span>Mở Đáp Án (Bắt đầu đếm ngược ${TIME_LIMIT}s)</span><span class="kbd-badge">Space</span>`;
+        } else {
+            document.getElementById('timer-display').textContent = `⏳ Thời gian: Không giới hạn ♾️`;
+            document.getElementById('timer-display').style.color = '#059669';
+            document.getElementById('btn-reveal').innerHTML = `<span>Mở Đáp Án</span><span class="kbd-badge">Space</span>`;
+        }
 
         document.getElementById('question-text').textContent = isMode1 ? qData.cn : qData.vn;
 
@@ -5125,6 +5148,11 @@
     }
 
     function startTimer() {
+        if (TIME_LIMIT <= 0) {
+            document.getElementById('timer-display').textContent = "⏳ Thời gian: Không giới hạn ♾️";
+            document.getElementById('timer-display').style.color = '#059669';
+            return;
+        }
         let timeLeft = TIME_LIMIT;
         if (timerInterval) clearInterval(timerInterval);
         timerInterval = setInterval(() => {
